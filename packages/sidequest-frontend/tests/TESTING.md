@@ -235,6 +235,41 @@ failing runs are documented in Part I. The earlier six calendar
 unit tests are kept as extra regression coverage and aren't
 included in the six tests chosen for Part II.
 
+## Access and editor-permission regression tests
+
+Three additional component suites cover critical access flows:
+
+| Suite                             | Tests | Coverage                                                                                                                                                     |
+| --------------------------------- | ----: | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `unit/RequireAuth.test.tsx`       |     8 | Loading, sign-in redirects, MFA checks and failures, logout, and removal of protected content when access changes.                                           |
+| `unit/RequireOnboarding.test.tsx` |     9 | Missing usernames, pending/incomplete profiles, errors and retry, completed onboarding, and stale responses after an account switch.                         |
+| `unit/ManageEditors.test.tsx`     |    12 | Loading, granting and revoking project/sidequest access, literal username searches, rejected changes, retry, repeated submissions, and stale item responses. |
+
+These tests use Vitest, React Testing Library, and jsdom. The
+guards use the real auth context and router. Onboarding uses the
+real preferences hook with an injected fake service. Editor
+management mocks its API calls and Supabase username lookup. No
+credentials or live services are needed. Server-side
+authorization is covered separately by backend/database tests.
+
+Run just these 29 tests from the repository root:
+
+```bash
+npm run test:unit:critical --workspace=sidequest-frontend
+```
+
+They are also included in `npm run test:frontend`. To run one
+suite while editing it, change to `packages/sidequest-frontend`
+and run, for example:
+
+```bash
+npx vitest tests/unit/ManageEditors.test.tsx
+```
+
+The command above watches for changes; add `run` after `vitest`
+for a single run. The TE7 results recorded below describe that
+earlier testing work and do not include these additional tests.
+
 ## Running the checks
 
 Run these from the `sidequest` repository root:
@@ -269,17 +304,17 @@ npm run lint --workspace=sidequest-frontend
 
 ## Testing levels
 
-- **Unit tests** verify isolated functions. The selected tools are
-  Vitest in a Node environment. Community validation and activity
-  recommendation have six tests across two units; Google Calendar
-  helpers have additional unit coverage.
+- **Unit tests** verify isolated functions. The selected tools
+  are Vitest in a Node environment. Community validation and
+  activity recommendation have six tests across two units;
+  Google Calendar helpers have additional unit coverage.
 - **System tests** verify FastAPI endpoints with their request
   validation, authentication, service logic, and mocked Supabase
   data-access calls. The selected tools are Python `unittest`,
   `TestClient`, and `httpx.MockTransport`.
-- **UI/component tests** verify complete interactions through the
-  React interface. The selected tools are Vitest, jsdom, React
-  Testing Library, and mocked Supabase/Google clients. The
+- **UI/component tests** verify complete interactions through
+  the React interface. The selected tools are Vitest, jsdom,
+  React Testing Library, and mocked Supabase/Google clients. The
   RSVP/calendar component has 15 tests.
 - **Database tests** verify migrations and Row Level Security in
   isolated PGlite databases using Node's test runner.
@@ -295,15 +330,15 @@ layer for a feature. Representative system tests include:
   observes the RPC/database call produced for each action.
 - `test_send_uses_user_jwt_and_server_derived_identity` in
   [packages/sidequest-backend/test_collaboration.py](../../sidequest-backend/test_collaboration.py)
-  submits a collaboration request through `TestClient`, validates
-  the API response, and verifies the RPC parameters used in the
-  Supabase data-access layer.
+  submits a collaboration request through `TestClient`,
+  validates the API response, and verifies the RPC parameters
+  used in the Supabase data-access layer.
 - [packages/sidequest-backend/test_system.py](../../sidequest-backend/test_system.py)
-  verifies that signed-out API requests are rejected consistently
-  across project likes and collaboration actions.
+  verifies that signed-out API requests are rejected
+  consistently across project likes and collaboration actions.
 
-These tests use synthetic UUIDs and in-memory/mock HTTP responses.
-They do not require a live Supabase project.
+These tests use synthetic UUIDs and in-memory/mock HTTP
+responses. They do not require a live Supabase project.
 
 ## Part IV: UI testing
 
@@ -313,14 +348,15 @@ The complete RSVP-to-optional-calendar user story is covered in
 1. A user RSVPs for an event. The test verifies visible state
    changes and that Google authorization does not start
    automatically.
-2. The user then explicitly selects **Add to calendar**. The test
-   verifies authorization, the Google Calendar request, the success
-   alert, and the absence of RSVP inserts/deletes.
+2. The user then explicitly selects **Add to calendar**. The
+   test verifies authorization, the Google Calendar request, the
+   success alert, and the absence of RSVP inserts/deletes.
 3. Failure tests verify that attendance remains saved and that a
    visible retry action can succeed after an HTTP/network error.
 
-These tests assert accessible roles, button names, displayed alerts,
-and user actions rather than component implementation details.
+These tests assert accessible roles, button names, displayed
+alerts, and user actions rather than component implementation
+details.
 
 ## Installation and running the full suite
 
@@ -344,14 +380,14 @@ npm test --workspace=sidequest-frontend
 
 ## External services and known limitations
 
-No live external service or real credentials are required for the
-automated suite. Supabase and Google are mocked in frontend/backend
-tests, backend HTTP calls are handled by `httpx.MockTransport`, and
-database tests run in PGlite. The backend suite requires Python
-dependencies from `requirements.txt`.
+No live external service or real credentials are required for
+the automated suite. Supabase and Google are mocked in
+frontend/backend tests, backend HTTP calls are handled by
+`httpx.MockTransport`, and database tests run in PGlite. The
+backend suite requires Python dependencies from
+`requirements.txt`.
 
 Browser automation is not used; React component tests cover the
 available UI behavior in jsdom. Future work could add Playwright
 tests against a deployed environment and expand the placeholder
 community/search/message screens.
-
