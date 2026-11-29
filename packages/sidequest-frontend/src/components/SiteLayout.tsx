@@ -6,6 +6,7 @@ import {
 } from "react-router-dom";
 import {
   House,
+  Newspaper,
   LogIn,
   MessageCircle,
   Search,
@@ -107,6 +108,14 @@ function SiteLayout() {
             <span>Home</span>
           </NavLink>
           <NavLink
+            to="/feed"
+            className={({ isActive }) =>
+              `sidebar-item${isActive ? " is-active" : ""}`
+            }>
+            <Newspaper aria-hidden="true" />
+            <span>Feed</span>
+          </NavLink>
+          <NavLink
             to="/community"
             className={({ isActive }) =>
               `sidebar-item${isActive ? " is-active" : ""}`
@@ -167,6 +176,14 @@ function SiteLayout() {
           }>
           <House aria-hidden="true" />
           <span>Home</span>
+        </NavLink>
+        <NavLink
+          to="/feed"
+          className={({ isActive }) =>
+            `mobile-nav-item${isActive ? " is-active" : ""}`
+          }>
+          <Newspaper aria-hidden="true" />
+          <span>Feed</span>
         </NavLink>
         <NavLink
           to="/community"

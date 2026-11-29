@@ -51,6 +51,7 @@
 .landing-shell .sidebar-wordmark {
   position: relative;
   display: block;
+  flex-shrink: 0;
   width: 186px;
   height: 48px;
   margin: 0 28px 0 0;
@@ -80,7 +81,10 @@
 
 .landing-shell .sidebar-navigation {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
+  justify-content: flex-end;
+  min-width: 0;
   gap: 8px;
   margin-left: auto;
 }
@@ -131,6 +135,7 @@
 
 .landing-shell .login-button {
   display: flex;
+  flex-shrink: 0;
   align-items: center;
   justify-content: center;
   gap: 10px;
@@ -480,12 +485,12 @@
     bottom: 0;
     left: 0;
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
     min-height: 72px;
     padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
     border-top: 1px solid var(--nav-border);
     background: var(--nav-bg);
-  box-shadow: 0 -8px 24px #19191e99;
+    box-shadow: 0 -8px 24px #19191e99;
   }
 
   .landing-shell .mobile-nav-item {
@@ -577,12 +582,12 @@
   }
 
   .landing-shell .feature-card-discover,
-.landing-shell .feature-card-connect {
+  .landing-shell .feature-card-connect {
     min-height: 300px;
   }
 
   .landing-shell .feature-card-copy,
-.landing-shell .feature-card-share .feature-card-copy {
+  .landing-shell .feature-card-share .feature-card-copy {
     width: 58%;
     padding: 28px 24px;
   }
@@ -615,14 +620,14 @@
   }
 
   .landing-shell .feature-card-share,
-.landing-shell .feature-card-discover,
-.landing-shell .feature-card-connect {
+  .landing-shell .feature-card-discover,
+  .landing-shell .feature-card-connect {
     min-height: 390px;
   }
 
   .landing-shell .feature-card-share .feature-card-image,
-.landing-shell .feature-card-discover .feature-card-image,
-.landing-shell .feature-card-connect .feature-card-image {
+  .landing-shell .feature-card-discover .feature-card-image,
+  .landing-shell .feature-card-connect .feature-card-image {
     top: 0;
     right: 0;
     left: 0;
@@ -632,8 +637,8 @@
   }
 
   .landing-shell .feature-card-copy,
-.landing-shell .feature-card-share .feature-card-copy,
-.landing-shell .feature-card-connect .feature-card-copy {
+  .landing-shell .feature-card-share .feature-card-copy,
+  .landing-shell .feature-card-connect .feature-card-copy {
     position: absolute;
     right: 0;
     bottom: 0;
