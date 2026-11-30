@@ -53,10 +53,11 @@ export function createSupabasePreferenceService(
         );
       }
       return {
+        // Older accounts may have saved interests without the completion
+        // timestamp. Either persisted signal means onboarding was finished.
         complete:
-          Boolean(
-            profileResult.data?.onboarding_completed_at
-          ) && rows.length > 0,
+          Boolean(profileResult.data?.onboarding_completed_at) ||
+          rows.length > 0,
         preferences: rows
       };
     },

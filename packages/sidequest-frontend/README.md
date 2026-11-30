@@ -363,9 +363,10 @@ lookup or privileged browser credential is used.
 
 After authentication, `RequireOnboarding` checks the signed-in
 user's profile and saved hobbies. Users without a completion
-timestamp and at least one saved hobby go to `/onboarding`. That
-page requires authentication but is outside the completion
-guard, so users can finish onboarding or edit their choices.
+timestamp or saved hobbies go to `/onboarding`. That page requires
+authentication but is outside the completion guard. Completed users
+returning from Google sign-in continue to `/feed`; profile links use
+`/onboarding?edit` when users want to edit their choices.
 Password recovery stays outside the completion guard.
 
 The picker searches the 450 hobbies in

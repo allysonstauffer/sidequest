@@ -1,6 +1,6 @@
 import { useEffect, useState, type FormEvent } from "react";
 
-import { Navigate, useNavigate } from "react-router-dom";
+import { Navigate, useNavigate, useSearchParams } from "react-router-dom";
 
 import { useAuth } from "../auth/useAuth";
 import { hasUsername } from "../auth/hasUsername";
@@ -30,6 +30,7 @@ export default function OnboardingPage({
   preferenceService = supabasePreferenceService
 }: Props) {
   const { session, loading: authLoading } = useAuth();
+  const [searchParams] = useSearchParams();
   const userId = session?.user.id ?? "";
   const {
     categories,
@@ -58,6 +59,22 @@ export default function OnboardingPage({
     return <p role="status">Loading your interests…</p>;
   }
 
+  if (error || !data) {
+    return (
+      <section className="site-page">
+        <p role="alert">
+          {error ?? "Unable to load preferences."}
+        </p>
+
+        <button onClick={reload}>Try again</button>
+      </section>
+    );
+  }
+
+  if (data.complete && !searchParams.has("edit")) {
+    return <Navigate to="/feed" replace />;
+  }
+
   if (categoriesStatus === "loading") {
     return <p role="status">Loading hobby categories…</p>;
   }
@@ -69,18 +86,6 @@ export default function OnboardingPage({
           categories migration has been applied.
         </p>
         <button onClick={reloadCategories}>Try again</button>
-      </section>
-    );
-  }
-
-  if (error || !data) {
-    return (
-      <section className="site-page">
-        <p role="alert">
-          {error ?? "Unable to load preferences."}
-        </p>
-
-        <button onClick={reload}>Try again</button>
       </section>
     );
   }

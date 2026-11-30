@@ -70,7 +70,7 @@ function ProfilePage({
               <p>You haven’t selected any interests yet.</p>
             )}
 
-            <Link to="/onboarding" className="site-text-link">
+            <Link to="/onboarding?edit" className="site-text-link">
               Edit hobbies and skill levels
             </Link>
           </>

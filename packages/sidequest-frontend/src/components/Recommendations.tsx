@@ -69,7 +69,7 @@ export default function Recommendations({
           interests are saved; you can still share projects and
           explore the latest posts.
         </p>
-        <Link to="/onboarding" className="link-button">
+        <Link to="/onboarding?edit" className="link-button">
           Update your interests
         </Link>
       </div>
