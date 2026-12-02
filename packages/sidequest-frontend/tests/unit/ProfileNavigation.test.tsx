@@ -78,28 +78,46 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
+function renderProfileNavigation(initialEntry = "/feed") {
+  return render(
+    <MemoryRouter initialEntries={[initialEntry]}>
+      <Routes>
+        <Route
+          path="/feed"
+          element={
+            <DashboardLayout>
+              <h1>Feed</h1>
+            </DashboardLayout>
+          }
+        />
+        <Route path="/profile" element={<ProfilePage />} />
+      </Routes>
+    </MemoryRouter>
+  );
+}
+
+test("the shared Profile link opens the profile with projects and sidequests", async () => {
+  renderProfileNavigation();
+  fireEvent.click(
+    screen.getByRole("link", { name: "Profile" })
+  );
+
+  expect(
+    await screen.findByRole("region", { name: "My Sidequests" })
+  ).toBeTruthy();
+  expect(
+    screen.getByRole("region", { name: "My Projects" })
+  ).toBeTruthy();
+  expect(scrollIntoView).not.toHaveBeenCalled();
+});
+
 test.each([
-  ["My Sidequests", "My Sidequests"],
-  ["My Projects", "My Projects"]
+  ["my-sidequests", "My Sidequests"],
+  ["my-projects", "My Projects"]
 ])(
-  "%s opens and focuses the corresponding profile section",
-  async (link, section) => {
-    render(
-      <MemoryRouter initialEntries={["/feed"]}>
-        <Routes>
-          <Route
-            path="/feed"
-            element={
-              <DashboardLayout>
-                <h1>Feed</h1>
-              </DashboardLayout>
-            }
-          />
-          <Route path="/profile" element={<ProfilePage />} />
-        </Routes>
-      </MemoryRouter>
-    );
-    fireEvent.click(screen.getByRole("link", { name: link }));
+  "a direct link to %s focuses and scrolls to the corresponding profile section",
+  async (hash, section) => {
+    renderProfileNavigation(`/profile#${hash}`);
     await waitFor(() =>
       expect(document.activeElement).toBe(
         screen.getByRole("region", { name: section })

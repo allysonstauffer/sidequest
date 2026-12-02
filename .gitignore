@@ -9,3 +9,4 @@ __pycache__/
 *.sql
 *.mjs
 *.test.ts
+!packages/sidequest-frontend/tests/unit/supabasePreferenceService.test.ts

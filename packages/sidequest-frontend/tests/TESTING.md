@@ -270,6 +270,40 @@ The command above watches for changes; add `run` after `vitest`
 for a single run. The TE7 results recorded below describe that
 earlier testing work and do not include these additional tests.
 
+## Discovery and onboarding regression tests
+
+Added 33 cases covering recommendation edge cases, community
+validation and category IDs, saved onboarding completion, and
+the Browse page. The four affected suites now contain 39 tests:
+
+| Suite | Tests | Coverage |
+| --- | ---: | --- |
+| `unit/recommendActivities.test.ts` | 6 | Empty inputs, input immutability, filtering, ranking, and ties. |
+| `unit/communityValidation.test.ts` | 14 | Blank names, optional descriptions, length boundaries, category validation, and category ID normalization/truncation. |
+| `unit/supabasePreferenceService.test.ts` | 11 | Completion from timestamps or saved interests, query/network errors, invalid or duplicate interests, and missing user IDs. |
+| `unit/BrowsePage.test.tsx` | 8 | Loading, future activity ordering, empty results, query/network failures and retry, combined filters, debounced search, deduplication, and stale responses. |
+
+The Browse suite renders the real page and sidequest list with
+mocked Supabase responses. Fake timers control search debouncing,
+and deferred promises exercise loading and out-of-order results.
+These are component tests; the other three suites test functions
+and the preference service directly. No live services are used.
+
+The three tests in `unit/ProfileNavigation.test.tsx` also reflect
+the shared navigation: Profile opens both sections, and direct
+links to each section still scroll to it and move keyboard focus.
+
+Verification: `npm test --workspace=sidequest-frontend` passes
+all 168 frontend tests (55 Node tests, 98 unit/component tests,
+and 15 RSVP/calendar tests). Test-file type checking and ESLint
+on the changed test files also pass.
+
+Run these suites from `packages/sidequest-frontend`:
+
+```bash
+npx vitest run tests/unit/recommendActivities.test.ts tests/unit/communityValidation.test.ts tests/unit/supabasePreferenceService.test.ts tests/unit/BrowsePage.test.tsx
+```
+
 ## Running the checks
 
 Run these from the `sidequest` repository root:
