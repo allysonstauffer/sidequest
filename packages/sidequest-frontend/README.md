@@ -140,6 +140,13 @@ prompt when an attendee chooses **Add to calendar** after RSVP.
 
 After Google sign-in, users without `display_name` choose a unique
 Sidequest username, then complete the existing interests step.
+
+The feed has **For You** and **Following** tabs. For You shows recent
+projects tagged with one of the viewer's saved hobbies, plus projects in
+communities with a matching hobby. New projects require a hobby when
+published; older projects can be tagged from their edit menu. Apply
+`supabase/migrations/202612020001_project_hobbies.sql` before deploying
+the frontend and backend changes.
 Apply [`202610280009_unique_auth_usernames.sql`](../../supabase/migrations/202610280009_unique_auth_usernames.sql)
 to enforce case-insensitive uniqueness for email and Google users.
 Resolve any existing duplicate usernames before applying it.

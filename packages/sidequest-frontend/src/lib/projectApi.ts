@@ -65,6 +65,7 @@ export async function updateProject(
     description: string | null;
     beginner_friendly: boolean;
     skill_level: SkillLevel | null;
+    hobby: string | null;
   }
 ) {
   const response = await fetch(

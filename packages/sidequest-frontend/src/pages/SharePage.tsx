@@ -7,12 +7,14 @@ import { compressImage } from "../components/compression";
 import { supabase } from "../lib/supabase";
 import SidequestEvents from "../components/SidequestEvents";
 import { SKILL_LEVELS } from "../preferences/model";
+import { useHobbyCategories } from "../hobbies/useHobbyCategories";
 
 function SharePage() {
   const [notice, setNotice] = useState("");
   const [isUploading, setIsUploading] = useState(false);
   const publishingRef = useRef(false);
   const { session } = useAuth();
+  const { categories, status: categoryStatus, reload: reloadCategories } = useHobbyCategories();
   const navigate = useNavigate();
 
   async function handlePublish(
@@ -40,6 +42,14 @@ function SharePage() {
       return;
     }
     formData.set("title", title.trim());
+    if (categoryStatus !== "ready") {
+      setNotice("Wait for hobbies to load before posting.");
+      return;
+    }
+    if (!categories.some(({ id }) => id === formData.get("hobby"))) {
+      setNotice("Choose a hobby for your project.");
+      return;
+    }
     if (!session) {
       setNotice("Sign in before posting.");
       return;
@@ -106,6 +116,20 @@ function SharePage() {
               required
             />
           </label>
+          <label className="field-group">
+            <span>Hobby</span>
+            <select name="hobby" disabled={isUploading || categoryStatus !== "ready"} defaultValue="" required>
+              <option value="" disabled>Choose a hobby</option>
+              {categories.map(({ id, name }) => (
+                <option key={id} value={id}>{name}</option>
+              ))}
+            </select>
+          </label>
+          {categoryStatus === "error" && (
+            <p role="alert">
+              Could not load hobbies. <button type="button" onClick={reloadCategories}>Try again</button>
+            </p>
+          )}
           <label className="field-group">
             <span>Attachments</span>
             <input

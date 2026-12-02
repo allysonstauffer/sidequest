@@ -17,6 +17,8 @@ import {
   type LikeSummary
 } from "../lib/likesApi";
 import { loadFollowingFeed } from "../lib/followingFeed";
+import { loadForYouFeed } from "../lib/forYouFeed";
+import { useHobbyCategories } from "../hobbies/useHobbyCategories";
 import {
   PROJECT_FEED_FIELDS,
   parseFeedProject,
@@ -31,6 +33,7 @@ import "./ProjectFeed.css";
 type ProjectFeedProps = {
   authorId?: string;
   followedById?: string;
+  forYouId?: string;
   accessToken?: string;
   title?: string;
   projectId?: string;
@@ -49,11 +52,13 @@ export default function ProjectFeed(props: ProjectFeedProps) {
 function ProjectFeedContent({
   authorId,
   followedById,
+  forYouId,
   accessToken,
   title,
   projectId
 }: ProjectFeedProps) {
   const { session } = useAuth();
+  const { categories, status: categoryStatus } = useHobbyCategories();
   const navigate = useNavigate();
   const userId = session?.user.id;
   const [projects, setProjects] = useState<Project[]>([]);
@@ -94,6 +99,7 @@ function ProjectFeedContent({
   const [editSkillLevel, setEditSkillLevel] = useState<
     SkillLevel | ""
   >("");
+  const [editHobby, setEditHobby] = useState("");
   const [actionNotice, setActionNotice] = useState("");
   const [editableIds, setEditableIds] = useState<string[]>([]);
   const [managingId, setManagingId] = useState<string | null>(null);
@@ -125,6 +131,14 @@ function ProjectFeedContent({
               skillLevel: skillFilter
             }
           );
+        } else if (forYouId) {
+          if (forYouId !== userId)
+            throw new Error("Please sign in again.");
+          loadedProjects = await loadForYouFeed(supabase, forYouId, {
+            collaboratorsOnly,
+            beginnerOnly,
+            skillLevel: skillFilter
+          });
         } else {
           let query = supabase
             .from("projects")
@@ -245,6 +259,7 @@ function ProjectFeedContent({
   }, [
     authorId,
     followedById,
+    forYouId,
     projectId,
     collaboratorsOnly,
     beginnerOnly,
@@ -260,6 +275,7 @@ function ProjectFeedContent({
     setEditDescription(project.description ?? "");
     setEditBeginnerFriendly(project.beginner_friendly);
     setEditSkillLevel(project.skill_level ?? "");
+    setEditHobby(project.hobby ?? "");
     setActionNotice("");
   }
 
@@ -269,6 +285,7 @@ function ProjectFeedContent({
     setEditDescription("");
     setEditBeginnerFriendly(false);
     setEditSkillLevel("");
+    setEditHobby("");
   }
 
   async function saveProject(
@@ -290,7 +307,8 @@ function ProjectFeedContent({
         title,
         description: editDescription.trim() || null,
         beginner_friendly: editBeginnerFriendly,
-        skill_level: editSkillLevel || null
+        skill_level: editSkillLevel || null,
+        hobby: editHobby || null
       });
 
       setProjects((current) =>
@@ -301,7 +319,8 @@ function ProjectFeedContent({
                 title,
                 description: editDescription.trim() || null,
                 beginner_friendly: editBeginnerFriendly,
-                skill_level: editSkillLevel || null
+                skill_level: editSkillLevel || null,
+                hobby: editHobby || null
               }
             : project
         )
@@ -427,18 +446,27 @@ function ProjectFeedContent({
           you’ve joined.
         </p>
       )}
+      {forYouId && (
+        <p className="following-feed-description">
+          Projects in your hobbies, from across SideQuest. <Link to="/onboarding?edit">Edit your interests</Link>
+        </p>
+      )}
       {status === "loading" && (
         <p role="status">
           {followedById
             ? "Loading your following feed…"
-            : "Loading projects…"}
+            : forYouId
+              ? "Finding projects for you…"
+              : "Loading projects…"}
         </p>
       )}
       {status === "error" && (
         <p role="alert">
           {followedById
             ? "Unable to load your following feed."
-            : "Unable to load projects."}{" "}
+            : forYouId
+              ? "Unable to load your For You feed."
+              : "Unable to load projects."}{" "}
           Check your connection and try again.{" "}
           <button
             type="button"
@@ -455,6 +483,8 @@ function ProjectFeedContent({
               ? "No projects match these filters."
               : followedById
                 ? "No posts from creators you follow or communities you’ve joined yet."
+                : forYouId
+                  ? "No projects in your hobbies yet. Try another interest or check back soon."
                 : authorId
                   ? "You haven’t shared any projects yet."
                   : "No projects yet."}
@@ -553,11 +583,16 @@ function ProjectFeedContent({
                 />
               )}
               <div className="project-feed-copy">
-                {followedById && project.community_id && (
+                {(followedById || forYouId) && project.community_id && (
                   <p className="project-community-label">
                     Community:{" "}
                     {project.community?.name ??
                       "Community unavailable"}
+                  </p>
+                )}
+                {project.hobby && (
+                  <p className="project-hobby-label">
+                    {categories.find(({ id }) => id === project.hobby)?.name ?? project.hobby}
                   </p>
                 )}
                 <h3>
@@ -695,6 +730,18 @@ function ProjectFeedContent({
                           setEditDescription(event.target.value)
                         }
                       />
+                    </label>
+                    <label>
+                      <span>Hobby</span>
+                      <select
+                        value={editHobby}
+                        disabled={categoryStatus !== "ready"}
+                        onChange={(event) => setEditHobby(event.target.value)}>
+                        <option value="">Uncategorized</option>
+                        {categories.map(({ id, name }) => (
+                          <option key={id} value={id}>{name}</option>
+                        ))}
+                      </select>
                     </label>
                     <label>
                       <span>Experience required</span>

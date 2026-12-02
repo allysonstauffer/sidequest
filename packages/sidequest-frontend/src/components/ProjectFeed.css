@@ -103,7 +103,8 @@
   line-height: 1.5;
 }
 
-.project-feed-copy .project-community-label {
+.project-feed-copy .project-community-label,
+.project-feed-copy .project-hobby-label {
   margin: 0 0 10px;
   color: var(--project-card-muted);
   font-size: 13px;

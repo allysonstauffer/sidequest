@@ -3,7 +3,7 @@ import type { SkillLevel } from "../preferences/model.ts";
 import { storedImageUrl } from "./storedImageUrl.ts";
 
 export const PROJECT_FEED_FIELDS =
-  "id,author_id,title,description,media_urls,created_at,looking_for_collaborators,beginner_friendly,skill_level";
+  "id,author_id,title,description,media_urls,created_at,looking_for_collaborators,beginner_friendly,skill_level,hobby";
 
 export type FeedProject = {
   id: string;
@@ -15,6 +15,7 @@ export type FeedProject = {
   looking_for_collaborators: boolean;
   beginner_friendly: boolean;
   skill_level: SkillLevel | null;
+  hobby: string | null;
   community_id: string | null;
   community: { id: string; name: string } | null;
 };
@@ -42,6 +43,7 @@ export function parseFeedProject(
       )) ||
     (project.description !== null &&
       typeof project.description !== "string") ||
+    (project.hobby != null && typeof project.hobby !== "string") ||
     (project.media_urls !== null &&
       (!Array.isArray(project.media_urls) ||
         !project.media_urls.every(
@@ -75,6 +77,7 @@ export function parseFeedProject(
       project.looking_for_collaborators,
     beginner_friendly: project.beginner_friendly,
     skill_level: project.skill_level as SkillLevel | null,
+    hobby: (project.hobby as string | null) ?? null,
     community_id:
       (project.community_id as string | null) ?? null,
     community: community

@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { useState } from "react";
 import DashboardLayout from "../components/DashboardLayout";
 import Recommendations from "../components/Recommendations";
 import ProjectFeed from "../components/ProjectFeed";
@@ -24,6 +25,7 @@ function getTimeOfDay(
 }
 function HomePage() {
   const { session } = useAuth();
+  const [feedTab, setFeedTab] = useState<"for-you" | "following">("for-you");
   if (!session) {
     return <p role="status">Loading your feed…</p>;
   }
@@ -83,12 +85,53 @@ function HomePage() {
           <Recommendations />
         </section>
 
-        {session ? (
+        <div className="feed-tabs" role="tablist" aria-label="Project feed">
+          <button
+            id="feed-tab-for-you"
+            type="button"
+            role="tab"
+            aria-selected={feedTab === "for-you"}
+            aria-controls="feed-tab-panel"
+            tabIndex={feedTab === "for-you" ? 0 : -1}
+            onClick={() => setFeedTab("for-you")}
+            onKeyDown={(event) => {
+              if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+                event.preventDefault();
+                setFeedTab("following");
+                document.getElementById("feed-tab-following")?.focus();
+              }
+            }}>
+            For You
+          </button>
+          <button
+            id="feed-tab-following"
+            type="button"
+            role="tab"
+            aria-selected={feedTab === "following"}
+            aria-controls="feed-tab-panel"
+            tabIndex={feedTab === "following" ? 0 : -1}
+            onClick={() => setFeedTab("following")}
+            onKeyDown={(event) => {
+              if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+                event.preventDefault();
+                setFeedTab("for-you");
+                document.getElementById("feed-tab-for-you")?.focus();
+              }
+            }}>
+            Following
+          </button>
+        </div>
+        <div
+          id="feed-tab-panel"
+          role="tabpanel"
+          aria-labelledby={`feed-tab-${feedTab}`}>
           <ProjectFeed
-            followedById={session.user.id}
-            title="Following feed"
+            key={feedTab}
+            forYouId={feedTab === "for-you" ? session.user.id : undefined}
+            followedById={feedTab === "following" ? session.user.id : undefined}
+            title={feedTab === "for-you" ? "For You" : "Following feed"}
           />
-        ) : null}
+        </div>
       </main>
     </DashboardLayout>
   );

@@ -89,6 +89,9 @@ class PostingTests(unittest.TestCase):
                 return httpx.Response(200, json={"Key": path})
             if request.method == "DELETE":
                 return httpx.Response(200, json=[])
+        if path == "/rest/v1/hobby_categories":
+            hobby = request.url.params.get("id", "")
+            return httpx.Response(200, json=[{"id": "photography"}] if hobby == "eq.photography" else [])
         if path == "/rest/v1/projects":
             if request.method == "POST":
                 if self.failure == "insert":
@@ -136,7 +139,7 @@ class PostingTests(unittest.TestCase):
         self.fail(f"Unexpected request: {request.method} {path}")
 
     def publish(self, image=None, headers=None, collaboration=None, fields=None):
-        data = {"title": "  A synthetic side quest  ", "description": "Review only"}
+        data = {"title": "  A synthetic side quest  ", "description": "Review only", "hobby": "photography"}
         if collaboration is not None:
             data["looking_for_collaborators"] = collaboration
         if fields:
@@ -159,6 +162,7 @@ class PostingTests(unittest.TestCase):
         project = response.json()["project"]
         self.assertEqual(project["author_id"], self.user_id)
         self.assertEqual(project["title"], "A synthetic side quest")
+        self.assertEqual(project["hobby"], "photography")
         self.assertEqual(len(self.writes()), 2)
         self.assertIn(f"/images/{self.user_id}/", project["media_urls"][0])
 
@@ -199,6 +203,16 @@ class PostingTests(unittest.TestCase):
     def test_invalid_experience_cannot_upload(self):
         response = self.publish(fields={"skill_level": "Master"})
         self.assertEqual(response.status_code, 400)
+        self.assertEqual(self.writes(), [])
+
+    def test_invalid_hobby_cannot_upload(self):
+        response = self.publish(fields={"hobby": "unknown-hobby"})
+        self.assertEqual(response.status_code, 400)
+        self.assertEqual(self.writes(), [])
+
+    def test_missing_hobby_cannot_upload(self):
+        response = self.publish(fields={"hobby": ""})
+        self.assertEqual(response.status_code, 422)
         self.assertEqual(self.writes(), [])
 
     def test_owner_can_edit_beginner_and_experience_fields(self):
