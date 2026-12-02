@@ -1,5 +1,12 @@
 # React + TypeScript + Vite
 
+## Finding your community
+
+Signed-in members can search for creators, communities, and hobby
+categories from Community. Advanced filters narrow communities by
+category and sort them by newest or name. Existing `/search` links
+redirect to Community.
+
 ## Testing ticket #69
 
 The assignment's TDD process and unit-test requirements are documented

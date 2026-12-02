@@ -2,7 +2,7 @@
 //we should prob get actual images for stuff like the logo and icons cause these are pretty bad
 
 
-import { BrowserRouter, Link, Route, Routes } from "react-router-dom";
+import { BrowserRouter, Link, Navigate, Route, Routes } from "react-router-dom";
 import InfoPage from "./pages/InfoPage";
 import LandingPage from "./pages/LandingPage";
 import LoginPage from "./pages/LoginPage";
@@ -11,7 +11,6 @@ import UserProfilePage from "./pages/UserProfilePage";
 import SiteLayout from "./components/SiteLayout";
 import HomePage from "./pages/HomePage";
 import SettingsPage from "./pages/SettingsPage";
-import SearchPage from "./pages/SearchPage";
 import SharePage from "./pages/SharePage";
 import BrowsePage from "./pages/BrowsePage";
 import CommunityPage from "./pages/CommunityPage";
@@ -103,7 +102,7 @@ function App() {
               path="/community"
               element={<CommunityPage />}
             />
-            <Route path="/search" element={<SearchPage />} />
+            <Route path="/search" element={<Navigate to="/community" replace />} />
             <Route path="/messages" element={<DM />} />
             <Route
               path="/settings"

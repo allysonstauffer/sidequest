@@ -1,6 +1,4 @@
-.user-search-page { display: block; }
-.user-search-page .form-card { max-width: 720px; }
-.user-search-heading { margin: 1.75rem 0 1rem; color: #d8d8f6; font-size: 1.25rem; }
+.creator-search { margin-top: 40px; }
 .user-search-message { margin-top: 1.25rem; color: #d8d8f6; }
 .user-search-results {
   display: grid;

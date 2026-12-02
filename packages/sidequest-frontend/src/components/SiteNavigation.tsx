@@ -2,14 +2,11 @@ import { useRef, useState, type KeyboardEvent } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import {
   CircleHelp,
-  Handshake,
   House,
   LayoutDashboard,
   LogIn,
   Menu,
   MessageCircle,
-  PlusCircle,
-  Search,
   Settings,
   UserRound,
   UsersRound,
@@ -17,24 +14,21 @@ import {
 } from "lucide-react";
 import { useAuth } from "../auth/useAuth";
 import UnreadMessagesBadge from "../messages/UnreadMessagesBadge";
+import { useNotifications } from "../notifications/useNotifications";
 import LogoutButton from "./LogoutButton";
-import NotificationBell from "./NotificationBell";
 import "./SiteNavigation.css";
 
-const navigation = [
+const guestNavigation = [
   { to: "/", label: "Home", icon: House },
-  { to: "/feed", label: "Feed", icon: LayoutDashboard },
-  { to: "/community", label: "Community", icon: UsersRound },
-  { to: "/search", label: "Search", icon: Search },
-  { to: "/messages", label: "Messages", icon: MessageCircle },
-  { to: "/settings", label: "Settings", icon: Settings },
   { to: "/info", label: "About", icon: CircleHelp }
 ];
 
 const accountNavigation = [
+  { to: "/feed", label: "Feed", icon: LayoutDashboard },
+  { to: "/community", label: "Community", icon: UsersRound },
+  { to: "/messages", label: "Messages", icon: MessageCircle },
   { to: "/profile", label: "Profile", icon: UserRound },
-  { to: "/collaborations", label: "Collaborations", icon: Handshake },
-  { to: "/share", label: "Share", icon: PlusCircle }
+  { to: "/settings", label: "Settings", icon: Settings }
 ];
 
 export default function SiteNavigation() {
@@ -44,6 +38,7 @@ export default function SiteNavigation() {
 
 function NavigationHeader() {
   const { session, loading } = useAuth();
+  const { unreadCount, error: notificationError } = useNotifications();
   const [open, setOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
 
@@ -74,10 +69,7 @@ function NavigationHeader() {
         className="shared-navigation"
         data-open={open}
         aria-label="Primary navigation">
-        {[
-          ...navigation.filter(({ to }) => session || to === "/" || to === "/info"),
-          ...(session ? accountNavigation : [])
-        ].map(
+        {(session ? accountNavigation : guestNavigation).map(
           ({ to, label, icon: Icon }) => (
             <NavLink
               key={to}
@@ -90,10 +82,17 @@ function NavigationHeader() {
               <Icon aria-hidden="true" />
               <span>{label}</span>
               {to === "/messages" && session && <UnreadMessagesBadge />}
+              {to === "/profile" && notificationError && (
+                <span className="shared-notification-count" aria-label="Notifications unavailable">!</span>
+              )}
+              {to === "/profile" && !notificationError && unreadCount > 0 && (
+                <span className="shared-notification-count" aria-label={`${unreadCount} unread notifications`}>
+                  {unreadCount > 99 ? "99+" : unreadCount}
+                </span>
+              )}
             </NavLink>
           )
         )}
-        {session && <NotificationBell onNavigate={() => setOpen(false)} />}
         {!loading && (
           session ? (
             <LogoutButton />
@@ -115,5 +114,11 @@ function NavigationHeader() {
 }
 
 export function SiteFooter() {
-  return <footer className="site-footer">SideQuest</footer>;
+  const { session } = useAuth();
+  return (
+    <footer className="site-footer">
+      <span>SideQuest</span>
+      {session && <Link to="/info">About</Link>}
+    </footer>
+  );
 }

@@ -3,13 +3,14 @@
 import { useState } from "react";
 import type { Session } from "@supabase/supabase-js";
 import { afterEach, expect, test, vi } from "vitest";
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { MemoryRouter, Route, Routes, useLocation } from "react-router-dom";
 import { AuthContext } from "../../src/auth/useAuth";
 import RequireAuth from "../../src/components/RequireAuth";
 import RequireOnboarding from "../../src/components/RequireOnboarding";
 import SiteNavigation from "../../src/components/SiteNavigation";
 import LoginPage from "../../src/pages/LoginPage";
+import { NotificationsContext } from "../../src/notifications/useNotifications";
 
 vi.mock("../../src/lib/supabase", () => ({
   supabase: { auth: { signOut: vi.fn() } }
@@ -57,6 +58,25 @@ test("menu closes on Escape and when navigating", () => {
   fireEvent.click(screen.getByRole("link", { name: "About" }));
   expect(screen.getByRole("button", { name: "Menu" }).getAttribute("aria-expanded")).toBe("false");
   expect(screen.getByText('{"path":"/info","state":null}')).toBeTruthy();
+});
+
+test("profile keeps unread notification visibility without another navigation item", () => {
+  render(
+    <MemoryRouter>
+      <AuthContext.Provider value={{ session, loading: false, mfaStatus: "satisfied" }}>
+        <NotificationsContext.Provider value={{
+          unreadCount: 3, revision: 0, connected: true, error: "",
+          refresh: () => {}, markRead: async () => {}
+        }}>
+          <SiteNavigation />
+        </NotificationsContext.Provider>
+      </AuthContext.Provider>
+    </MemoryRouter>
+  );
+  const nav = screen.getByRole("navigation", { name: "Primary navigation" });
+  expect(within(nav).getAllByRole("link")).toHaveLength(5);
+  expect(within(nav).getByRole("link", { name: /profile.*3 unread notifications/i })).toBeTruthy();
+  expect(within(nav).getByRole("button", { name: "Log out" })).toBeTruthy();
 });
 
 test("login and onboarding retain a protected destination including query and hash", async () => {

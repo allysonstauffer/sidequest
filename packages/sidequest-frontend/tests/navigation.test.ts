@@ -29,6 +29,9 @@ test("shared navigation and return paths work across layouts", async () => {
     const { default: InfoPage } = await server.ssrLoadModule(
       "/src/pages/InfoPage.tsx"
     );
+    const { default: ProfilePage } = await server.ssrLoadModule(
+      "/src/pages/ProfilePage.tsx"
+    );
     const { AuthContext } = await server.ssrLoadModule("/src/auth/useAuth.ts");
     const { getReturnPath } = await server.ssrLoadModule("/src/auth/returnPath.ts");
 
@@ -58,18 +61,16 @@ test("shared navigation and return paths work across layouts", async () => {
     }
 
     const guestLinks = ["/", "/info", "/login"];
-    const signedInLinks = [
-      "/", "/feed", "/community", "/search", "/messages", "/settings",
-      "/info", "/profile", "/collaborations", "/share", "/notifications"
-    ];
+    const signedInLinks = ["/feed", "/community", "/messages", "/profile", "/settings"];
     for (const session of [null, {}]) {
-      for (const path of ["/", "/info", "/login", "/feed", "/messages", "/notifications"]) {
+      for (const path of ["/", "/info", "/login", "/feed", "/community", "/messages", "/profile", "/settings"]) {
         const layouts = [SiteLayout, DashboardLayout].map((layout) => {
           const markup = render(layout, path, session);
           assert.equal((markup.match(/aria-label="Primary navigation"/g) ?? []).length, 1);
+          assert.equal(/<footer[^>]*>[\s\S]*href="\/info"/.test(markup), Boolean(session));
+          assert.equal(markup.includes(">Log out</button>"), Boolean(session));
           return links(markup).filter((link) =>
-            link.className.includes("shared-nav-link") ||
-            link.className.includes("notification-bell")
+            link.className.includes("shared-nav-link")
           );
         });
         assert.deepEqual(layouts[0], layouts[1]);
@@ -89,6 +90,20 @@ test("shared navigation and return paths work across layouts", async () => {
       const actions = links(render(InfoPage, "/info", session));
       assert.equal(actions.filter((link) => link.href === expectedHref).length, 2);
       assert.ok(actions.some((link) => link.href === "/"));
+    }
+
+    const profileLinks = links(render(ProfilePage, "/profile", {
+      user: {
+        id: "user-1",
+        aud: "authenticated",
+        created_at: "2020-01-01",
+        app_metadata: {},
+        user_metadata: {}
+      },
+      access_token: "test"
+    }));
+    for (const href of ["/collaborations", "/settings", "/share", "/notifications"]) {
+      assert.ok(profileLinks.some((link) => link.href === href), `${href} is accessible from profile`);
     }
 
     assert.equal(getReturnPath({ from: "/projects/123?tab=comments#latest" }), "/projects/123?tab=comments#latest");

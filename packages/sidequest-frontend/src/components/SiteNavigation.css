@@ -39,8 +39,7 @@
   gap: 4px;
 }
 
-.shared-nav-link,
-.shared-navigation .notification-bell {
+.shared-nav-link {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -55,7 +54,6 @@
 }
 
 .shared-nav-link svg,
-.shared-navigation .notification-bell svg,
 .shared-menu-toggle svg {
   width: 18px;
   height: 18px;
@@ -63,13 +61,11 @@
   stroke-width: 2.5;
 }
 
-.shared-nav-link:hover,
-.shared-navigation .notification-bell:hover {
+.shared-nav-link:hover {
   background: #ffffff0d;
 }
 
-.shared-nav-link.active,
-.shared-navigation .notification-bell.active {
+.shared-nav-link.active {
   background: #302a36;
   color: #ffffff;
 }
@@ -85,6 +81,19 @@
 .shared-navigation .messages-link > .unread-messages-badge {
   position: static;
   box-shadow: none;
+}
+
+.shared-notification-count {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: #ff5477;
+  color: #17131c;
+  font-size: 11px;
 }
 
 .shared-menu-toggle {
