@@ -1,20 +1,31 @@
-import DashboardLayout from "../components/DashboardLayout"
+import { useAuth } from "../auth/useAuth";
+import DashboardLayout from "../components/DashboardLayout";
+import SidequestEvents from "../components/SidequestEvents";
 
 function BrowsePage() {
+  const { session } = useAuth();
+
+  if (!session) {
+    return <p role="status">Loading activities…</p>;
+  }
+
   return (
     <DashboardLayout>
-      <div className="page-shell">
+      <main className="page-shell">
         <div className="page-header">
           <div>
             <p className="eyebrow">Explore</p>
-            <h2>Discover next ideas</h2>
+            <h1>Browse activities</h1>
+            <p>Find upcoming sidequests and RSVP to join.</p>
           </div>
         </div>
 
-        <p className="empty-state">
-          There are no ideas to discover yet.
-        </p>
-      </div>
+        <SidequestEvents
+          key={session.user.id}
+          viewerId={session.user.id}
+          title="Upcoming sidequests"
+        />
+      </main>
     </DashboardLayout>
   );
 }
