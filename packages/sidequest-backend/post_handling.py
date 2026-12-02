@@ -231,6 +231,7 @@ class ProjectUpdate(BaseModel):
     description: str | None = None
     beginner_friendly: bool = False
     skill_level: Literal["Beginner", "Intermediate", "Advanced", "Expert"] | None = None
+    hobby: str | None = None
 
 
 class AccountDeletion(BaseModel):
@@ -381,6 +382,7 @@ def upload(
     attachment: UploadFile = File(...),
     title: str = Form(...),
     description: str = Form(""),
+    hobby: str = Form(...),
     looking_for_collaborators: bool = Form(False),
     beginner_friendly: bool = Form(False),
     skill_level: str = Form(""),
@@ -394,10 +396,21 @@ def upload(
     if not title or len(title) > 200:
         raise HTTPException(status_code=400, detail="err: must be 1 to 200 characters.")
     skill_level = skill_level.strip()
+    hobby = hobby.strip()
+    if not hobby or len(hobby) > 60:
+        raise HTTPException(status_code=400, detail="Choose a hobby for your project.")
     if skill_level and skill_level not in {"Beginner", "Intermediate", "Advanced", "Expert"}:
         raise HTTPException(status_code=400, detail="Choose a valid experience level.")
 
     supabase, user = authenticated_client(authorization)
+
+    try:
+        category = supabase.table("hobby_categories").select("id").eq("id", hobby).limit(1).execute()
+    except Exception as exc:
+        logging.exception("Could not validate project hobby")
+        raise HTTPException(status_code=502, detail="Could not check the hobby. Please try again.") from exc
+    if not category.data:
+        raise HTTPException(status_code=400, detail="Choose an available hobby.")
 
     check_upload_quota(supabase, "project-media")
 
@@ -458,6 +471,7 @@ def upload(
                 "author_id": str(user.id),
                 "title": title,
                 "description": description or None,
+                "hobby": hobby,
                 "media_urls": [public_url],
                 "looking_for_collaborators": looking_for_collaborators,
                 "beginner_friendly": beginner_friendly,
@@ -503,6 +517,8 @@ def update_upload(
         changes["beginner_friendly"] = project.beginner_friendly
     if "skill_level" in project.model_fields_set:
         changes["skill_level"] = project.skill_level
+    if "hobby" in project.model_fields_set:
+        changes["hobby"] = project.hobby
     # The owner or a user granted edit access may update; the database decides.
     try:
         result = client.rpc("update_project_details", {

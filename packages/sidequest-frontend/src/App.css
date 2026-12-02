@@ -122,6 +122,42 @@
   width: 100%;
 }
 
+.app-shell .feed-tabs {
+  display: flex;
+  gap: 6px;
+  width: fit-content;
+  padding: 4px;
+  border: 1px solid #574b61;
+  border-radius: 12px;
+  background: #211d27;
+}
+
+.app-shell .feed-tabs button {
+  min-height: 40px;
+  padding: 8px 18px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #cdbfd8;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.app-shell .feed-tabs button:hover {
+  color: #fff;
+}
+
+.app-shell .feed-tabs button[aria-selected="true"] {
+  background: #b18fcf;
+  color: #211b29;
+}
+
+.app-shell .feed-tabs button:focus-visible {
+  outline: 2px solid var(--sq-spark);
+  outline-offset: 2px;
+}
+
 .app-shell .greeting-wrap {
   display: flex;
   flex-direction: column;
