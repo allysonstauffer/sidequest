@@ -34,8 +34,13 @@ function HomePage() {
           <div className="greeting-wrap">
             <h1>
               Good {getTimeOfDay()},{" "}
-              {session.user.user_metadata.display_name ??
-                "there"}
+              {session.user.user_metadata.display_name != null ? (
+                <span className="greeting-name">
+                  {session.user.user_metadata.display_name}
+                </span>
+              ) : (
+                "there"
+              )}
               !
             </h1>
 

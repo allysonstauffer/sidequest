@@ -145,6 +145,10 @@
   letter-spacing: -0.04em;
 }
 
+.app-shell .greeting-name {
+  text-transform: capitalize;
+}
+
 .app-shell .greeting-wrap p {
   margin: 0;
   color: rgba(151, 136, 151, 0.9);
