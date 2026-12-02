@@ -3,7 +3,11 @@ import { NavLink } from "react-router-dom";
 import { useNotifications } from "../notifications/useNotifications";
 import "../notifications/Notifications.css";
 
-export default function NotificationBell() {
+export default function NotificationBell({
+  onNavigate
+}: {
+  onNavigate?: () => void;
+}) {
   const { unreadCount, error } = useNotifications();
   return (
     <NavLink
@@ -11,6 +15,7 @@ export default function NotificationBell() {
       className={({ isActive }) =>
         `notification-bell${isActive ? " active" : ""}`
       }
+      onClick={onNavigate}
       aria-label={`Notifications${error ? ", unavailable" : unreadCount ? `, ${unreadCount} unread` : ""}`}>
       <Bell size={23} aria-hidden="true" />
       <span>Notifications</span>

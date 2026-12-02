@@ -1,10 +1,11 @@
 import { useEffect, useState, type FormEvent } from "react";
-import { Link, Navigate } from "react-router-dom";
+import { Link, Navigate, useLocation } from "react-router-dom";
 import { useAuth } from "../auth/useAuth";
 import type { AuthService } from "../auth/authService";
 import { supabaseAuthService } from "../auth/supabaseAuthService";
 import { useAuthForms } from "../auth/useAuthForms";
 import { supabase } from "../lib/supabase";
+import { getReturnPath } from "../auth/returnPath";
 
 type TotpFactor = {
   id: string;
@@ -145,6 +146,7 @@ export default function LoginPage({
   authService?: AuthService;
 }) {
   const { session, loading, mfaStatus } = useAuth();
+  const location = useLocation();
   const {
     pendingAction,
     loginNotice,
@@ -247,7 +249,7 @@ export default function LoginPage({
       </section>
     );
   }
-  if (session) return <Navigate to="/feed" replace />;
+  if (session) return <Navigate to={getReturnPath(location.state)} replace />;
   return (
     <div className="site-page auth-page">
       <section className="auth-section" aria-labelledby="login-heading">

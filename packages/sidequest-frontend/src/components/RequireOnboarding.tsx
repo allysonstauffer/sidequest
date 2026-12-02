@@ -1,6 +1,7 @@
 import {
   Navigate,
-  Outlet
+  Outlet,
+  useLocation
 } from "react-router-dom";
 
 import { useAuth } from "../auth/useAuth";
@@ -21,6 +22,8 @@ export default function RequireOnboarding({
   preferenceService = supabasePreferenceService
 }: Props) {
   const { session, loading: authLoading } = useAuth();
+  const location = useLocation();
+  const from = `${location.pathname}${location.search}${location.hash}`;
   const userId = session?.user.id ?? "";
 
   const { loading, data, error, reload } =
@@ -31,11 +34,11 @@ export default function RequireOnboarding({
   }
 
   if (!session) {
-    return <Navigate to="/login" replace />;
+    return <Navigate to="/login" state={{ from }} replace />;
   }
 
   if (!hasUsername(session.user)) {
-    return <Navigate to="/onboarding" replace />;
+    return <Navigate to="/onboarding" state={{ from }} replace />;
   }
 
   if (loading) {
@@ -55,7 +58,7 @@ export default function RequireOnboarding({
   }
 
   if (!data.complete) {
-    return <Navigate to="/onboarding" replace />;
+    return <Navigate to="/onboarding" state={{ from }} replace />;
   }
 
   return <Outlet />;

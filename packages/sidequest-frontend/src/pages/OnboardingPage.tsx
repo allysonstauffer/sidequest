@@ -1,9 +1,10 @@
 import { useEffect, useState, type FormEvent } from "react";
 
-import { Navigate, useNavigate, useSearchParams } from "react-router-dom";
+import { Navigate, useLocation, useNavigate, useSearchParams } from "react-router-dom";
 
 import { useAuth } from "../auth/useAuth";
 import { hasUsername } from "../auth/hasUsername";
+import { getReturnPath } from "../auth/returnPath";
 import { isUsernameAvailable } from "../auth/usernameAvailability";
 import InterestSkillPicker from "../components/InterestSkillPicker";
 import { useHobbyCategories } from "../hobbies/useHobbyCategories";
@@ -30,6 +31,8 @@ export default function OnboardingPage({
   preferenceService = supabasePreferenceService
 }: Props) {
   const { session, loading: authLoading } = useAuth();
+  const location = useLocation();
+  const returnPath = getReturnPath(location.state);
   const [searchParams] = useSearchParams();
   const userId = session?.user.id ?? "";
   const {
@@ -72,7 +75,7 @@ export default function OnboardingPage({
   }
 
   if (data.complete && !searchParams.has("edit")) {
-    return <Navigate to="/feed" replace />;
+    return <Navigate to={returnPath} replace />;
   }
 
   if (categoriesStatus === "loading") {
@@ -101,6 +104,7 @@ export default function OnboardingPage({
         initialPreferences={data.preferences}
         categories={categories}
         preferenceService={preferenceService}
+        returnPath={returnPath}
       />
     </section>
   );
@@ -200,11 +204,13 @@ function UsernameSetup() {
 function OnboardingForm({
   initialPreferences,
   categories,
-  preferenceService
+  preferenceService,
+  returnPath
 }: {
   initialPreferences: Preference[];
   categories: HobbyCategory[];
   preferenceService: PreferenceService;
+  returnPath: string;
 }) {
   const navigate = useNavigate();
 
@@ -219,7 +225,7 @@ function OnboardingForm({
     const saved = await save();
 
     if (saved) {
-      navigate("/feed", { replace: true });
+      navigate(returnPath, { replace: true });
     }
   }
 

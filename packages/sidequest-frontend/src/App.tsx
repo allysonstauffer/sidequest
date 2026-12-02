@@ -2,7 +2,7 @@
 //we should prob get actual images for stuff like the logo and icons cause these are pretty bad
 
 
-import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { BrowserRouter, Link, Route, Routes } from "react-router-dom";
 import InfoPage from "./pages/InfoPage";
 import LandingPage from "./pages/LandingPage";
 import LoginPage from "./pages/LoginPage";
@@ -47,6 +47,16 @@ function App() {
           <Route
             path="reset-password"
             element={<ResetPasswordPage />}
+          />
+          <Route
+            path="*"
+            element={
+              <section className="site-page">
+                <h1>Page not found</h1>
+                <p>That page doesn’t exist or may have moved.</p>
+                <Link className="site-button" to="/">Back to home</Link>
+              </section>
+            }
           />
           <Route element={<RequireAuth />}>
             <Route

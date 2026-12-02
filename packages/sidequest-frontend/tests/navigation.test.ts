@@ -7,7 +7,7 @@ import { MemoryRouter } from "react-router-dom";
 import react from "@vitejs/plugin-react";
 import { createServer } from "vite";
 
-test("navigation links and active states follow the current route", async () => {
+test("shared navigation and return paths work across layouts", async () => {
   const server = await createServer({
     configFile: false,
     envDir: false,
@@ -30,6 +30,7 @@ test("navigation links and active states follow the current route", async () => 
       "/src/pages/InfoPage.tsx"
     );
     const { AuthContext } = await server.ssrLoadModule("/src/auth/useAuth.ts");
+    const { getReturnPath } = await server.ssrLoadModule("/src/auth/returnPath.ts");
 
     function render(component: ComponentType, path: string, session: Partial<Session> | null = null) {
       return renderToStaticMarkup(
@@ -51,49 +52,38 @@ test("navigation links and active states follow the current route", async () => 
           href: attributes.match(/href="([^"]+)"/)?.[1],
           active: attributes.includes('aria-current="page"'),
           className: attributes.match(/class="([^"]*)"/)?.[1] ?? "",
-          marker: content.includes('class="active-marker"'),
           text: content.replace(/<[^>]*>/g, "").trim()
         })
       );
     }
 
-    const landing = links(render(SiteLayout, "/"));
-    for (const [label, href] of [
-      ["Home", "/"],
-      ["Community", "/community"],
-      ["Search", "/search"],
-      ["Messages", "/messages"],
-      ["Settings", "/settings"]
-    ]) {
-      const matches = landing.filter((link) => link.text === label);
-      assert.equal(matches.length, 2, `${label} appears in desktop and mobile navigation`);
-      for (const link of matches) {
-        assert.equal(link.href, href);
-        assert.equal(link.active, href === "/");
+    const guestLinks = ["/", "/info", "/login"];
+    const signedInLinks = [
+      "/", "/feed", "/community", "/search", "/messages", "/settings",
+      "/info", "/profile", "/collaborations", "/share", "/notifications"
+    ];
+    for (const session of [null, {}]) {
+      for (const path of ["/", "/info", "/login", "/feed", "/messages", "/notifications"]) {
+        const layouts = [SiteLayout, DashboardLayout].map((layout) => {
+          const markup = render(layout, path, session);
+          assert.equal((markup.match(/aria-label="Primary navigation"/g) ?? []).length, 1);
+          return links(markup).filter((link) =>
+            link.className.includes("shared-nav-link") ||
+            link.className.includes("notification-bell")
+          );
+        });
+        assert.deepEqual(layouts[0], layouts[1]);
+        const nav = layouts[0];
+        const expectedLinks = session ? signedInLinks : guestLinks;
+        assert.deepEqual(nav.map((link) => link.href), expectedLinks);
+        for (const href of expectedLinks) {
+          const link = nav.find((item) => item.href === href);
+          assert.ok(link, `${href} exists on ${path}`);
+          assert.equal(link.active, href === path, `${href} active state on ${path}`);
+        }
+        assert.equal(nav.some((item) => item.href === "/profile"), Boolean(session));
       }
     }
-
-    for (const path of ["/info", "/profile", "/profile/example"]) {
-      const header = links(render(SiteLayout, path));
-      for (const [label, href] of [
-        ["Home", "/"],
-        ["Feed", "/feed"],
-        ["Info", "/info"],
-        ["Profile", "/profile"]
-      ]) {
-        const link = header.find((item) => item.text === label);
-        assert.ok(link, `${label} header link exists`);
-        assert.equal(link.href, href);
-        assert.equal(link.active, path === href || path.startsWith(`${href}/`));
-      }
-    }
-
-    const login = links(render(SiteLayout, "/login")).find(
-      (link) => link.text === "Log in"
-    );
-    assert.ok(login);
-    assert.equal(login.href, "/login");
-    assert.ok(login.className.split(" ").includes("active"));
 
     for (const [session, expectedHref] of [[null, "/login"], [{}, "/feed"]] as const) {
       const actions = links(render(InfoPage, "/info", session));
@@ -101,45 +91,11 @@ test("navigation links and active states follow the current route", async () => 
       assert.ok(actions.some((link) => link.href === "/"));
     }
 
-    const messages = links(render(SiteLayout, "/messages", {})).find(
-      (link) => link.text === "Messages"
-    );
-    assert.ok(messages);
-    assert.equal(messages.href, "/messages");
-    assert.ok(messages.className.split(" ").includes("active"));
-
-    for (const component of [SiteLayout, DashboardLayout]) {
-      for (const path of ["/notifications", "/info"]) {
-        const notification = links(render(component, path, {})).find(
-          (link) => link.href === "/notifications"
-        );
-        assert.ok(notification);
-        assert.equal(notification.active, path === "/notifications");
-        assert.equal(
-          notification.className.split(" ").includes("active"),
-          path === "/notifications"
-        );
-      }
+    assert.equal(getReturnPath({ from: "/projects/123?tab=comments#latest" }), "/projects/123?tab=comments#latest");
+    for (const from of ["//example.com", "/\\example.com", "/login", "/LOGIN", "/a/../login", "/login?next=/feed", "https://example.com", "/feed\n"]) {
+      assert.equal(getReturnPath({ from }), "/feed");
     }
-
-    for (const [label, href] of [
-      ["Feed", "/feed"],
-      ["Community", "/community"],
-      ["Search", "/search"],
-      ["Messages", "/messages"],
-      ["Settings", "/settings"]
-    ]) {
-      for (const path of [href, `${href}/nested`]) {
-        const dashboard = links(render(DashboardLayout, path));
-        for (const item of dashboard.filter((link) =>
-          ["Feed", "Community", "Search", "Messages", "Settings"].includes(link.text)
-        )) {
-          assert.equal(item.active, item.text === label);
-          assert.equal(item.marker, item.active);
-        }
-        assert.equal(dashboard.find((item) => item.text === label)?.href, href);
-      }
-    }
+    assert.equal(getReturnPath(null), "/feed");
   } finally {
     await server.close();
   }
