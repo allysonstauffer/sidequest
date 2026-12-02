@@ -124,6 +124,9 @@ function eventQuery() {
     order() {
       return this;
     },
+    is() {
+      return this;
+    },
     limit() {
       return this;
     },

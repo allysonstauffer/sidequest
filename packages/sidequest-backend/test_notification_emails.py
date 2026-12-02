@@ -41,6 +41,10 @@ JOB = {
     "project_id": "00000000-0000-4000-8000-000000000004",
     "project_title": "Paper garden",
     "created_at": "2026-11-15T12:00:00Z",
+    "sidequest_id": "00000000-0000-4000-8000-000000000005",
+    "sidequest_title": "Garden meetup",
+    "sidequest_starts_at": "2026-12-04T12:00:00Z",
+    "sidequest_location": "Park",
 }
 
 
@@ -124,8 +128,8 @@ class TemplateTests(unittest.TestCase):
     def test_comments_cohost_and_collaboration_have_specific_templates(self):
         cases = (
             ("project_comment", "commented on your project", f"/projects/{JOB['project_id']}"),
-            ("sidequest_comment", "commented on your sidequest", "/feed"),
-            ("cohost_invite", "added you as a co-host", "/feed"),
+            ("sidequest_comment", "commented on your sidequest", f"/sidequests/{JOB['sidequest_id']}"),
+            ("cohost_invite", "added you as a co-host", f"/sidequests/{JOB['sidequest_id']}"),
             ("collaboration_request", "requested to collaborate", "/collaborations"),
         )
         for event, wording, destination in cases:

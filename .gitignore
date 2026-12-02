@@ -10,3 +10,6 @@ __pycache__/
 *.mjs
 *.test.ts
 !packages/sidequest-frontend/tests/unit/supabasePreferenceService.test.ts
+!supabase/migrations/202612020001_complete_notifications.sql
+!supabase/tests/complete_notifications.test.mjs
+!supabase/tasks/schedule_notifications.sql

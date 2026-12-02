@@ -5,6 +5,7 @@ import { useAuth } from "../auth/useAuth";
 import { supabase } from "../lib/supabase";
 import { isUsernameAvailable } from "../auth/usernameAvailability";
 import MfaSettings from "../components/MfaSettings";
+import NotificationSettings from "../notifications/NotificationSettings";
 import "./SettingsPage.css";
 
 function SettingsPage() {
@@ -191,6 +192,7 @@ function SettingsPage() {
         </div>
 
         <div className="settings-sections">
+          <NotificationSettings />
           <section
             className="settings-card"
             aria-labelledby="username-heading">

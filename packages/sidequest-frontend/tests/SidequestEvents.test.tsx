@@ -16,11 +16,12 @@ import SidequestEvents from "../src/components/SidequestEvents";
 const mocks = vi.hoisted(() => ({
   from: vi.fn(),
   insertRsvp: vi.fn(),
-  deleteRsvp: vi.fn()
+  deleteRsvp: vi.fn(),
+  rpc: vi.fn()
 }));
 
 vi.mock("../src/lib/supabase", () => ({
-  supabase: { from: mocks.from }
+  supabase: { from: mocks.from, rpc: mocks.rpc }
 }));
 
 vi.mock("../src/hobbies/useHobbyCategories", () => ({
@@ -51,6 +52,9 @@ function queryResult(data: unknown[]) {
     gt() {
       return this;
     },
+    is() {
+      return this;
+    },
     order() {
       return this;
     },
@@ -67,11 +71,18 @@ function queryResult(data: unknown[]) {
   };
 }
 
-function renderEvents(rsvped = false) {
+function renderEvents(
+  rsvped = false,
+  options: {
+    row?: typeof event & { cancelled_at?: string | null };
+    sidequestId?: string;
+  } = {}
+) {
+  const row = options.row ?? event;
   mocks.insertRsvp.mockResolvedValue({ error: null });
   mocks.deleteRsvp.mockReturnValue(queryResult([]));
   mocks.from.mockImplementation((table: string) => {
-    if (table === "sidequests") return queryResult([event]);
+    if (table === "sidequests") return queryResult([row]);
     if (table === "sidequest_rsvps") {
       return {
         ...queryResult(
@@ -100,6 +111,7 @@ function renderEvents(rsvped = false) {
         <SidequestEvents
           viewerId="user-1"
           title="Upcoming sidequests"
+          sidequestId={options.sidequestId}
         />
       </MemoryRouter>
     </AuthContext.Provider>
@@ -143,6 +155,96 @@ afterEach(() => {
   vi.unstubAllGlobals();
   vi.unstubAllEnvs();
   vi.resetAllMocks();
+});
+
+test("a cancelled sidequest detail stays visible without RSVP, calendar, or editing actions", async () => {
+  renderEvents(true, {
+    row: { ...event, cancelled_at: "2026-12-02T12:00:00Z" },
+    sidequestId: event.id
+  });
+  await screen.findByText("This sidequest has been cancelled.");
+  expect(
+    screen.getByRole("heading", { name: event.title })
+  ).toBeTruthy();
+  expect(
+    screen.queryByRole("button", {
+      name: /RSVP|Add to calendar|Actions for/
+    })
+  ).toBeNull();
+  expect(screen.queryByRole("searchbox")).toBeNull();
+});
+
+test("the primary host confirms cancellation once and the details reflect the saved state", async () => {
+  const row = {
+    ...event,
+    host_id: "user-1",
+    cancelled_at: null as string | null
+  };
+  renderEvents(false, { row, sidequestId: event.id });
+  let finish!: (value: unknown) => void;
+  mocks.rpc.mockReturnValueOnce(
+    new Promise((resolve) => {
+      finish = resolve;
+    })
+  );
+  fireEvent.click(
+    await screen.findByRole("button", {
+      name: `Actions for ${event.title}`
+    })
+  );
+  fireEvent.click(
+    screen.getByRole("button", { name: "Cancel sidequest" })
+  );
+  expect(mocks.rpc).not.toHaveBeenCalled();
+  expect(screen.getByRole("alertdialog")).toBeTruthy();
+  const confirm = screen.getByRole("button", {
+    name: "Confirm cancellation"
+  });
+  fireEvent.click(confirm);
+  fireEvent.click(confirm);
+  expect(mocks.rpc).toHaveBeenCalledTimes(1);
+  expect(mocks.rpc).toHaveBeenCalledWith("cancel_sidequest", {
+    p_sidequest_id: event.id
+  });
+  await act(async () => {
+    row.cancelled_at = "2026-12-02T12:00:00Z";
+    finish({ data: row, error: null });
+  });
+  await screen.findByText("This sidequest has been cancelled.");
+  expect(screen.queryByRole("alertdialog")).toBeNull();
+});
+
+test("failed cancellation keeps the sidequest available and allows retry", async () => {
+  renderEvents(false, {
+    row: { ...event, host_id: "user-1" },
+    sidequestId: event.id
+  });
+  mocks.rpc.mockResolvedValue({
+    data: null,
+    error: new Error("Denied")
+  });
+  fireEvent.click(
+    await screen.findByRole("button", {
+      name: `Actions for ${event.title}`
+    })
+  );
+  fireEvent.click(
+    screen.getByRole("button", { name: "Cancel sidequest" })
+  );
+  fireEvent.click(
+    screen.getByRole("button", { name: "Confirm cancellation" })
+  );
+  await screen.findByText(
+    "Could not cancel this sidequest. Please try again."
+  );
+  expect(
+    screen.queryByText("This sidequest has been cancelled.")
+  ).toBeNull();
+  expect(
+    screen
+      .getByRole("button", { name: "Confirm cancellation" })
+      .hasAttribute("disabled")
+  ).toBe(false);
 });
 
 test("RSVP saves attendance without starting Google Calendar authorization", async () => {

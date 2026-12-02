@@ -26,11 +26,13 @@ type SidequestEvent = {
   location: string;
   hobby: string;
   skill_level: string;
+  cancelled_at: string | null;
 };
 
 type SidequestEventsProps = {
   viewerId: string;
   hostId?: string;
+  sidequestId?: string;
   allowCreate?: boolean;
   creationOnly?: boolean;
   title: string;
@@ -65,7 +67,9 @@ function parseSidequestEvent(
     ends_at: row.ends_at,
     location: row.location,
     hobby: row.hobby,
-    skill_level: row.skill_level
+    skill_level: row.skill_level,
+    cancelled_at:
+      typeof row.cancelled_at === "string" ? row.cancelled_at : null
   };
 }
 
@@ -91,6 +95,7 @@ function toLocalDateTimeInput(value: string): string {
 export default function SidequestEvents({
   viewerId,
   hostId,
+  sidequestId,
   allowCreate = false,
   creationOnly = false,
   title
@@ -132,6 +137,7 @@ export default function SidequestEvents({
   );
   const [editableIds, setEditableIds] = useState<string[]>([]);
   const [managingId, setManagingId] = useState<string | null>(null);
+  const [cancellingId, setCancellingId] = useState<string | null>(null);
   const { session } = useAuth();
   const [isUpdating, setIsUpdating] = useState(false);
   const [rsvpInProgress, setRsvpInProgress] = useState<
@@ -173,12 +179,15 @@ export default function SidequestEvents({
           let query = supabase
             .from("sidequests")
             .select(
-              "id,host_id,title,description,starts_at,ends_at,location,hobby,skill_level"
+              "id,host_id,title,description,starts_at,ends_at,location,hobby,skill_level,cancelled_at"
             )
-            .gt("starts_at", new Date().toISOString())
             .order("starts_at", { ascending: true })
             .limit(100);
 
+          if (sidequestId) query = query.eq("id", sidequestId);
+          else query = query
+            .gt("starts_at", new Date().toISOString())
+            .is("cancelled_at", null);
           if (hostId) query = query.eq("host_id", hostId);
           if (hobbyFilter)
             query = query.eq("hobby", hobbyFilter);
@@ -319,6 +328,7 @@ export default function SidequestEvents({
     hostId,
     reloadKey,
     skillFilter,
+    sidequestId,
     viewerId
   ]);
 
@@ -664,6 +674,34 @@ export default function SidequestEvents({
     }
   }
 
+  async function cancelSidequest(id: string) {
+    if (isUpdating) return;
+    setIsUpdating(true);
+    setNotice("");
+    try {
+      const { data, error } = await supabase.rpc(
+        "cancel_sidequest",
+        { p_sidequest_id: id }
+      );
+      if (error || !data?.id || !data.cancelled_at)
+        throw new Error(
+          "Could not cancel this sidequest. Please try again."
+        );
+      setCancellingId(null);
+      setOpenMenuId(null);
+      setNotice("Sidequest cancelled.");
+      setReloadKey((value) => value + 1);
+    } catch (error) {
+      setNotice(
+        error instanceof Error
+          ? error.message
+          : "Could not cancel this sidequest."
+      );
+    } finally {
+      setIsUpdating(false);
+    }
+  }
+
   return (
     <section
       className="sidequest-events"
@@ -757,7 +795,7 @@ export default function SidequestEvents({
 
       {!creationOnly ? (
         <>
-      <div
+      {!sidequestId && <div
         className="sidequest-event-filters"
         aria-label="Filter upcoming sidequests">
         <label>
@@ -811,7 +849,7 @@ export default function SidequestEvents({
             Clear filters
           </button>
         ) : null}
-      </div>
+      </div>}
       {status === "loading" ? (
         <p role="status">Loading sidequests…</p>
       ) : status === "error" ? (
@@ -828,7 +866,9 @@ export default function SidequestEvents({
         </div>
       ) : events.length === 0 ? (
         <p>
-          {search || hobbyFilter || skillFilter
+          {sidequestId
+            ? "This sidequest is unavailable."
+            : search || hobbyFilter || skillFilter
             ? "No upcoming sidequests match these filters."
             : hostId === viewerId
               ? "You have no upcoming sidequests yet."
@@ -842,8 +882,9 @@ export default function SidequestEvents({
             <article
               className="sidequest-event-card colorful-card"
               key={event.id}>
-              {(event.host_id === viewerId ||
-                editableIds.includes(event.id)) && (
+              {!event.cancelled_at &&
+                new Date(event.ends_at) > new Date() &&
+                (event.host_id === viewerId || editableIds.includes(event.id)) && (
                 <div className="sidequest-event-actions">
                   <button
                     className="sidequest-event-menu-trigger"
@@ -878,6 +919,16 @@ export default function SidequestEvents({
                           type="button"
                           onClick={() => {
                             setOpenMenuId(null);
+                            setCancellingId(event.id);
+                          }}>
+                          Cancel sidequest
+                        </button>
+                      )}
+                      {event.host_id === viewerId && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setOpenMenuId(null);
                             setManagingId(event.id);
                           }}>
                           Manage editors
@@ -886,6 +937,31 @@ export default function SidequestEvents({
                     </div>
                   )}
                 </div>
+              )}
+              {event.cancelled_at && (
+                <p role="status">This sidequest has been cancelled.</p>
+              )}
+              {cancellingId === event.id && (
+                <section
+                  role="alertdialog"
+                  aria-label={`Cancel ${event.title}?`}>
+                  <p>
+                    Cancel this sidequest? Participants will receive
+                    an alert according to their notification preferences.
+                  </p>
+                  <button
+                    type="button"
+                    disabled={isUpdating}
+                    onClick={() => void cancelSidequest(event.id)}>
+                    {isUpdating ? "Cancelling…" : "Confirm cancellation"}
+                  </button>
+                  <button
+                    type="button"
+                    disabled={isUpdating}
+                    onClick={() => setCancellingId(null)}>
+                    Keep sidequest
+                  </button>
+                </section>
               )}
               {managingId === event.id &&
                 event.host_id === viewerId &&
@@ -1091,7 +1167,9 @@ export default function SidequestEvents({
                   </div>
                 </form>
               )}
-              {hostId !== viewerId ? (
+              {!event.cancelled_at &&
+                new Date(event.starts_at) > new Date() &&
+                hostId !== viewerId ? (
                 <div className="sidequest-rsvp-actions">
                   <button
                     type="button"
