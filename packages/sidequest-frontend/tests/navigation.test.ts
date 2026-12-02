@@ -26,6 +26,9 @@ test("navigation links and active states follow the current route", async () => 
     const { default: DashboardLayout } = await server.ssrLoadModule(
       "/src/components/DashboardLayout.tsx"
     );
+    const { default: InfoPage } = await server.ssrLoadModule(
+      "/src/pages/InfoPage.tsx"
+    );
     const { AuthContext } = await server.ssrLoadModule("/src/auth/useAuth.ts");
 
     function render(component: ComponentType, path: string, session: Partial<Session> | null = null) {
@@ -92,12 +95,32 @@ test("navigation links and active states follow the current route", async () => 
     assert.equal(login.href, "/login");
     assert.ok(login.className.split(" ").includes("active"));
 
+    for (const [session, expectedHref] of [[null, "/login"], [{}, "/feed"]] as const) {
+      const actions = links(render(InfoPage, "/info", session));
+      assert.equal(actions.filter((link) => link.href === expectedHref).length, 2);
+      assert.ok(actions.some((link) => link.href === "/"));
+    }
+
     const messages = links(render(SiteLayout, "/messages", {})).find(
       (link) => link.text === "Messages"
     );
     assert.ok(messages);
     assert.equal(messages.href, "/messages");
     assert.ok(messages.className.split(" ").includes("active"));
+
+    for (const component of [SiteLayout, DashboardLayout]) {
+      for (const path of ["/notifications", "/info"]) {
+        const notification = links(render(component, path, {})).find(
+          (link) => link.href === "/notifications"
+        );
+        assert.ok(notification);
+        assert.equal(notification.active, path === "/notifications");
+        assert.equal(
+          notification.className.split(" ").includes("active"),
+          path === "/notifications"
+        );
+      }
+    }
 
     for (const [label, href] of [
       ["Feed", "/feed"],

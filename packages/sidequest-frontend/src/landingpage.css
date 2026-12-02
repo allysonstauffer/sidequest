@@ -9,7 +9,7 @@
   --nav-bg: #24242a;
   --nav-border: #56545e;
   --nav-text: #d8d8f6;
-  --nav-muted: #978897;
+  --nav-muted: #b18fcf;
   --nav-accent: #b18fcf;
   min-height: 100vh;
   background: var(--paper);
@@ -107,7 +107,7 @@
   color: var(--nav-muted);
   font: inherit;
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 700;
   text-align: left;
   text-decoration: none;
   white-space: nowrap;
@@ -120,17 +120,17 @@
   width: 19px;
   height: 19px;
   flex: 0 0 auto;
-  stroke-width: 1.9;
+  stroke-width: 2.5;
 }
 
-.landing-shell .sidebar-item:hover:not(:disabled) {
+.landing-shell .sidebar-item:hover:not(:disabled):not(.is-active) {
   background: #ffffff0d;
-  color: var(--nav-text);
+  color: var(--nav-muted);
 }
 
 .landing-shell .sidebar-item.is-active {
-  background: #494850;
-  color: var(--nav-accent);
+  background: #302a36;
+  color: #ffffff;
 }
 
 .landing-shell .sidebar-item:disabled {
@@ -513,7 +513,7 @@
     color: var(--nav-muted);
     font: inherit;
     font-size: 10px;
-    font-weight: 600;
+    font-weight: 700;
     text-decoration: none;
     white-space: nowrap;
   }
@@ -521,12 +521,12 @@
   .landing-shell .mobile-nav-item svg {
     width: 19px;
     height: 19px;
-    stroke-width: 1.9;
+    stroke-width: 2.5;
   }
 
   .landing-shell .mobile-nav-item.is-active {
-    background: #494850;
-    color: var(--nav-accent);
+    background: #302a36;
+    color: #ffffff;
   }
 
   .landing-shell .mobile-nav-item:disabled {

@@ -2,7 +2,7 @@
   display: flex;
   width: 100%;
   min-height: 100vh;
-  background: #2c2c34;
+  background: #000000;
   color: #d8d8f6;
 }
 
@@ -125,14 +125,14 @@
   gap: 14px;
   background: transparent;
   border: 1px solid rgba(231, 229, 228, 0.8);
-  color: #d8d8f6;
+  color: #b18fcf;
   transition: all 0.2s ease;
 }
 
 .app-shell .nav-item.active {
-  background: #b18fcf;
+  background: #302a36;
   border-color: #b18fcf;
-  color: #2c2c34;
+  color: #ffffff;
 }
 
 .app-shell .nav-icon {
@@ -145,7 +145,21 @@
   flex: 1;
   text-align: left;
   font-size: 14px;
-  font-weight: 500;
+  font-weight: 700;
+}
+
+.app-shell .nav-list .notification-bell {
+  color: #b18fcf;
+  font-weight: 700;
+}
+
+.app-shell .nav-list .notification-bell.active {
+  background: #302a36;
+  color: #ffffff;
+}
+
+.app-shell .nav-list .notification-bell svg {
+  stroke-width: 2.5;
 }
 
 .app-shell .active-marker {
@@ -212,7 +226,7 @@
 .app-shell .feed {
   flex: 1 1 auto;
   min-width: 0;
-  background: #2c2c34;
+  background: #000000;
   padding: 32px 38px 40px 54px;
   display: flex;
   flex-direction: column;
@@ -708,7 +722,7 @@
 .app-shell .page-shell {
   min-height: 100vh;
   padding: 40px 48px 48px;
-  background: #2c2c34;
+  background: #000000;
 }
 
 .app-shell .page-shell--compact {

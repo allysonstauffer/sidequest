@@ -249,167 +249,174 @@ export default function LoginPage({
   }
   if (session) return <Navigate to="/feed" replace />;
   return (
-    <section className="site-page">
-      <p className="site-eyebrow">Welcome!</p>
-      <h1>Log in</h1>
-      <button
-        type="button"
-        className="site-button"
-        onClick={() => void handleGoogleSignIn()}
-        disabled={busy || googleBusy}>
-        {googleBusy ? "Connecting to Google…" : "Continue with Google"}
-      </button>
-      {googleNotice && <p className="site-notice" role="alert">{googleNotice}</p>}
-      <form
-        className="site-form"
-        onSubmit={handleSubmit}
-        aria-busy={pendingAction === "signin"}
-        aria-label="Log in">
-        <fieldset disabled={busy}>
-          <label>
-            Email
-            <input
-              name="email"
-              type="email"
-              autoComplete="email"
-              onChange={() => changeEmail("signin")}
-              required
-            />
-          </label>
-          <label>
-            Password
-            <input
-              name="password"
-              type="password"
-              autoComplete="current-password"
-              required
-            />
-          </label>
-          <button
-            type="submit"
-            className="site-button site-button-primary">
-            {pendingAction === "signin"
-              ? "Logging in…"
-              : "Log in"}
-          </button>
-        </fieldset>
-        {loginNotice && (
-          <p className="site-notice" role="status">
-            {loginNotice}
-          </p>
-        )}
-      </form>
-      <p>
-        <Link to="/forgot-password" className="site-text-link">
-          Forgot password?
-        </Link>
-      </p>
-      <h2>Create an account</h2>
-      <form
-        className="site-form"
-        onSubmit={handleSignUp}
-        aria-busy={pendingAction === "signup"}
-        aria-label="Sign up">
-        <fieldset disabled={busy}>
-          <label>
-            Username
-            <input
-              name="user"
-              type="text"
-              autoComplete="username"
-              value={username}
-              maxLength={40}
-              onChange={(event) => {
-                setUsername(event.target.value);
-                setUsernameStatus(event.target.value.trim() ? "checking" : "idle");
-              }}
-              required
-            />
-            {usernameStatus === "checking" && <span role="status">Checking username…</span>}
-            {usernameStatus === "available" && <span role="status">Username available.</span>}
-            {usernameStatus === "taken" && <span role="status">Username already taken.</span>}
-            {usernameStatus === "error" && <span role="status">Could not check username. Try again.</span>}
-          </label>
-          <label>
-            Email
-            <input
-              name="email"
-              type="email"
-              autoComplete="email"
-              onChange={() => changeEmail("signup")}
-              required
-            />
-          </label>
-          <label>
-            Password
-            <input
-              name="password"
-              type="password"
-              autoComplete="new-password"
-              minLength={8}
-              pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[^A-Za-z0-9]).{8,}"
-              title="Use at least 8 characters, including lowercase and uppercase letters, a number, and a symbol."
-              required
-            />
-            <small>
-              At least 8 characters, with an uppercase letter, a number,
-              and a symbol.
-            </small>
-          </label>
-          <label>
-            Confirm password
-            <input
-              name="confirmPassword"
-              type="password"
-              autoComplete="new-password"
-              minLength={8}
-              pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[^A-Za-z0-9]).{8,}"
-              title="Use at least 8 characters, including lowercase and uppercase letters, a number, and a symbol."
-              required
-            />
-          </label>
-          <button
-            type="submit"
-            className="site-button site-button-primary"
-            disabled={usernameStatus === "taken" || usernameStatus === "checking"}>
-            {pendingAction === "signup"
-              ? "Creating account…"
-              : "Sign up"}
-          </button>
-        </fieldset>
-        {signupNotice && (
-          <p className="site-notice" role="status">
-            {signupNotice}
-          </p>
-        )}
-      </form>
-      {confirmation && (
-        <div
+    <div className="site-page auth-page">
+      <section className="auth-section" aria-labelledby="login-heading">
+        <p className="site-eyebrow">Welcome!</p>
+        <h1 id="login-heading">Log in</h1>
+        <button
+          type="button"
+          className="site-button"
+          onClick={() => void handleGoogleSignIn()}
+          disabled={busy || googleBusy}>
+          {googleBusy ? "Connecting to Google…" : "Continue with Google"}
+        </button>
+        {googleNotice && <p className="site-notice" role="alert">{googleNotice}</p>}
+        <form
           className="site-form"
-          aria-label="Email confirmation">
-          <p>
-            Awaiting email confirmation for{" "}
-            <strong>{confirmation.email}</strong>.
-          </p>
-          <button
-            type="button"
-            className="site-button"
-            disabled={busy}
-            aria-busy={pendingAction === "resend"}
-            onClick={resendConfirmation}>
-            {pendingAction === "resend"
-              ? "Sending…"
-              : confirmation.requested
-                ? "Resend confirmation email"
-                : "Send confirmation email"}
-          </button>
-          {resendNotice && (
+          onSubmit={handleSubmit}
+          aria-busy={pendingAction === "signin"}
+          aria-label="Log in">
+          <fieldset disabled={busy}>
+            <label>
+              Email
+              <input
+                name="email"
+                type="email"
+                autoComplete="email"
+                onChange={() => changeEmail("signin")}
+                required
+              />
+            </label>
+            <label>
+              Password
+              <input
+                name="password"
+                type="password"
+                autoComplete="current-password"
+                required
+              />
+            </label>
+            <button
+              type="submit"
+              className="site-button site-button-primary">
+              {pendingAction === "signin"
+                ? "Logging in…"
+                : "Log in"}
+            </button>
+          </fieldset>
+          {loginNotice && (
             <p className="site-notice" role="status">
-              {resendNotice}
+              {loginNotice}
             </p>
           )}
-        </div>
-      )}
-    </section>
+        </form>
+        <p className="auth-forgot-password">
+          <Link to="/forgot-password" className="site-text-link">
+            Forgot password?
+          </Link>
+        </p>
+      </section>
+
+      <div className="auth-divider">OR</div>
+
+      <section className="auth-section" aria-labelledby="signup-heading">
+        <h2 id="signup-heading">Create an account</h2>
+        <form
+          className="site-form"
+          onSubmit={handleSignUp}
+          aria-busy={pendingAction === "signup"}
+          aria-label="Sign up">
+          <fieldset disabled={busy}>
+            <label>
+              Username
+              <input
+                name="user"
+                type="text"
+                autoComplete="username"
+                value={username}
+                maxLength={40}
+                onChange={(event) => {
+                  setUsername(event.target.value);
+                  setUsernameStatus(event.target.value.trim() ? "checking" : "idle");
+                }}
+                required
+              />
+              {usernameStatus === "checking" && <span role="status">Checking username…</span>}
+              {usernameStatus === "available" && <span role="status">Username available.</span>}
+              {usernameStatus === "taken" && <span role="status">Username already taken.</span>}
+              {usernameStatus === "error" && <span role="status">Could not check username. Try again.</span>}
+            </label>
+            <label>
+              Email
+              <input
+                name="email"
+                type="email"
+                autoComplete="email"
+                onChange={() => changeEmail("signup")}
+                required
+              />
+            </label>
+            <label>
+              Password
+              <input
+                name="password"
+                type="password"
+                autoComplete="new-password"
+                minLength={8}
+                pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[^A-Za-z0-9]).{8,}"
+                title="Use at least 8 characters, including lowercase and uppercase letters, a number, and a symbol."
+                required
+              />
+              <small>
+                At least 8 characters, with an uppercase letter, a number,
+                and a symbol.
+              </small>
+            </label>
+            <label>
+              Confirm password
+              <input
+                name="confirmPassword"
+                type="password"
+                autoComplete="new-password"
+                minLength={8}
+                pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[^A-Za-z0-9]).{8,}"
+                title="Use at least 8 characters, including lowercase and uppercase letters, a number, and a symbol."
+                required
+              />
+            </label>
+            <button
+              type="submit"
+              className="site-button site-button-primary"
+              disabled={usernameStatus === "taken" || usernameStatus === "checking"}>
+              {pendingAction === "signup"
+                ? "Creating account…"
+                : "Sign up"}
+            </button>
+          </fieldset>
+          {signupNotice && (
+            <p className="site-notice" role="status">
+              {signupNotice}
+            </p>
+          )}
+        </form>
+        {confirmation && (
+          <div
+            className="site-form"
+            aria-label="Email confirmation">
+            <p>
+              Awaiting email confirmation for{" "}
+              <strong>{confirmation.email}</strong>.
+            </p>
+            <button
+              type="button"
+              className="site-button"
+              disabled={busy}
+              aria-busy={pendingAction === "resend"}
+              onClick={resendConfirmation}>
+              {pendingAction === "resend"
+                ? "Sending…"
+                : confirmation.requested
+                  ? "Resend confirmation email"
+                  : "Send confirmation email"}
+            </button>
+            {resendNotice && (
+              <p className="site-notice" role="status">
+                {resendNotice}
+              </p>
+            )}
+          </div>
+        )}
+      </section>
+    </div>
   );
 }

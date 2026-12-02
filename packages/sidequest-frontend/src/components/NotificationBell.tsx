@@ -1,14 +1,16 @@
 import { Bell } from "lucide-react";
-import { Link } from "react-router-dom";
+import { NavLink } from "react-router-dom";
 import { useNotifications } from "../notifications/useNotifications";
 import "../notifications/Notifications.css";
 
 export default function NotificationBell() {
   const { unreadCount, error } = useNotifications();
   return (
-    <Link
+    <NavLink
       to="/notifications"
-      className="notification-bell"
+      className={({ isActive }) =>
+        `notification-bell${isActive ? " active" : ""}`
+      }
       aria-label={`Notifications${error ? ", unavailable" : unreadCount ? `, ${unreadCount} unread` : ""}`}>
       <Bell size={23} aria-hidden="true" />
       <span>Notifications</span>
@@ -18,6 +20,6 @@ export default function NotificationBell() {
         </span>
       )}
       {error && <span aria-hidden="true">!</span>}
-    </Link>
+    </NavLink>
   );
 }
