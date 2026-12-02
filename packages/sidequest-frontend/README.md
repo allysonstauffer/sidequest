@@ -509,7 +509,11 @@ Apply
 [`202610280004_user_follows.sql`](../../supabase/migrations/202610280004_user_follows.sql)
 to enable one-way follows. Users can follow other accounts from
 their public profile, and `/feed` then shows projects by those
-authors.
+authors. Apply
+[`202612010001_visible_follow_connections.sql`](../../supabase/migrations/202612010001_visible_follow_connections.sql)
+to let signed-in users view the followers and following lists on any
+profile. Follow relationships are visible to signed-in users; only
+the follower can create or remove their own follows.
 
 Apply
 [`202610280005_communities.sql`](../../supabase/migrations/202610280005_communities.sql)

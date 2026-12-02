@@ -35,8 +35,8 @@ function ProfilePage({
       <CreatorProfile userId={session.user.id} editable />
 
       <nav className="profile-quick-links" aria-label="Profile tools">
-        <Link to="/collaborations">Collaborations</Link>
         <Link to="/settings">Account settings</Link>
+        <Link to="/collaborations">Collaborations</Link>
         <Link to="/share">Share a project</Link>
         <NotificationBell />
       </nav>
