@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { useAuth } from "../auth/useAuth";
 import DashboardLayout from "../components/DashboardLayout";
 import CreatorSearch from "../components/CreatorSearch";
+import { useCardPalette } from "../components/useCardPalette";
 import { supabase } from "../lib/supabase";
 import { useHobbyCategories } from "../hobbies/useHobbyCategories";
 import {
@@ -88,6 +89,7 @@ function CommunityPage() {
   if (sortOrder === "name") {
     visibleCommunities.sort((a, b) => a.name.localeCompare(b.name));
   }
+  const paletteRef = useCardPalette(visibleCommunities.map((community) => community.id));
 
   useEffect(() => {
     let active = true;
@@ -415,10 +417,10 @@ function CommunityPage() {
             <p className="empty-state">No communities match your search or filters.</p>
           )}
           {status === "ready" && visibleCommunities.length > 0 && (
-            <div className="community-list">
+            <div className="community-list" ref={paletteRef}>
               {visibleCommunities.map((community) => (
                 <article
-                  className="community-card"
+                  className="community-card colorful-card"
                   key={community.id}>
                   {community.hobby && (
                     <p className="eyebrow">

@@ -1,9 +1,5 @@
-.site-page.info-page {
-  max-width: 960px;
-}
-
 .site-page.info-page .site-eyebrow {
-  color: var(--sq-accent);
+  color: var(--sq-spark);
   font-size: 0.75rem;
 }
 
@@ -34,6 +30,17 @@
 
 .info-page .info-secondary-button:hover {
   background: var(--sq-surface-hover);
+}
+
+.info-page .site-button-primary {
+  border-color: var(--sq-spark);
+  background: var(--sq-spark);
+  color: var(--sq-spark-ink);
+}
+
+.info-page .site-button-primary:hover {
+  border-color: var(--sq-spark-hover);
+  background: var(--sq-spark-hover);
 }
 
 .info-features {
@@ -74,6 +81,10 @@
   height: 28px;
   margin-bottom: 24px;
   stroke-width: 2;
+}
+
+.info-feature-card:not(:nth-child(2)) svg {
+  color: var(--sq-spark);
 }
 
 .info-feature-card h3 {

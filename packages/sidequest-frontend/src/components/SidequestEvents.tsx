@@ -8,6 +8,7 @@ import {
 import Comments from "./Comments";
 import { useAuth } from "../auth/useAuth";
 import ManageEditors from "./ManageEditors";
+import { useCardPalette } from "./useCardPalette";
 import { SKILL_LEVELS } from "../preferences/model";
 import {
   useHobbyCategories,
@@ -97,6 +98,7 @@ export default function SidequestEvents({
   const { categories, status: categoriesStatus } =
     useHobbyCategories();
   const [events, setEvents] = useState<SidequestEvent[]>([]);
+  const paletteRef = useCardPalette(events.map((event) => event.id));
   const [hostNames, setHostNames] = useState<Record<string, string>>({});
   const [cohostsByEvent, setCohostsByEvent] = useState<Record<string, string[]>>({});
   const [rsvpIds, setRsvpIds] = useState<Set<string>>(
@@ -835,10 +837,10 @@ export default function SidequestEvents({
               : "No upcoming sidequests yet."}
         </p>
       ) : (
-        <div className="sidequest-event-list">
+        <div className="sidequest-event-list" ref={paletteRef}>
           {events.map((event) => (
             <article
-              className="sidequest-event-card"
+              className="sidequest-event-card colorful-card"
               key={event.id}>
               {(event.host_id === viewerId ||
                 editableIds.includes(event.id)) && (

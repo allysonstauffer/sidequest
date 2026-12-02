@@ -11,6 +11,7 @@ import { useAuth } from "../auth/useAuth";
 import LikeButton from "./LikeButton";
 import Comments from "./Comments";
 import ManageEditors from "./ManageEditors";
+import { useCardPalette } from "./useCardPalette";
 import {
   isLikeSummary,
   type LikeSummary
@@ -56,6 +57,9 @@ function ProjectFeedContent({
   const navigate = useNavigate();
   const userId = session?.user.id;
   const [projects, setProjects] = useState<Project[]>([]);
+  const paletteRef = useCardPalette(
+    projects.map((project) => `${project.id}:${project.media_urls?.[0] ?? ""}`)
+  );
   const [likes, setLikes] = useState<
     Record<string, LikeSummary>
   >({});
@@ -468,10 +472,10 @@ function ProjectFeedContent({
         </p>
       )}
       {status === "ready" && projects.length > 0 && (
-        <div className="project-feed-list">
+        <div className="project-feed-list" ref={paletteRef}>
           {projects.map((project) => (
             <article
-              className="project-feed-card"
+              className="project-feed-card colorful-card"
               key={project.id}
               style={projectId ? undefined : { cursor: "pointer" }}
               onClick={(event) => {

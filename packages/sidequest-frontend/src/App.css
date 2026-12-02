@@ -107,7 +107,7 @@
   flex: 1 1 auto;
   min-width: 0;
   background: #000000;
-  padding: 32px 38px 40px 54px;
+  padding: 32px var(--sq-page-gutter) 40px;
   display: flex;
   flex-direction: column;
   gap: 24px;
@@ -126,6 +126,15 @@
   display: flex;
   flex-direction: column;
   gap: 4px;
+}
+
+.app-shell .greeting-wrap::before {
+  width: 36px;
+  height: 4px;
+  margin-bottom: 8px;
+  border-radius: 999px;
+  background: var(--sq-spark);
+  content: "";
 }
 
 .app-shell .greeting-wrap h1 {
@@ -175,6 +184,10 @@
 .app-shell .small-button {
   width: 40px;
   height: 40px;
+}
+
+.app-shell .feed .header-actions a[aria-label="Add"] {
+  border-color: var(--sq-spark);
 }
 
 .app-shell .has-alert .alert-dot {
@@ -277,7 +290,7 @@
 
 .app-shell .post-card {
   width: 100%;
-  background: #494850;
+  background: var(--sq-card);
   border: 1px solid rgba(231, 229, 228, 0.8);
   border-radius: 16px;
   overflow: hidden;
@@ -426,7 +439,7 @@
 .app-shell .settings-list,
 .app-shell .message-list {
   width: 100%;
-  background: #494850;
+  background: var(--sq-card);
   border: 1px solid rgba(231, 229, 228, 0.8);
   border-radius: 22px;
   padding: 18px;
@@ -601,7 +614,7 @@
 
 .app-shell .page-shell {
   min-height: 100vh;
-  padding: 40px 48px 48px;
+  padding: 40px var(--sq-page-gutter) 48px;
   background: #000000;
 }
 
@@ -623,6 +636,10 @@
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+}
+
+.app-shell .page-header .eyebrow {
+  color: var(--sq-spark);
 }
 
 .app-shell .page-header h2 {
@@ -910,11 +927,11 @@
   }
 
   .app-shell .feed {
-    padding: 24px 20px 30px;
+    padding: 24px var(--sq-page-gutter) 30px;
   }
 
   .app-shell .page-shell {
-    padding: 24px 20px 40px;
+    padding: 24px var(--sq-page-gutter) 40px;
   }
 }
 .app-shell .collaboration-option {

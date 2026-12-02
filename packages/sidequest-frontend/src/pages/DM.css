@@ -1,7 +1,7 @@
 .app-shell .dm {
-  width: min(100% - 48px, 1200px);
-  margin: 0 auto;
-  padding: 48px 0 64px;
+  width: 100%;
+  margin: 0;
+  padding: 48px var(--sq-page-gutter) 64px;
   color: #d8d8f6;
 }
 
@@ -37,7 +37,7 @@
   padding: 22px;
   border: 1px solid rgba(231, 229, 228, 0.25);
   border-radius: 20px;
-  background: #494850;
+  background: var(--sq-card);
 }
 
 .app-shell .dm-sidebar {
@@ -408,8 +408,7 @@
 
 @media (max-width: 760px) {
   .app-shell .dm {
-    width: min(100% - 28px, 600px);
-    padding: 28px 0 40px;
+    padding: 28px var(--sq-page-gutter) 40px;
   }
 
   .app-shell .dm-layout {

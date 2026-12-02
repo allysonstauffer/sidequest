@@ -1,7 +1,7 @@
 .collaboration-inbox {
-  width: min(100%, 900px);
-  margin: 0 auto;
-  padding: 24px;
+  width: 100%;
+  margin: 0;
+  padding: 24px var(--sq-page-gutter);
 }
 .collaboration-inbox ul {
   padding: 0;
@@ -12,6 +12,7 @@
   margin: 16px 0;
   border: 1px solid #b18fcf;
   border-radius: 12px;
+  background: var(--sq-card);
 }
 .collaboration-card h3 {
   margin-top: 0;

@@ -117,7 +117,7 @@ export function SiteFooter() {
   const { session } = useAuth();
   return (
     <footer className="site-footer">
-      <span>SideQuest</span>
+      <Link to="/">SideQuest</Link>
       {session && <Link to="/info">About</Link>}
     </footer>
   );

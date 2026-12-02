@@ -7,6 +7,7 @@
   --sq-accent: #b18fcf;
   --sq-accent-ink: #2c2c34;
   --sq-border: rgba(231, 229, 228, 0.8);
+  --sq-page-gutter: max(20px, calc((100% - 1200px) / 2));
 }
 
 .site-shell {
@@ -26,14 +27,14 @@
 
 .site-footer {
   width: 100%;
-  padding-inline: clamp(20px, 6vw, 88px);
+  padding-inline: var(--sq-page-gutter);
 }
 
 .site-content {
   width: 100%;
   flex: 1;
   align-self: center;
-  padding: clamp(52px, 8vw, 88px) max(20px, calc((100% - 960px) / 2));
+  padding: clamp(52px, 8vw, 88px) var(--sq-page-gutter);
   background: #000000;
 }
 
@@ -47,8 +48,7 @@
 }
 
 .site-page {
-  max-width: 680px;
-  margin: 0 auto;
+  margin: 0;
 }
 
 .site-eyebrow {
@@ -86,6 +86,10 @@
   color: var(--sq-muted);
   font-size: 0.975rem;
   line-height: 1.7;
+}
+
+.site-page .site-eyebrow {
+  color: var(--sq-spark);
 }
 
 .auth-page {
@@ -217,7 +221,7 @@
   padding: 24px;
   border: 1px solid var(--sq-border);
   border-radius: 16px;
-  background: rgba(73, 72, 80, 0.52);
+  background: var(--sq-card);
 }
 
 .site-empty-state p {
@@ -240,6 +244,7 @@
 .site-footer a {
   color: #b18fcf;
   font-weight: 700;
+  text-decoration: none;
 }
 
 .profile-quick-links {

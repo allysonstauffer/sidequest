@@ -18,7 +18,7 @@
 
 .landing-shell .discovery-kicker {
   margin: 0 0 8px;
-  color: var(--coral);
+  color: var(--sq-spark);
   font-size: 11px;
   font-weight: 700;
   text-transform: uppercase;
@@ -138,7 +138,23 @@
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: 8px;
-  background: #494850;
+  background: var(--sq-card);
+}
+
+.landing-shell .sample-content-card {
+  border-color: transparent;
+  background: var(--card-bg);
+}
+
+.landing-shell .sample-content-card .sample-kind,
+.landing-shell .sample-content-card .sample-content-meta,
+.landing-shell .sample-content-card .sample-content-meta span + span::before,
+.landing-shell .sample-content-card .sample-content-body > p {
+  color: var(--card-muted);
+}
+
+.landing-shell .sample-content-card .sample-content-body h4 {
+  color: var(--card-ink);
 }
 
 .landing-shell .sample-community-image,
@@ -148,6 +164,8 @@
   aspect-ratio: 16 / 8;
   object-fit: cover;
   background: #56545e;
+  border: 2px solid #ffffff;
+  border-radius: 7px 7px 0 0;
 }
 
 .landing-shell .sample-community-body,
@@ -240,15 +258,9 @@
 }
 
 .landing-shell .sample-community-card {
-  --community-ink: #f2eaf8;
-  --community-hover: #694b79;
-  background: var(--plum);
-}
-
-.landing-shell .sample-community-card:nth-child(even) {
-  --community-ink: #2c2c34;
-  --community-hover: #c7a8e1;
-  background: var(--blue);
+  --community-ink: var(--card-ink);
+  border-color: transparent;
+  background: var(--card-bg);
 }
 
 .landing-shell .sample-community-card .sample-kind,
@@ -266,7 +278,7 @@
 
 .landing-shell .sample-community-card .interest-tag:hover,
 .landing-shell .sample-community-card .join-community-button:hover:not(:disabled) {
-  background: var(--community-hover);
+  background: color-mix(in srgb, var(--community-ink) 15%, transparent);
 }
 
 .landing-shell .sample-community-card .interest-tag:focus-visible,
@@ -368,14 +380,15 @@
 }
 
 .landing-shell .beginner-tag {
-  background: #edf4d7;
-  color: #40541e;
+  border-color: #50375e;
+  background: #b18fcf;
+  color: #211b29;
 }
 
 .landing-shell .experience-tag {
-  border-color: #e6a85e;
-  background: #fff0dc;
-  color: #7a3d08;
+  border-color: #795117;
+  background: var(--sq-spark);
+  color: var(--sq-spark-ink);
 }
 
 .landing-shell .discovery-empty-state {
@@ -386,7 +399,7 @@
   padding: 28px;
   border: 1px dashed var(--line);
   border-radius: 8px;
-  background: #494850;
+  background: var(--sq-card);
 }
 
 .landing-shell .discovery-empty-state > svg {

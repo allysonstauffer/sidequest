@@ -1,6 +1,11 @@
 @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap");
 
 :root {
+  --sq-spark: #f4bf62;
+  --sq-spark-hover: #ffda92;
+  --sq-spark-ink: #211b29;
+  --sq-card: #39243f;
+  --sq-card-alt: #422c4b;
   font-family: "DM Sans", "Segoe UI", sans-serif;
   line-height: 1.5;
   font-weight: 400;
@@ -14,6 +19,10 @@
 
 * {
   box-sizing: border-box;
+}
+
+html {
+  scrollbar-gutter: stable;
 }
 
 ::selection {

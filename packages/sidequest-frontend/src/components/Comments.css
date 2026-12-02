@@ -1,6 +1,6 @@
 .post-comments {
   width: 100%;
-  border-top: 1px solid rgb(231 229 228 / 25%);
+  border-top: 2px solid var(--card-muted, #c9b2df);
   padding-top: 14px;
 }
 
