@@ -1,11 +1,11 @@
 .landing-shell {
-  --paper: #2c2c34;
+  --paper: #000000;
   --ink: #d8d8f6;
-  --muted: #978897;
+  --muted: #bcb2c2;
   --line: #56545e;
   --coral: #b18fcf;
   --blue: #b18fcf;
-  --lime: #494850;
+  --plum: #50375e;
   --nav-bg: #24242a;
   --nav-border: #56545e;
   --nav-text: #d8d8f6;
@@ -17,12 +17,21 @@
 }
 
 .landing-shell .landing-projects {
-  padding: 48px max(24px, calc((100vw - 1360px) / 2));
+  padding: 96px max(32px, calc((100vw - 1160px) / 2)) 120px;
+  border-top: 1px solid var(--line);
   background: var(--paper);
 }
 
 .landing-shell .project-feed {
+  max-width: none;
   color: var(--ink);
+}
+
+.landing-shell .project-feed h2 {
+  margin-bottom: 24px;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(30px, 4vw, 40px);
+  line-height: 1.1;
 }
 
 .landing-shell .project-feed-card {
@@ -167,7 +176,7 @@
 }
 
 .landing-shell .home-hero {
-  min-height: 790px;
+  min-height: 690px;
   background-color: var(--paper);
   background-image: radial-gradient(
     #d8d8f61f 0.8px,
@@ -269,7 +278,7 @@
   padding: 15px 21px;
   border-radius: 999px;
   background: var(--ink);
-  color: white;
+  color: #24212a;
   font-size: 15px;
   font-weight: 700;
   text-decoration: none;
@@ -298,9 +307,11 @@
   transform: translateX(-50%);
 }
 
+.landing-shell .features-section,
 .landing-shell .discover-section {
   padding: 112px max(32px, calc((100vw - 1160px) / 2)) 120px;
-  background: #494850;
+  border-top: 1px solid var(--line);
+  background: var(--paper);
 }
 
 .landing-shell .section-intro {
@@ -340,7 +351,7 @@
 .landing-shell .feature-card-share {
   grid-row: 1 / 3;
   min-height: 530px;
-  background: var(--lime);
+  background: var(--plum);
 }
 
 .landing-shell .feature-card-discover {
@@ -349,7 +360,7 @@
 }
 
 .landing-shell .feature-card-connect {
-  background: #56545e;
+  background: var(--plum);
 }
 
 .landing-shell .feature-card-copy {
@@ -524,7 +535,7 @@
   }
 
   .landing-shell .home-hero {
-    min-height: 720px;
+    min-height: 648px;
   }
 
   .landing-shell .site-footer {
@@ -554,7 +565,9 @@
     font-size: 11px;
   }
 
-  .landing-shell .discover-section {
+  .landing-shell .features-section,
+  .landing-shell .discover-section,
+  .landing-shell .landing-projects {
     padding: 82px 24px 88px;
   }
 

@@ -64,17 +64,16 @@ export default function LandingPage() {
         </TiltedGridHero>
       </section>
 
-      <section className="discover-section" id="discover">
-        <div className="section-intro" id="why-sidequest">
+      <section className="features-section" aria-labelledby="why-sidequest">
+        <div className="section-intro">
           <p className="eyebrow">
             <span /> Your interests, in good company
           </p>
-          <h2>
+          <h2 id="why-sidequest">
             A place for the things you do just because you
             love them.
           </h2>
         </div>
-        <CommunityDiscovery />
         <div className="feature-grid">
           <article className="feature-card feature-card-share">
             <div className="feature-card-copy">
@@ -134,6 +133,16 @@ export default function LandingPage() {
             />
           </article>
         </div>
+      </section>
+
+      <section className="discover-section" id="discover" aria-labelledby="discover-heading">
+        <div className="section-intro">
+          <p className="eyebrow">
+            <span /> Find your next side quest
+          </p>
+          <h2 id="discover-heading">Explore your community.</h2>
+        </div>
+        <CommunityDiscovery />
       </section>
 
       <section className="landing-projects" aria-label="Community projects">

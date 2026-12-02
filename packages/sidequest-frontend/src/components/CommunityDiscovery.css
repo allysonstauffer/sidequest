@@ -1,7 +1,5 @@
 .landing-shell .community-discovery {
-  margin: 56px 0 76px;
-  padding-top: 32px;
-  border-top: 1px solid var(--line);
+  margin: 0;
 }
 
 .landing-shell .sample-data-notice {
@@ -241,6 +239,42 @@
   color: var(--muted);
 }
 
+.landing-shell .sample-community-card {
+  --community-ink: #f2eaf8;
+  --community-hover: #694b79;
+  background: var(--plum);
+}
+
+.landing-shell .sample-community-card:nth-child(even) {
+  --community-ink: #2c2c34;
+  --community-hover: #c7a8e1;
+  background: var(--blue);
+}
+
+.landing-shell .sample-community-card .sample-kind,
+.landing-shell .sample-community-card h4,
+.landing-shell .sample-community-card .sample-community-body > p {
+  color: var(--community-ink);
+}
+
+.landing-shell .sample-community-card .interest-tag,
+.landing-shell .sample-community-card .join-community-button:not(:disabled) {
+  border-color: var(--community-ink);
+  background: transparent;
+  color: var(--community-ink);
+}
+
+.landing-shell .sample-community-card .interest-tag:hover,
+.landing-shell .sample-community-card .join-community-button:hover:not(:disabled) {
+  background: var(--community-hover);
+}
+
+.landing-shell .sample-community-card .interest-tag:focus-visible,
+.landing-shell .sample-community-card .join-community-button:focus-visible {
+  outline: 2px solid var(--community-ink);
+  outline-offset: 3px;
+}
+
 .landing-shell .content-discovery-section {
   margin-top: 64px;
   padding-top: 32px;
@@ -386,11 +420,6 @@
 }
 
 @media (max-width: 600px) {
-  .landing-shell .community-discovery {
-    margin: 40px 0 56px;
-    padding-top: 24px;
-  }
-
   .landing-shell .discovery-section-heading {
     align-items: flex-start;
   }
