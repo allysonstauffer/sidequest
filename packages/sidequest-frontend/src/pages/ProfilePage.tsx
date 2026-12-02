@@ -8,6 +8,7 @@ import { useHobbyCategories } from "../hobbies/useHobbyCategories";
 import ProjectFeed from "../components/ProjectFeed";
 import SidequestEvents from "../components/SidequestEvents";
 import CreatorProfile from "../components/CreatorProfile";
+import NotificationBell from "../components/NotificationBell";
 interface Props {
   preferenceService?: PreferenceService;
 }
@@ -50,6 +51,13 @@ function ProfilePage({
     <section className="site-page">
       <CreatorProfile userId={session.user.id} editable />
 
+      <nav className="profile-quick-links" aria-label="Profile tools">
+        <Link to="/settings">Account settings</Link>
+        <Link to="/collaborations">Collaborations</Link>
+        <Link to="/share">Share a project</Link>
+        <NotificationBell />
+      </nav>
+
       <section aria-labelledby="profile-interests-heading">
         <h2 id="profile-interests-heading">Your interests</h2>
         {loading ? (
@@ -87,7 +95,7 @@ function ProfilePage({
               <p>You haven’t selected any interests yet.</p>
             )}
 
-            <Link to="/onboarding" className="site-text-link">
+            <Link to="/onboarding?edit" className="site-text-link">
               Edit hobbies and skill levels
             </Link>
           </>

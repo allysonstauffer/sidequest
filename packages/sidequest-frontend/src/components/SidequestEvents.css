@@ -6,6 +6,8 @@
 
 .sidequest-events h2 {
   margin: 0 0 16px;
+  padding-left: 12px;
+  border-left: 3px solid var(--sq-spark);
   font-size: 24px;
 }
 
@@ -115,7 +117,8 @@
   padding: 18px;
   border: 1px solid rgba(231, 229, 228, 0.5);
   border-radius: 14px;
-  background: #494850;
+  background: var(--card-bg);
+  color: var(--card-ink);
 }
 
 .sidequest-event-actions {
@@ -183,23 +186,26 @@
 
 .sidequest-event-card h3 {
   margin: 0 0 8px;
-  color: #f0e9f5;
+  color: var(--card-ink);
 }
 
 .sidequest-event-host-link {
   display: inline-block;
   margin: 2px 0 6px;
-  color: #d8c6e8;
+  color: var(--card-muted);
   font-size: 13px;
 }
 
 .sidequest-event-hosts {
   margin: 2px 0 6px;
-  color: #d8d8f6;
+  color: var(--card-ink);
   font-size: 13px;
 }
 
-.sidequest-event-hosts a,
+.sidequest-event-hosts a {
+  color: var(--card-muted);
+}
+
 .sidequest-cohost-manager a {
   color: #d8c6e8;
 }
@@ -210,6 +216,7 @@
   border: 1px solid #c9b2df;
   border-radius: 8px;
   background: #38313f;
+  color: #f2eaf8;
 }
 
 .sidequest-cohost-manager h4 {
@@ -251,12 +258,38 @@
 
 .sidequest-event-card p {
   margin: 6px 0;
-  color: #d8d8f6;
+  color: var(--card-ink);
   white-space: pre-wrap;
 }
 
 .sidequest-event-card .sidequest-event-meta {
-  color: #c4b4cf;
+  color: var(--card-muted);
   font-size: 12px;
   font-weight: 700;
+}
+
+.sidequest-event-card .sidequest-cohost-manager p,
+.sidequest-event-card .post-comments-list li,
+.sidequest-event-card .post-comments-list li p {
+  color: #f2eaf8;
+}
+
+.sidequest-event-card .post-comments-list time {
+  color: #d8c6e8;
+}
+
+.sidequest-event-card .post-comments-error {
+  color: var(--card-error);
+}
+
+.sidequest-event-card .sidequest-edit-form label {
+  color: var(--card-ink);
+}
+
+.sidequest-event-card button:focus-visible {
+  outline-color: var(--card-ink);
+}
+
+.site-shell .sidequest-event-card .post-comments button.post-comments-toggle {
+  border-color: #50375e;
 }

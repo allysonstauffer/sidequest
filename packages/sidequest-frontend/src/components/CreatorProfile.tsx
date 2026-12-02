@@ -1,7 +1,8 @@
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { supabase } from "../lib/supabase";
 import { storedImageUrl } from "../lib/storedImageUrl";
 import { uploadAvatar } from "../lib/imageUploadApi";
+import FollowConnections from "./FollowConnections";
 import "./CreatorProfile.css";
 
 type CreatorLink = { label: string; url: string };
@@ -72,10 +73,10 @@ export default function CreatorProfile({
   followRefreshKey?: number;
 }) {
   const [creator, setCreator] = useState<Creator | null>(null);
-  const [followCounts, setFollowCounts] = useState({
-    followers: 0,
-    following: 0
-  });
+  const [followCounts, setFollowCounts] = useState<{ followers: number; following: number } | null>(null);
+  const [connections, setConnections] = useState<"followers" | "following" | null>(null);
+  const followersRef = useRef<HTMLButtonElement>(null);
+  const followingRef = useRef<HTMLButtonElement>(null);
   const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
   const [editing, setEditing] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -89,31 +90,38 @@ export default function CreatorProfile({
     let active = true;
     async function load() {
       setStatus("loading");
-      const [profileResult, followResult] = await Promise.all([
-        supabase
-          .from("creator_profiles")
-          .select("user_id,username,bio,avatar_url,links")
-          .eq("user_id", userId)
-          .maybeSingle(),
-        supabase.rpc("get_creator_follow_counts", {
-          p_user_id: userId
-        })
-      ]);
-      if (!active) return;
-      const parsed = parseCreator(profileResult.data);
-      if (profileResult.error || !parsed) {
-        setStatus("error");
-        return;
+      try {
+        const [profileResult, followResult] = await Promise.all([
+          supabase
+            .from("creator_profiles")
+            .select("user_id,username,bio,avatar_url,links")
+            .eq("user_id", userId)
+            .maybeSingle(),
+          supabase.rpc("get_creator_follow_counts", {
+            p_user_id: userId
+          })
+        ]);
+        if (!active) return;
+        const parsed = parseCreator(profileResult.data);
+        if (profileResult.error || !parsed) {
+          setStatus("error");
+          return;
+        }
+        setCreator(parsed);
+        const counts = followResult.data?.[0];
+        const followers = Number(counts?.follower_count);
+        const following = Number(counts?.following_count);
+        setFollowCounts(
+          !followResult.error && counts &&
+          Number.isSafeInteger(followers) && followers >= 0 &&
+          Number.isSafeInteger(following) && following >= 0
+            ? { followers, following }
+            : null
+        );
+        setStatus("ready");
+      } catch {
+        if (active) setStatus("error");
       }
-      setCreator(parsed);
-      const counts = followResult.data?.[0];
-      if (!followResult.error && counts) {
-        setFollowCounts({
-          followers: Number(counts.follower_count) || 0,
-          following: Number(counts.following_count) || 0
-        });
-      }
-      setStatus("ready");
     }
     void load();
     return () => { active = false; };
@@ -225,14 +233,39 @@ export default function CreatorProfile({
       </div>
       <dl className="creator-follow-counts" aria-label="Creator connections">
         <div>
-          <dd>{followCounts.followers.toLocaleString()}</dd>
-          <dt>{followCounts.followers === 1 ? "Follower" : "Followers"}</dt>
+          <dd>{followCounts?.followers.toLocaleString() ?? "—"}</dd>
+          <dt>
+            <button ref={followersRef} type="button" aria-expanded={connections === "followers"}
+              aria-controls="creator-connections"
+              onClick={() => setConnections((current) => current === "followers" ? null : "followers")}>
+              {followCounts?.followers === 1 ? "Follower" : "Followers"}
+            </button>
+          </dt>
         </div>
         <div>
-          <dd>{followCounts.following.toLocaleString()}</dd>
-          <dt>Following</dt>
+          <dd>{followCounts?.following.toLocaleString() ?? "—"}</dd>
+          <dt>
+            <button ref={followingRef} type="button" aria-expanded={connections === "following"}
+              aria-controls="creator-connections"
+              onClick={() => setConnections((current) => current === "following" ? null : "following")}>
+              Following
+            </button>
+          </dt>
         </div>
       </dl>
+      {!followCounts && <p role="status">Follow counts are unavailable.</p>}
+      {connections && (
+        <FollowConnections
+          key={`${userId}-${connections}-${followRefreshKey}`}
+          userId={userId}
+          kind={connections}
+          onClose={() => {
+            const button = connections === "followers" ? followersRef : followingRef;
+            setConnections(null);
+            button.current?.focus();
+          }}
+        />
+      )}
       {creator.bio ? <p className="creator-bio">{creator.bio}</p> : <p className="creator-bio">No bio yet.</p>}
       {creator.links.length > 0 && (
         <ul className="creator-links">
@@ -246,7 +279,7 @@ export default function CreatorProfile({
       {editable && !editing && (
         <button type="button" className="site-button" onClick={startEditing}>Edit profile</button>
       )}
-      {notice && <p role="status" className="site-notice">{notice}</p>}
+      {notice && <p role="status" className="site-notice creator-profile-notice">{notice}</p>}
       {editable && editing && (
         <form className="site-form creator-profile-form" onSubmit={(event) => void save(event)} aria-busy={saving}>
           <label>

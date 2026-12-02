@@ -1,9 +1,10 @@
 import { useEffect, useState, type FormEvent } from "react";
 
-import { Navigate, useNavigate } from "react-router-dom";
+import { Navigate, useLocation, useNavigate, useSearchParams } from "react-router-dom";
 
 import { useAuth } from "../auth/useAuth";
 import { hasUsername } from "../auth/hasUsername";
+import { getReturnPath } from "../auth/returnPath";
 import { isUsernameAvailable } from "../auth/usernameAvailability";
 import InterestSkillPicker from "../components/InterestSkillPicker";
 import { useHobbyCategories } from "../hobbies/useHobbyCategories";
@@ -30,6 +31,9 @@ export default function OnboardingPage({
   preferenceService = supabasePreferenceService
 }: Props) {
   const { session, loading: authLoading } = useAuth();
+  const location = useLocation();
+  const returnPath = getReturnPath(location.state);
+  const [searchParams] = useSearchParams();
   const userId = session?.user.id ?? "";
   const {
     categories,
@@ -58,6 +62,22 @@ export default function OnboardingPage({
     return <p role="status">Loading your interests…</p>;
   }
 
+  if (error || !data) {
+    return (
+      <section className="site-page">
+        <p role="alert">
+          {error ?? "Unable to load preferences."}
+        </p>
+
+        <button onClick={reload}>Try again</button>
+      </section>
+    );
+  }
+
+  if (data.complete && !searchParams.has("edit")) {
+    return <Navigate to={returnPath} replace />;
+  }
+
   if (categoriesStatus === "loading") {
     return <p role="status">Loading hobby categories…</p>;
   }
@@ -73,18 +93,6 @@ export default function OnboardingPage({
     );
   }
 
-  if (error || !data) {
-    return (
-      <section className="site-page">
-        <p role="alert">
-          {error ?? "Unable to load preferences."}
-        </p>
-
-        <button onClick={reload}>Try again</button>
-      </section>
-    );
-  }
-
   return (
     <section className="site-page">
       <h1>Your interests</h1>
@@ -96,6 +104,7 @@ export default function OnboardingPage({
         initialPreferences={data.preferences}
         categories={categories}
         preferenceService={preferenceService}
+        returnPath={returnPath}
       />
     </section>
   );
@@ -195,11 +204,13 @@ function UsernameSetup() {
 function OnboardingForm({
   initialPreferences,
   categories,
-  preferenceService
+  preferenceService,
+  returnPath
 }: {
   initialPreferences: Preference[];
   categories: HobbyCategory[];
   preferenceService: PreferenceService;
+  returnPath: string;
 }) {
   const navigate = useNavigate();
 
@@ -214,7 +225,7 @@ function OnboardingForm({
     const saved = await save();
 
     if (saved) {
-      navigate("/feed", { replace: true });
+      navigate(returnPath, { replace: true });
     }
   }
 

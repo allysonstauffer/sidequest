@@ -10,6 +10,7 @@ import {
 import type { Activity } from "../preferences/recommendActivities";
 import { supabasePreferenceService } from "../preferences/supabasePreferenceService";
 import { usePreferences } from "../preferences/usePreferences";
+import { useCardPalette } from "./useCardPalette";
 import "./Recommendations.css";
 
 interface Props {
@@ -27,6 +28,10 @@ export default function Recommendations({
     session?.user.id ?? "",
     preferenceService
   );
+  const recommendations = data
+    ? recommendActivities(activities, data.preferences)
+    : [];
+  const paletteRef = useCardPalette(recommendations.map((activity) => activity.id));
 
   if (authLoading) {
     return <p role="status">Loading your account…</p>;
@@ -56,11 +61,6 @@ export default function Recommendations({
     );
   }
 
-  const recommendations = recommendActivities(
-    activities,
-    data.preferences
-  );
-
   if (recommendations.length === 0) {
     return (
       <div className="recommendations-notice">
@@ -69,7 +69,7 @@ export default function Recommendations({
           interests are saved; you can still share projects and
           explore the latest posts.
         </p>
-        <Link to="/onboarding" className="link-button">
+        <Link to="/onboarding?edit" className="link-button">
           Update your interests
         </Link>
       </div>
@@ -79,6 +79,7 @@ export default function Recommendations({
   return (
     <ul
       className="recommendations-list"
+      ref={paletteRef}
       aria-label="Activities for your interests">
       {recommendations.map((activity) => {
         const hobbyLabel =
@@ -90,7 +91,7 @@ export default function Recommendations({
           activity.hobby;
 
         return (
-          <li key={activity.id} className="recommendation-card">
+          <li key={activity.id} className="recommendation-card colorful-card">
             <p className="recommendation-details">
               {hobbyLabel} · {activity.difficulty}
             </p>

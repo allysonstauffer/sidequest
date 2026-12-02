@@ -1,5 +1,12 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap");
+
 :root {
-  font-family: Inter, 'Segoe UI', sans-serif;
+  --sq-spark: #f4bf62;
+  --sq-spark-hover: #ffda92;
+  --sq-spark-ink: #211b29;
+  --sq-card: #39243f;
+  --sq-card-alt: #422c4b;
+  font-family: "DM Sans", "Segoe UI", sans-serif;
   line-height: 1.5;
   font-weight: 400;
   color: #d8d8f6;
@@ -12,6 +19,15 @@
 
 * {
   box-sizing: border-box;
+}
+
+html {
+  scrollbar-gutter: stable;
+}
+
+::selection {
+  color: #000000;
+  background: #c9b2df;
 }
 
 html,
@@ -31,9 +47,32 @@ img {
   max-width: 100%;
 }
 
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: "Space Grotesk", "Segoe UI", sans-serif;
+}
+
 button,
 input,
 textarea,
 select {
   font: inherit;
+}
+
+input[type="search"]:enabled:not([readonly]) {
+  cursor: text;
+}
+
+:where(button, select, input[type="button"], input[type="submit"], input[type="reset"], input[type="checkbox"], input[type="radio"], input[type="file"]):enabled,
+summary,
+label:has(input[type="checkbox"]:enabled, input[type="radio"]:enabled) {
+  cursor: pointer;
+}
+
+:where(button, select, input[type="button"], input[type="submit"], input[type="reset"], input[type="checkbox"], input[type="radio"], input[type="file"]):disabled {
+  cursor: not-allowed;
 }

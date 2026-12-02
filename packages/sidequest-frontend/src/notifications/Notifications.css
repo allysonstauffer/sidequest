@@ -18,16 +18,15 @@
   min-width: 22px;
   height: 22px;
   padding: 0 5px;
-  background: #ff5477;
-  color: #17131c;
+  background: var(--sq-spark);
+  color: var(--sq-spark-ink);
   font-size: 12px;
   font-weight: 700;
   border-radius: 99px;
 }
 .notifications-page {
-  max-width: 850px;
-  padding: 24px;
-  margin: 0 auto;
+  padding: 24px var(--sq-page-gutter);
+  margin: 0;
 }
 .notifications-actions {
   display: flex;

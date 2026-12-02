@@ -1,5 +1,12 @@
 # React + TypeScript + Vite
 
+## Finding your community
+
+Signed-in members can search for creators, communities, and hobby
+categories from Community. Advanced filters narrow communities by
+category and sort them by newest or name. Existing `/search` links
+redirect to Community.
+
 ## Testing ticket #69
 
 The assignment's TDD process and unit-test requirements are documented
@@ -363,9 +370,10 @@ lookup or privileged browser credential is used.
 
 After authentication, `RequireOnboarding` checks the signed-in
 user's profile and saved hobbies. Users without a completion
-timestamp and at least one saved hobby go to `/onboarding`. That
-page requires authentication but is outside the completion
-guard, so users can finish onboarding or edit their choices.
+timestamp or saved hobbies go to `/onboarding`. That page requires
+authentication but is outside the completion guard. Completed users
+returning from Google sign-in continue to `/feed`; profile links use
+`/onboarding?edit` when users want to edit their choices.
 Password recovery stays outside the completion guard.
 
 The picker searches the 450 hobbies in
@@ -501,7 +509,11 @@ Apply
 [`202610280004_user_follows.sql`](../../supabase/migrations/202610280004_user_follows.sql)
 to enable one-way follows. Users can follow other accounts from
 their public profile, and `/feed` then shows projects by those
-authors.
+authors. Apply
+[`202612010001_visible_follow_connections.sql`](../../supabase/migrations/202612010001_visible_follow_connections.sql)
+to let signed-in users view the followers and following lists on any
+profile. Follow relationships are visible to signed-in users; only
+the follower can create or remove their own follows.
 
 Apply
 [`202610280005_communities.sql`](../../supabase/migrations/202610280005_communities.sql)

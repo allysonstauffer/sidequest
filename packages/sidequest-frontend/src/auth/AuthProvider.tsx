@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { Session } from "@supabase/supabase-js";
 import { supabase } from "../lib/supabase";
 import { AuthContext, type MfaStatus } from "./useAuth";
@@ -12,14 +12,28 @@ export function AuthProvider({
   const [loading, setLoading] = useState(true);
   const [mfaStatus, setMfaStatus] =
     useState<MfaStatus>("checking");
+  const [mfaSession, setMfaSession] = useState<Session | null>(null);
+  const currentUserId = useRef<string | null>(null);
   useEffect(() => {
     const {
       data: { subscription }
     } = supabase.auth.onAuthStateChange(
-      (_event, nextSession) => {
+      (event, nextSession) => {
         setSession(nextSession);
-        setMfaStatus(nextSession ? "checking" : "satisfied");
         setLoading(false);
+
+        if (!nextSession) {
+          currentUserId.current = null;
+          setMfaSession(null);
+          setMfaStatus("satisfied");
+        } else if (
+          currentUserId.current !== nextSession.user.id ||
+          event === "MFA_CHALLENGE_VERIFIED"
+        ) {
+          currentUserId.current = nextSession.user.id;
+          setMfaStatus("checking");
+          setMfaSession(nextSession);
+        }
       }
     );
     return () => subscription.unsubscribe();
@@ -27,7 +41,8 @@ export function AuthProvider({
 
   useEffect(() => {
     let active = true;
-    if (!session) {
+    const accessToken = mfaSession?.access_token;
+    if (!accessToken) {
       return () => {
         active = false;
       };
@@ -36,7 +51,7 @@ export function AuthProvider({
     async function checkMfa() {
       const { data, error } =
         await supabase.auth.mfa.getAuthenticatorAssuranceLevel(
-          session?.access_token
+          accessToken
         );
       if (!active) return;
       if (error) {
@@ -53,7 +68,7 @@ export function AuthProvider({
     return () => {
       active = false;
     };
-  }, [session]);
+  }, [mfaSession]);
 
   return (
     <AuthContext.Provider value={{ session, loading, mfaStatus }}>

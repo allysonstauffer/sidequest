@@ -1,0 +1,117 @@
+.site-page.info-page .site-eyebrow {
+  color: var(--sq-spark);
+  font-size: 0.75rem;
+}
+
+.info-hero {
+  max-width: 740px;
+}
+
+.site-page .info-hero h1 {
+  margin-bottom: 24px;
+  font-size: clamp(2.75rem, 7vw, 5rem);
+  line-height: 1;
+}
+
+.info-hero h1 span {
+  color: var(--sq-accent);
+}
+
+.site-page .info-hero > p:not(.site-eyebrow),
+.site-page .info-invitation > p:not(.site-eyebrow) {
+  max-width: 620px;
+  color: #c4bccc;
+  font-size: 1.05rem;
+}
+
+.info-page .info-secondary-button {
+  background: transparent;
+}
+
+.info-page .info-secondary-button:hover {
+  background: var(--sq-surface-hover);
+}
+
+.info-page .site-button-primary {
+  border-color: var(--sq-spark);
+  background: var(--sq-spark);
+  color: var(--sq-spark-ink);
+}
+
+.info-page .site-button-primary:hover {
+  border-color: var(--sq-spark-hover);
+  background: var(--sq-spark-hover);
+}
+
+.info-features {
+  margin-top: clamp(72px, 10vw, 120px);
+}
+
+.site-page .info-features h2,
+.site-page .info-invitation h2 {
+  max-width: 650px;
+  margin-bottom: 28px;
+  font-size: clamp(1.8rem, 4vw, 2.75rem);
+  line-height: 1.12;
+}
+
+.info-feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.info-feature-card {
+  min-width: 0;
+  padding: 28px;
+  border: 1px solid #6d5579;
+  border-radius: 16px;
+  background: #50375e;
+  color: #f2eaf8;
+}
+
+.info-feature-card:nth-child(2) {
+  border-color: #b18fcf;
+  background: #b18fcf;
+  color: #2c2c34;
+}
+
+.info-feature-card svg {
+  width: 28px;
+  height: 28px;
+  margin-bottom: 24px;
+  stroke-width: 2;
+}
+
+.info-feature-card:not(:nth-child(2)) svg {
+  color: var(--sq-spark);
+}
+
+.info-feature-card h3 {
+  margin: 0 0 12px;
+  font-size: 1.2rem;
+  line-height: 1.2;
+}
+
+.site-page .info-feature-card p {
+  margin: 0;
+  color: inherit;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.info-invitation {
+  margin-top: clamp(72px, 10vw, 120px);
+  padding-top: 40px;
+  border-top: 1px solid #56545e;
+}
+
+.info-invitation .site-button {
+  margin-top: 12px;
+}
+
+@media (max-width: 700px) {
+  .info-feature-grid {
+    grid-template-columns: 1fr;
+  }
+}

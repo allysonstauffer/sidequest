@@ -9,6 +9,7 @@ import { useAuth } from "../auth/useAuth";
 import { supabase } from "../lib/supabase";
 import { storedImageUrl } from "../lib/storedImageUrl";
 import { useHobbyCategories } from "../hobbies/useHobbyCategories";
+import { useCardPalette } from "../components/useCardPalette";
 import type {
   DiscoveryContentItem,
   HobbyCommunity
@@ -102,7 +103,7 @@ function CommunityCard({
   onToggleMembership: () => void;
 }) {
   return (
-    <article className="sample-community-card">
+    <article className="sample-community-card colorful-card">
       {community.imageUrl ? (
         <img
           className="sample-community-image"
@@ -159,7 +160,7 @@ function DiscoveryContentCard({
   item: DiscoveryContentItem;
 }) {
   return (
-    <article className="sample-content-card">
+    <article className="sample-content-card colorful-card">
       {item.imageUrl ? (
         <img
           className="sample-content-image"
@@ -237,6 +238,12 @@ export function CommunityDiscovery() {
     searchTerm
   );
   const visibleContent = content;
+  const communityPaletteRef = useCardPalette(
+    matchingCommunities.map((community) => `${community.id}:${community.imageUrl ?? ""}`)
+  );
+  const contentPaletteRef = useCardPalette(
+    visibleContent.map((item) => `${item.id}:${item.imageUrl ?? ""}`)
+  );
 
   useEffect(() => {
     let active = true;
@@ -470,6 +477,7 @@ export function CommunityDiscovery() {
         ) : matchingCommunities.length > 0 ? (
           <div
             className="sample-community-grid"
+            ref={communityPaletteRef}
             aria-live="polite">
             {matchingCommunities.map((community) => (
               <CommunityCard
@@ -596,6 +604,7 @@ export function CommunityDiscovery() {
         ) : visibleContent.length > 0 ? (
           <div
             className="sample-content-grid"
+            ref={contentPaletteRef}
             aria-live="polite">
             {visibleContent.map((item) => (
               <DiscoveryContentCard key={item.id} item={item} />

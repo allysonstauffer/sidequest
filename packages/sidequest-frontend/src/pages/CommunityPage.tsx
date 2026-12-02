@@ -2,6 +2,8 @@ import { useEffect, useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
 import { useAuth } from "../auth/useAuth";
 import DashboardLayout from "../components/DashboardLayout";
+import CreatorSearch from "../components/CreatorSearch";
+import { useCardPalette } from "../components/useCardPalette";
 import { supabase } from "../lib/supabase";
 import { useHobbyCategories } from "../hobbies/useHobbyCategories";
 import {
@@ -66,6 +68,28 @@ function CommunityPage() {
   const [isSaving, setIsSaving] = useState(false);
   const [notice, setNotice] = useState("");
   const [reloadKey, setReloadKey] = useState(0);
+  const [query, setQuery] = useState("");
+  const [searchTerm, setSearchTerm] = useState("");
+  const [categoryFilter, setCategoryFilter] = useState("");
+  const [sortOrder, setSortOrder] = useState("newest");
+
+  const normalizedTerm = searchTerm.toLocaleLowerCase();
+  const matchingCategories = categories.filter(({ id, name }) =>
+    (!categoryFilter || id === categoryFilter) &&
+    (!normalizedTerm || name.toLocaleLowerCase().includes(normalizedTerm))
+  );
+  const visibleCommunities = communities.filter((community) => {
+    const categoryName = categories.find(({ id }) => id === community.hobby)?.name ?? community.hobby ?? "";
+    return (
+      (!categoryFilter || community.hobby === categoryFilter) &&
+      (!normalizedTerm || [community.name, community.description, categoryName]
+        .some((value) => value.toLocaleLowerCase().includes(normalizedTerm)))
+    );
+  });
+  if (sortOrder === "name") {
+    visibleCommunities.sort((a, b) => a.name.localeCompare(b.name));
+  }
+  const paletteRef = useCardPalette(visibleCommunities.map((community) => community.id));
 
   useEffect(() => {
     let active = true;
@@ -200,7 +224,8 @@ function CommunityPage() {
         <div className="page-header">
           <div>
             <p className="eyebrow">Community</p>
-            <h2>Creative circles</h2>
+            <h1>Discover your community</h1>
+            <p>Find communities, hobby categories, and creators.</p>
           </div>
           <div className="community-header-actions">
             <button
@@ -290,58 +315,137 @@ function CommunityPage() {
           </form>
         )}
 
-        {status === "loading" && (
-          <p role="status">Loading communities…</p>
+        <form
+          className="community-search form-card"
+          role="search"
+          onSubmit={(event) => {
+            event.preventDefault();
+            setSearchTerm(query.trim());
+          }}>
+          <label className="field-group">
+            <span>Search communities, hobbies, or usernames</span>
+            <input
+              type="search"
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              placeholder="Try painting or a username"
+              maxLength={80}
+            />
+          </label>
+          <button type="submit" className="primary-button">Search</button>
+          {(searchTerm || categoryFilter || sortOrder !== "newest") && (
+            <button type="button" className="secondary-button" onClick={() => {
+              setQuery("");
+              setSearchTerm("");
+              setCategoryFilter("");
+              setSortOrder("newest");
+            }}>Clear search and filters</button>
+          )}
+          <details className="community-filters">
+            <summary>Advanced filters</summary>
+            <div className="community-filter-fields">
+              <label className="field-group">
+                <span>Hobby category</span>
+                <select
+                  value={categoryFilter}
+                  onChange={(event) => setCategoryFilter(event.target.value)}>
+                  <option value="">All categories</option>
+                  {categories.map(({ id, name }) => (
+                    <option key={id} value={id}>{name}</option>
+                  ))}
+                </select>
+              </label>
+              <label className="field-group">
+                <span>Sort communities</span>
+                <select value={sortOrder} onChange={(event) => setSortOrder(event.target.value)}>
+                  <option value="newest">Newest first</option>
+                  <option value="name">Name A–Z</option>
+                </select>
+              </label>
+            </div>
+            <p>Filters apply to communities and hobby categories.</p>
+          </details>
+        </form>
+
+        {searchTerm && categoryStatus === "ready" && (
+          <section className="community-category-results" aria-labelledby="category-results-heading">
+            <h2 id="category-results-heading">Hobby categories</h2>
+            {matchingCategories.length ? (
+              <ul>
+                {matchingCategories.map(({ id, name }) => (
+                  <li key={id}>
+                    <button
+                      type="button"
+                      aria-pressed={categoryFilter === id}
+                      onClick={() => setCategoryFilter(categoryFilter === id ? "" : id)}>
+                      {name}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            ) : <p>No hobby categories found.</p>}
+          </section>
         )}
-        {status === "error" && (
-          <div role="alert">
-            <p>
-              Could not load communities. Check that the
-              communities migration has been applied.
+
+        <section aria-labelledby="community-results-heading">
+          <h2 id="community-results-heading">Communities</h2>
+          {status === "loading" && (
+            <p role="status">Loading communities…</p>
+          )}
+          {status === "error" && (
+            <div role="alert">
+              <p>
+                Could not load communities. Check that the
+                communities migration has been applied.
+              </p>
+              <button
+                type="button"
+                onClick={() =>
+                  setReloadKey((value) => value + 1)
+                }>
+                Try again
+              </button>
+            </div>
+          )}
+          {status === "ready" && communities.length === 0 && (
+            <p className="empty-state">
+              No communities yet. Start one for your favorite
+              hobby.
             </p>
-            <button
-              type="button"
-              onClick={() =>
-                setReloadKey((value) => value + 1)
-              }>
-              Try again
-            </button>
-          </div>
-        )}
-        {status === "ready" && communities.length === 0 && (
-          <p className="empty-state">
-            No communities yet. Start one for your favorite
-            hobby.
-          </p>
-        )}
-        {status === "ready" && communities.length > 0 && (
-          <div className="community-list">
-            {communities.map((community) => (
-              <article
-                className="community-card"
-                key={community.id}>
-                {community.hobby && (
-                  <p className="eyebrow">
-                    {categories.find(
-                      ({ id }) => id === community.hobby
-                    )?.name ?? community.hobby}
-                  </p>
-                )}
-                <h3>{community.name}</h3>
-                {community.description && (
-                  <p>{community.description}</p>
-                )}
-                {community.creator_id && (
-                  <Link
-                    to={`/profile/${community.creator_id}`}
-                    className="community-creator-link">
-                    View creator profile
-                  </Link>
-                )}
-              </article>
-            ))}
-          </div>
-        )}
+          )}
+          {status === "ready" && communities.length > 0 && visibleCommunities.length === 0 && (
+            <p className="empty-state">No communities match your search or filters.</p>
+          )}
+          {status === "ready" && visibleCommunities.length > 0 && (
+            <div className="community-list" ref={paletteRef}>
+              {visibleCommunities.map((community) => (
+                <article
+                  className="community-card colorful-card"
+                  key={community.id}>
+                  {community.hobby && (
+                    <p className="eyebrow">
+                      {categories.find(
+                        ({ id }) => id === community.hobby
+                      )?.name ?? community.hobby}
+                    </p>
+                  )}
+                  <h3>{community.name}</h3>
+                  {community.description && (
+                    <p>{community.description}</p>
+                  )}
+                  {community.creator_id && (
+                    <Link
+                      to={`/profile/${community.creator_id}`}
+                      className="community-creator-link">
+                      View creator profile
+                    </Link>
+                  )}
+                </article>
+              ))}
+            </div>
+          )}
+        </section>
+        <CreatorSearch key={searchTerm} searchTerm={searchTerm} />
       </div>
     </DashboardLayout>
   );

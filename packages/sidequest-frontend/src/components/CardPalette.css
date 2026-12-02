@@ -1,0 +1,23 @@
+.colorful-card {
+  --card-bg: #50375e;
+  --card-ink: #f2eaf8;
+  --card-muted: #e4cff6;
+  --card-liked: #ff829a;
+  --card-error: #ffd0d0;
+}
+
+.colorful-card[data-card-tone="lavender"],
+.colorful-card[data-card-tone="gold"] {
+  --card-ink: #211b29;
+  --card-muted: #50375e;
+  --card-liked: #a51d40;
+  --card-error: #8d1832;
+}
+
+.colorful-card[data-card-tone="lavender"] {
+  --card-bg: #d9c6e9;
+}
+
+.colorful-card[data-card-tone="gold"] {
+  --card-bg: #f5d39b;
+}

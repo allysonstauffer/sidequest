@@ -1,7 +1,37 @@
 .post-comments {
   width: 100%;
-  border-top: 1px solid rgb(231 229 228 / 25%);
+  border-top: 2px solid var(--card-muted, #c9b2df);
   padding-top: 14px;
+}
+
+.site-shell .post-comments button[type] {
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1px solid #b18fcf;
+  border-radius: 8px;
+  background: #50375e;
+  color: #ffffff;
+  font: inherit;
+  font-weight: 600;
+}
+
+.site-shell .post-comments button[type]:hover:not(:disabled) {
+  background: #684879;
+}
+
+.site-shell .post-comments button.post-comments-toggle {
+  border-color: #c9b2df;
+  background: #b18fcf;
+  color: #211b29;
+}
+
+.site-shell .post-comments button.post-comments-toggle:hover:not(:disabled) {
+  background: #c9b2df;
+}
+
+.site-shell .post-comments button[type]:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
 }
 
 .post-comments-content {

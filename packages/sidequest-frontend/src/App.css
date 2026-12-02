@@ -2,7 +2,7 @@
   display: flex;
   width: 100%;
   min-height: 100vh;
-  background: #2c2c34;
+  background: #000000;
   color: #d8d8f6;
 }
 
@@ -68,112 +68,6 @@
   text-decoration: none;
 }
 
-.app-shell .sidebar {
-  flex: 0 0 248px;
-  background: #24242a;
-  border-right: 1px solid rgba(231, 229, 228, 0.8);
-  padding: 24px 16px 18px 18px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  box-sizing: border-box;
-}
-
-.app-shell .brand-block {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-}
-
-.app-shell .brand-logo {
-  position: relative;
-  display: block;
-  width: 100%;
-  height: 48px;
-  overflow: hidden;
-  border-radius: 12px;
-}
-
-.app-shell .brand-logo img {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 240px;
-  max-width: none;
-  height: 240px;
-  transform: translate(-50%, -50%);
-}
-
-.app-shell .brand-logo:focus-visible {
-  outline: 2px solid #b18fcf;
-  outline-offset: 3px;
-}
-
-.app-shell .nav-list {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.app-shell .nav-item {
-  width: 100%;
-  height: 48px;
-  border-radius: 16px;
-  padding: 0 14px;
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  background: transparent;
-  border: 1px solid rgba(231, 229, 228, 0.8);
-  color: #d8d8f6;
-  transition: all 0.2s ease;
-}
-
-.app-shell .nav-item.active {
-  background: #b18fcf;
-  border-color: #b18fcf;
-  color: #2c2c34;
-}
-
-.app-shell .nav-icon {
-  flex-shrink: 0;
-  width: 22px;
-  height: 22px;
-}
-
-.app-shell .nav-item span {
-  flex: 1;
-  text-align: left;
-  font-size: 14px;
-  font-weight: 500;
-}
-
-.app-shell .active-marker {
-  width: 6px;
-  height: 6px;
-  object-fit: contain;
-}
-
-.app-shell .sidebar-footer {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.app-shell .cta-button {
-  width: 100%;
-  height: 48px;
-  border-radius: 16px;
-  background: #b18fcf;
-  color: #2c2c34;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  font-weight: 700;
-  font-size: 14px;
-}
-
 .app-shell .profile-summary {
   display: flex;
   align-items: center;
@@ -212,8 +106,8 @@
 .app-shell .feed {
   flex: 1 1 auto;
   min-width: 0;
-  background: #2c2c34;
-  padding: 32px 38px 40px 54px;
+  background: #000000;
+  padding: 32px var(--sq-page-gutter) 40px;
   display: flex;
   flex-direction: column;
   gap: 24px;
@@ -234,12 +128,25 @@
   gap: 4px;
 }
 
+.app-shell .greeting-wrap::before {
+  width: 36px;
+  height: 4px;
+  margin-bottom: 8px;
+  border-radius: 999px;
+  background: var(--sq-spark);
+  content: "";
+}
+
 .app-shell .greeting-wrap h1 {
   margin: 0;
   color: #d8d8f6;
   font-size: 24px;
   font-weight: 700;
   letter-spacing: -0.04em;
+}
+
+.app-shell .greeting-name {
+  text-transform: capitalize;
 }
 
 .app-shell .greeting-wrap p {
@@ -281,6 +188,10 @@
 .app-shell .small-button {
   width: 40px;
   height: 40px;
+}
+
+.app-shell .feed .header-actions a[aria-label="Add"] {
+  border-color: var(--sq-spark);
 }
 
 .app-shell .has-alert .alert-dot {
@@ -383,7 +294,7 @@
 
 .app-shell .post-card {
   width: 100%;
-  background: #494850;
+  background: var(--sq-card);
   border: 1px solid rgba(231, 229, 228, 0.8);
   border-radius: 16px;
   overflow: hidden;
@@ -532,7 +443,7 @@
 .app-shell .settings-list,
 .app-shell .message-list {
   width: 100%;
-  background: #494850;
+  background: var(--sq-card);
   border: 1px solid rgba(231, 229, 228, 0.8);
   border-radius: 22px;
   padding: 18px;
@@ -707,8 +618,8 @@
 
 .app-shell .page-shell {
   min-height: 100vh;
-  padding: 40px 48px 48px;
-  background: #2c2c34;
+  padding: 40px var(--sq-page-gutter) 48px;
+  background: #000000;
 }
 
 .app-shell .page-shell--compact {
@@ -729,6 +640,10 @@
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+}
+
+.app-shell .page-header .eyebrow {
+  color: var(--sq-spark);
 }
 
 .app-shell .page-header h2 {
@@ -1009,7 +924,6 @@
     flex-direction: column;
   }
 
-  .app-shell .sidebar,
   .app-shell .rail {
     flex-basis: auto;
     width: 100%;
@@ -1017,11 +931,11 @@
   }
 
   .app-shell .feed {
-    padding: 24px 20px 30px;
+    padding: 24px var(--sq-page-gutter) 30px;
   }
 
   .app-shell .page-shell {
-    padding: 24px 20px 40px;
+    padding: 24px var(--sq-page-gutter) 40px;
   }
 }
 .app-shell .collaboration-option {
