@@ -279,7 +279,7 @@ export default function CreatorProfile({
       {editable && !editing && (
         <button type="button" className="site-button" onClick={startEditing}>Edit profile</button>
       )}
-      {notice && <p role="status" className="site-notice">{notice}</p>}
+      {notice && <p role="status" className="site-notice creator-profile-notice">{notice}</p>}
       {editable && editing && (
         <form className="site-form creator-profile-form" onSubmit={(event) => void save(event)} aria-busy={saving}>
           <label>

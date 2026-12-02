@@ -63,10 +63,17 @@
 .project-feed-card .project-like,
 .project-feed-card .project-details,
 .project-feed-card .collaboration-request,
+.project-feed-card .post-comments,
 .project-feed-card .project-collaboration-button,
 .project-feed-card .project-edit-form {
   position: relative;
   z-index: 2;
+}
+
+.project-feed-card .post-comments {
+  margin-top: 14px;
+  padding-top: 0;
+  border-top: 0;
 }
 
 .project-feed-copy .project-author-link {

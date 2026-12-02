@@ -16,6 +16,11 @@
   box-sizing: border-box;
 }
 
+::selection {
+  color: #000000;
+  background: #c9b2df;
+}
+
 html,
 body,
 #root {

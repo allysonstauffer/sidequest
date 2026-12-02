@@ -46,7 +46,7 @@
   color: #fff;
 }
 .app-shell .collaboration-inbox button,
-.app-shell .collaboration-request button {
+.site-shell .collaboration-request button[type] {
   padding: 10px 14px;
   border: 1px solid #b18fcf;
   border-radius: 8px;
@@ -54,6 +54,12 @@
   color: #fff;
   font: inherit;
   cursor: pointer;
+}
+.site-shell .collaboration-request button[type] {
+  background: #50375e;
+}
+.site-shell .collaboration-request button[type]:hover:not(:disabled) {
+  background: #684879;
 }
 .collaboration-inbox button:disabled,
 .collaboration-request button:disabled {

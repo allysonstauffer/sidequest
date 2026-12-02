@@ -127,6 +127,7 @@
 .creator-links { display: flex; flex-wrap: wrap; gap: .75rem 1.25rem; padding-left: 1.25rem; }
 .creator-links a { color: var(--sq-text); }
 .creator-links a:hover { color: var(--sq-accent); }
+.site-button + .creator-profile-notice { margin-top: 16px; }
 .creator-profile-form { margin-top: 1rem; }
 .creator-profile-form fieldset { border: 0; padding: 0; margin: 0; }
 .creator-link-fields { display: grid; grid-template-columns: minmax(8rem, 1fr) minmax(12rem, 2fr); gap: .5rem; margin: .5rem 0; }
