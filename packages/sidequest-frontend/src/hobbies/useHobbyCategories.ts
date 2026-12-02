@@ -4,6 +4,7 @@ import { supabase } from "../lib/supabase";
 export type HobbyCategory = {
   id: string;
   name: string;
+  keywords: string[];
 };
 
 type Status = "loading" | "ready" | "error";
@@ -23,7 +24,7 @@ export function useHobbyCategories() {
       try {
         const { data, error } = await supabase
           .from("hobby_categories")
-          .select("id,name")
+          .select("id,name,keywords")
           .order("name");
         if (error) throw new Error(error.message);
         const parsed = (data ?? []).map((value: unknown) => {
@@ -33,11 +34,13 @@ export function useHobbyCategories() {
           const row = value as Record<string, unknown>;
           if (
             typeof row.id !== "string" ||
-            typeof row.name !== "string"
+            typeof row.name !== "string" ||
+            !Array.isArray(row.keywords) ||
+            !row.keywords.every((keyword) => typeof keyword === "string")
           ) {
             throw new Error("A hobby category is malformed.");
           }
-          return { id: row.id, name: row.name };
+          return { id: row.id, name: row.name, keywords: row.keywords as string[] };
         });
         if (!active) return;
         setCategories(parsed);

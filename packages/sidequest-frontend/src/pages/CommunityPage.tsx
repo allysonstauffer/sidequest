@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { useAuth } from "../auth/useAuth";
 import DashboardLayout from "../components/DashboardLayout";
 import CreatorSearch from "../components/CreatorSearch";
+import ContentSearch from "../components/ContentSearch";
 import { useCardPalette } from "../components/useCardPalette";
 import { supabase } from "../lib/supabase";
 import { useHobbyCategories } from "../hobbies/useHobbyCategories";
@@ -73,18 +74,8 @@ function CommunityPage() {
   const [categoryFilter, setCategoryFilter] = useState("");
   const [sortOrder, setSortOrder] = useState("newest");
 
-  const normalizedTerm = searchTerm.toLocaleLowerCase();
-  const matchingCategories = categories.filter(({ id, name }) =>
-    (!categoryFilter || id === categoryFilter) &&
-    (!normalizedTerm || name.toLocaleLowerCase().includes(normalizedTerm))
-  );
   const visibleCommunities = communities.filter((community) => {
-    const categoryName = categories.find(({ id }) => id === community.hobby)?.name ?? community.hobby ?? "";
-    return (
-      (!categoryFilter || community.hobby === categoryFilter) &&
-      (!normalizedTerm || [community.name, community.description, categoryName]
-        .some((value) => value.toLocaleLowerCase().includes(normalizedTerm)))
-    );
+    return !categoryFilter || community.hobby === categoryFilter;
   });
   if (sortOrder === "name") {
     visibleCommunities.sort((a, b) => a.name.localeCompare(b.name));
@@ -323,12 +314,12 @@ function CommunityPage() {
             setSearchTerm(query.trim());
           }}>
           <label className="field-group">
-            <span>Search communities, hobbies, or usernames</span>
+            <span>Search users, posts, and communities</span>
             <input
               type="search"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
-              placeholder="Try painting or a username"
+              placeholder="Try a username, #painting, or a post title"
               maxLength={80}
             />
           </label>
@@ -341,7 +332,7 @@ function CommunityPage() {
               setSortOrder("newest");
             }}>Clear search and filters</button>
           )}
-          <details className="community-filters">
+          {!searchTerm && <details className="community-filters">
             <summary>Advanced filters</summary>
             <div className="community-filter-fields">
               <label className="field-group">
@@ -363,31 +354,14 @@ function CommunityPage() {
                 </select>
               </label>
             </div>
-            <p>Filters apply to communities and hobby categories.</p>
-          </details>
+            <p>Filters apply when browsing communities.</p>
+          </details>}
         </form>
 
-        {searchTerm && categoryStatus === "ready" && (
-          <section className="community-category-results" aria-labelledby="category-results-heading">
-            <h2 id="category-results-heading">Hobby categories</h2>
-            {matchingCategories.length ? (
-              <ul>
-                {matchingCategories.map(({ id, name }) => (
-                  <li key={id}>
-                    <button
-                      type="button"
-                      aria-pressed={categoryFilter === id}
-                      onClick={() => setCategoryFilter(categoryFilter === id ? "" : id)}>
-                      {name}
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            ) : <p>No hobby categories found.</p>}
-          </section>
-        )}
-
-        <section aria-labelledby="community-results-heading">
+        {searchTerm ? <div className="unified-search-results">
+          <CreatorSearch key={searchTerm} searchTerm={searchTerm} />
+          <ContentSearch searchTerm={searchTerm} categories={categories} />
+        </div> : <section aria-labelledby="community-results-heading">
           <h2 id="community-results-heading">Communities</h2>
           {status === "loading" && (
             <p role="status">Loading communities…</p>
@@ -444,8 +418,7 @@ function CommunityPage() {
               ))}
             </div>
           )}
-        </section>
-        <CreatorSearch key={searchTerm} searchTerm={searchTerm} />
+        </section>}
       </div>
     </DashboardLayout>
   );

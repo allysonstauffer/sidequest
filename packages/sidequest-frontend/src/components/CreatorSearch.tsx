@@ -68,7 +68,7 @@ function CreatorSearch({ searchTerm }: { searchTerm: string }) {
 
   return (
       <section className="creator-search" aria-labelledby="creator-search-heading">
-        <h2 id="creator-search-heading">Creators</h2>
+        <h2 id="creator-search-heading">Users</h2>
         {status === "idle" && <p className="user-search-message">Search by username to find a creator.</p>}
         {status === "loading" && <p className="user-search-message" role="status">Searching users…</p>}
         {status === "error" && (
