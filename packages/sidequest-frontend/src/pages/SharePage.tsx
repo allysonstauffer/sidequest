@@ -1,4 +1,4 @@
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import DashboardLayout from "../components/DashboardLayout";
 import { useRef, useState, type FormEvent } from "react";
 import { useAuth } from "../auth/useAuth";
@@ -8,6 +8,7 @@ import { supabase } from "../lib/supabase";
 import SidequestEvents from "../components/SidequestEvents";
 import { SKILL_LEVELS } from "../preferences/model";
 import { useHobbyCategories } from "../hobbies/useHobbyCategories";
+import { isActivity } from "../preferences/recommendActivities";
 
 function SharePage() {
   const [notice, setNotice] = useState("");
@@ -15,7 +16,16 @@ function SharePage() {
   const publishingRef = useRef(false);
   const { session } = useAuth();
   const { categories, status: categoryStatus, reload: reloadCategories } = useHobbyCategories();
+  const location = useLocation();
   const navigate = useNavigate();
+  const locationState: unknown = location.state;
+  const suggestedActivity =
+    typeof locationState === "object" &&
+    locationState !== null &&
+    "suggestedActivity" in locationState &&
+    isActivity(locationState.suggestedActivity)
+      ? locationState.suggestedActivity
+      : null;
 
   async function handlePublish(
     event: FormEvent<HTMLFormElement>
@@ -113,12 +123,17 @@ function SharePage() {
               name="title"
               placeholder="Give your side quest a title"
               maxLength={200}
+              defaultValue={suggestedActivity?.title ?? ""}
               required
             />
           </label>
           <label className="field-group">
             <span>Hobby</span>
-            <select name="hobby" disabled={isUploading || categoryStatus !== "ready"} defaultValue="" required>
+            <select
+              name="hobby"
+              disabled={isUploading || categoryStatus !== "ready"}
+              defaultValue={suggestedActivity?.hobby ?? ""}
+              required>
               <option value="" disabled>Choose a hobby</option>
               {categories.map(({ id, name }) => (
                 <option key={id} value={id}>{name}</option>
@@ -145,12 +160,16 @@ function SharePage() {
               name="description"
               placeholder="Share what you are making"
               disabled={isUploading}
+              defaultValue={suggestedActivity?.description ?? ""}
               required
             />
           </label>
           <label className="field-group">
             <span>Experience required</span>
-            <select name="skill_level" disabled={isUploading} defaultValue="">
+            <select
+              name="skill_level"
+              disabled={isUploading}
+              defaultValue={suggestedActivity?.difficulty ?? ""}>
               <option value="">No specific experience</option>
               {SKILL_LEVELS.map((level) => (
                 <option key={level} value={level}>{level}</option>

@@ -1,4 +1,6 @@
-import DashboardLayout from "../components/DashboardLayout"
+import DashboardLayout from "../components/DashboardLayout";
+import SuggestedActivityCards from "../components/SuggestedActivityCards";
+import { DEFAULT_ACTIVITIES } from "../preferences/recommendActivities";
 
 function BrowsePage() {
   return (
@@ -7,15 +9,14 @@ function BrowsePage() {
         <div className="page-header">
           <div>
             <p className="eyebrow">Explore</p>
-            <h2>Discover next ideas</h2>
+            <h2>Suggested activities</h2>
           </div>
         </div>
 
-        <p className="empty-state">
-          There are no ideas to discover yet.
-        </p>
+        <SuggestedActivityCards activities={DEFAULT_ACTIVITIES} />
       </div>
     </DashboardLayout>
   );
 }
+
 export default BrowsePage;

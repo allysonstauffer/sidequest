@@ -21,6 +21,29 @@
   color: var(--card-ink);
 }
 
+.recommendation-card-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.recommendation-create-link {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+  place-items: center;
+  margin: -8px -8px 0 0;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  color: var(--card-ink);
+}
+
+.recommendation-create-link:hover {
+  background: color-mix(in srgb, currentColor 12%, transparent);
+}
+
 .recommendation-card h2 {
   margin: 0;
   color: var(--card-ink);

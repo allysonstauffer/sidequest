@@ -46,6 +46,14 @@ export const DEFAULT_ACTIVITIES: readonly Activity[] = [
     difficulty: "Expert"
   },
   {
+    id: "photography-color-study",
+    title: "Make a color study",
+    description:
+      "Photograph one color in different places and lighting. Arrange your favorite images into a small visual study.",
+    hobby: "photography",
+    difficulty: "Beginner"
+  },
+  {
     id: "gardening-herbs",
     title: "Start a small herb garden",
     description:
@@ -78,6 +86,14 @@ export const DEFAULT_ACTIVITIES: readonly Activity[] = [
     difficulty: "Expert"
   },
   {
+    id: "gardening-pollinator-planter",
+    title: "Create a pollinator-friendly planter",
+    description:
+      "Choose a mix of flowering plants suited to your space, then plan a container garden that offers blooms across the season.",
+    hobby: "gardening",
+    difficulty: "Beginner"
+  },
+  {
     id: "cooking-salad",
     title: "Build a balanced salad",
     description:
@@ -108,6 +124,14 @@ export const DEFAULT_ACTIVITIES: readonly Activity[] = [
       "Design three courses with complementary textures and flavors. Create a preparation schedule and refine the plating through a trial run.",
     hobby: "cooking",
     difficulty: "Expert"
+  },
+  {
+    id: "cooking-seasonal-soup",
+    title: "Make a seasonal soup",
+    description:
+      "Choose a few seasonal ingredients, build a flavorful base, and adjust the texture and seasoning until the ingredients come together.",
+    hobby: "cooking",
+    difficulty: "Beginner"
   }
 ];
 
@@ -146,4 +170,17 @@ export function recommendActivities(
     })
     .sort((a, b) => a.gap - b.gap || a.index - b.index)
     .map(({ activity }) => activity);
+}
+
+export function isActivity(value: unknown): value is Activity {
+  if (typeof value !== "object" || value === null) return false;
+
+  const activity = value as Record<string, unknown>;
+  return (
+    typeof activity.id === "string" &&
+    typeof activity.title === "string" &&
+    typeof activity.description === "string" &&
+    typeof activity.hobby === "string" &&
+    SKILL_LEVELS.some((level) => level === activity.difficulty)
+  );
 }
