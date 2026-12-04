@@ -114,7 +114,7 @@ function CommunityCard({
       ) : null}
       <div className="sample-community-body">
         <span className="sample-kind">Community</span>
-        <h4>{community.name}</h4>
+        <h4><Link to={`/community/${community.id}`}>{community.name}</Link></h4>
         <p>{community.description}</p>
         <ul
           className="interest-tags"

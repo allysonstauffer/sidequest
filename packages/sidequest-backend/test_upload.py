@@ -18,6 +18,8 @@ class PostingTests(unittest.TestCase):
         self.user_id = "11111111-1111-4111-8111-111111111111"
         self.other_user_id = "22222222-2222-4222-8222-222222222222"
         self.project_id = "33333333-3333-4333-8333-333333333333"
+        self.community_id = "44444444-4444-4444-8444-444444444444"
+        self.community_post_id = "55555555-5555-4555-8555-555555555555"
         self.token = "synthetic-user-token"
         self.key = "sb_publishable_synthetic-test-key"
         self.requests = []
@@ -92,6 +94,25 @@ class PostingTests(unittest.TestCase):
         if path == "/rest/v1/hobby_categories":
             hobby = request.url.params.get("id", "")
             return httpx.Response(200, json=[{"id": "photography"}] if hobby == "eq.photography" else [])
+        if path == "/rest/v1/community_memberships":
+            return httpx.Response(200, json=[] if self.failure == "not_member" else [{"user_id": self.user_id}])
+        if path == "/rest/v1/community_posts":
+            if request.method == "POST":
+                if self.failure == "insert":
+                    return httpx.Response(403, json={"code": "42501", "message": "RLS denied", "details": None, "hint": None})
+                return httpx.Response(201, json=[{
+                    "id": self.community_post_id,
+                    "created_at": "2026-12-04T12:00:00Z",
+                    **json.loads(request.content),
+                }])
+            if request.method == "GET":
+                return httpx.Response(200, json=[{
+                    "id": self.community_post_id,
+                    "author_id": self.other_user_id if self.failure == "not_owner" else self.user_id,
+                    "image_path": f"images/{self.user_id}/0123456789abcdef0123456789abcdef.jpg",
+                }])
+            if request.method == "DELETE":
+                return httpx.Response(200, json=[{"id": self.community_post_id}])
         if path == "/rest/v1/projects":
             if request.method == "POST":
                 if self.failure == "insert":
@@ -362,6 +383,57 @@ class PostingTests(unittest.TestCase):
         )
         self.assertEqual(response.status_code, 404)
         self.assertEqual(self.writes(), [])
+
+    def test_member_can_publish_community_image_post(self):
+        response = self.client.post(
+            f"/api/community/{self.community_id}/posts/image",
+            data={"body": "  A photo from our hike  "},
+            files={"attachment": ("hike.png", self.image, "image/png")},
+            headers={"Authorization": f"Bearer {self.token}"},
+        )
+        self.assertEqual(response.status_code, 200, response.text)
+        self.assertEqual(response.json()["body"], "A photo from our hike")
+        self.assertTrue(response.json()["image_path"].startswith(f"images/{self.user_id}/"))
+
+    def test_nonmember_cannot_upload_community_image(self):
+        self.failure = "not_member"
+        response = self.client.post(
+            f"/api/community/{self.community_id}/posts/image",
+            data={"body": "A photo"},
+            files={"attachment": ("hike.png", self.image, "image/png")},
+            headers={"Authorization": f"Bearer {self.token}"},
+        )
+        self.assertEqual(response.status_code, 403)
+        self.assertFalse(any(request.url.path.startswith("/storage/v1/") for request in self.requests))
+
+    def test_failed_community_post_cleans_up_image(self):
+        self.failure = "insert"
+        response = self.client.post(
+            f"/api/community/{self.community_id}/posts/image",
+            data={"body": "A photo"},
+            files={"attachment": ("hike.png", self.image, "image/png")},
+            headers={"Authorization": f"Bearer {self.token}"},
+        )
+        self.assertEqual(response.status_code, 502)
+        self.assertTrue(any(request.method == "DELETE" and "/storage/v1/" in request.url.path for request in self.requests))
+
+    def test_owner_can_delete_community_image_post(self):
+        response = self.client.delete(
+            f"/api/community/posts/{self.community_post_id}/image",
+            headers={"Authorization": f"Bearer {self.token}"},
+        )
+        self.assertEqual(response.status_code, 200, response.text)
+        self.assertEqual(response.json(), {"deleted": True, "media_cleanup": True})
+        self.assertTrue(any(request.method == "DELETE" and "/storage/v1/" in request.url.path for request in self.requests))
+
+    def test_other_users_community_image_cannot_be_deleted(self):
+        self.failure = "not_owner"
+        response = self.client.delete(
+            f"/api/community/posts/{self.community_post_id}/image",
+            headers={"Authorization": f"Bearer {self.token}"},
+        )
+        self.assertEqual(response.status_code, 404)
+        self.assertFalse(any(request.method == "DELETE" for request in self.requests))
 
     def test_separate_api_origin_accepts_only_configured_frontend(self):
         with patch.dict(os.environ, {

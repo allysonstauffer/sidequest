@@ -165,7 +165,7 @@ export default function ContentSearch({ searchTerm, categories }: {
           <ul className="content-search-list" aria-label="Community search results">
             {communities.map((community) => <li className="content-search-card" key={community.id}>
               {community.hobby && <span className="content-search-hobby">{categoryNames.get(community.hobby) ?? community.hobby}</span>}
-              <strong>{community.name}</strong>
+              <strong><Link to={`/community/${community.id}`}>{community.name}</Link></strong>
               {community.description && <span>{community.description}</span>}
               {community.creator_id && <Link to={`/profile/${community.creator_id}`}>View creator profile</Link>}
             </li>)}

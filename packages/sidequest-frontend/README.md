@@ -518,6 +518,13 @@ the follower can create or remove their own follows.
 Apply
 [`202610280005_communities.sql`](../../supabase/migrations/202610280005_communities.sql)
 to enable the community directory. Signed-in users can create
-public communities in the supported hobby categories. Creating a
-community does not add a separate membership or join
-relationship.
+public communities in the supported hobby categories. Apply
+[`202610280008_community_memberships.sql`](../../supabase/migrations/202610280008_community_memberships.sql)
+and then
+[`202612040001_community_spaces.sql`](../../supabase/migrations/202612040001_community_spaces.sql)
+and then [`202612040002_community_post_images.sql`](../../supabase/migrations/202612040002_community_post_images.sql)
+before deploying the community page. Creators join their own communities
+automatically. Everyone can read the member list, posts, and chat;
+signed-in members can write posts and chat messages. New community posts
+can include an image and appear on the community page. The chat shows the latest
+100 messages and refreshes in real time, with polling as a fallback.
