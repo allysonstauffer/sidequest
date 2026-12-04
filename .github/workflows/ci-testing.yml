@@ -12,7 +12,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
       - run: npm ci
-      - run: npm run -w sidequest-backend lint
+      - run: python -m pip install -r packages/sidequest-backend/requirements.txt
+      - run: npm run test:backend
       - run: npm run -w sidequest-frontend lint
       - run: npm run -w sidequest-frontend build
