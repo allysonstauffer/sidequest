@@ -1,5 +1,9 @@
 # TE7: Automated testing
 
+> Historical test plan: the Calendar API authorization flow described below
+> was replaced by a prefilled Google Calendar link. See the current
+> `SidequestEvents.test.tsx` and `unit/googleCalendar.test.ts` tests.
+
 Ticket: Make Google Calendar an optional RSVP action
 
 Work completed November 19–20, 2026

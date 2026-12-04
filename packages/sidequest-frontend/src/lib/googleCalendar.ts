@@ -6,98 +6,72 @@ type CalendarEvent = {
   ends_at: string;
 };
 
-type GoogleTokenResponse = {
-  access_token?: string;
-  error?: string;
-  scope?: string;
-};
-
-type GoogleOAuth = {
-  accounts: {
-    oauth2: {
-      initTokenClient: (options: {
-        client_id: string;
-        scope: string;
-        callback: (response: GoogleTokenResponse) => void;
-        error_callback: (error: { type: string }) => void;
-      }) => { requestAccessToken: () => void };
-    };
-  };
-};
-
-const CALENDAR_SCOPE =
-  "https://www.googleapis.com/auth/calendar.events";
-
-export function requestGoogleCalendarToken(): Promise<string> {
-  const clientId = import.meta.env.VITE_GOOGLE_OAUTH_ID;
-  if (!clientId) {
-    return Promise.reject(
-      new Error("Google Calendar is not configured.")
-    );
-  }
-
-  const google = (window as Window & { google?: GoogleOAuth })
-    .google;
-  if (!google?.accounts?.oauth2) {
-    return Promise.reject(
-      new Error(
-        "Google Calendar sign-in did not load. Please try again."
-      )
-    );
-  }
-
-  return new Promise((resolve, reject) => {
-    const client = google.accounts.oauth2.initTokenClient({
-      client_id: clientId,
-      scope: CALENDAR_SCOPE,
-      callback: (response) => {
-        if (
-          response.error ||
-          !response.access_token ||
-          !response.scope?.split(" ").includes(CALENDAR_SCOPE)
-        ) {
-          reject(
-            new Error("Google Calendar access was not granted.")
-          );
-          return;
-        }
-        resolve(response.access_token);
-      },
-      error_callback: () => {
-        reject(
-          new Error("Google Calendar sign-in was closed.")
-        );
-      }
-    });
-    client.requestAccessToken();
-  });
+function calendarDate(value: string): string {
+  return new Date(value)
+    .toISOString()
+    .replace(/[-:]/g, "")
+    .replace(/\.\d{3}/, "");
 }
 
-export async function addToGoogleCalendar(
-  event: CalendarEvent,
-  accessToken: string
-): Promise<void> {
-  const response = await fetch(
-    "https://www.googleapis.com/calendar/v3/calendars/primary/events",
-    {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${accessToken}`,
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({
-        summary: event.title,
-        description: event.description,
-        location: event.location,
-        start: { dateTime: event.starts_at },
-        end: { dateTime: event.ends_at }
-      })
-    }
+export function googleCalendarEventUrl(
+  event: CalendarEvent
+): string {
+  const url = new URL(
+    "https://calendar.google.com/calendar/r/eventedit"
   );
+  url.searchParams.set("action", "TEMPLATE");
+  url.searchParams.set(
+    "dates",
+    `${calendarDate(event.starts_at)}/${calendarDate(event.ends_at)}`
+  );
+  url.searchParams.set("text", event.title);
+  url.searchParams.set("details", event.description);
+  url.searchParams.set("location", event.location);
+  return url.toString();
+}
 
-  if (!response.ok) {
-    throw new Error(
-      "Could not add the event to Google Calendar."
-    );
+function escapeCalendarText(value: string): string {
+  return value
+    .replace(/\\/g, "\\\\")
+    .replace(/\r\n|\r|\n/g, "\\n")
+    .replace(/;/g, "\\;")
+    .replace(/,/g, "\\,");
+}
+
+function foldCalendarLine(line: string): string {
+  let result = "";
+  let bytes = 0;
+  const encoder = new TextEncoder();
+  for (const character of line) {
+    const width = encoder.encode(character).length;
+    if (bytes + width > 75) {
+      result += "\r\n ";
+      bytes = 1;
+    }
+    result += character;
+    bytes += width;
   }
+  return result;
+}
+
+export function appleCalendarFileUrl(
+  event: CalendarEvent & { id: string }
+): string {
+  const lines = [
+    "BEGIN:VCALENDAR",
+    "VERSION:2.0",
+    "PRODID:-//SideQuest//Sidequest Events//EN",
+    "BEGIN:VEVENT",
+    `UID:sidequest-${event.id.replace(/[^a-zA-Z0-9-]/g, "")}@gosidequesting.org`,
+    `DTSTAMP:${calendarDate(new Date().toISOString())}`,
+    `DTSTART:${calendarDate(event.starts_at)}`,
+    `DTEND:${calendarDate(event.ends_at)}`,
+    `SUMMARY:${escapeCalendarText(event.title)}`,
+    `DESCRIPTION:${escapeCalendarText(event.description)}`,
+    `LOCATION:${escapeCalendarText(event.location)}`,
+    "END:VEVENT",
+    "END:VCALENDAR"
+  ];
+  const content = `${lines.map(foldCalendarLine).join("\r\n")}\r\n`;
+  return `data:text/calendar;charset=utf-8,${encodeURIComponent(content)}`;
 }

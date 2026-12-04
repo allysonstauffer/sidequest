@@ -134,9 +134,8 @@ on that provider page to the client's **Authorized redirect URIs**
 in Google Cloud. Add `http://localhost:5173/onboarding` to Supabase
 Authentication → URL Configuration → Redirect URLs (and the
 production equivalent when deployed). The Google client secret
-must stay in Supabase, not in a `VITE_` variable. The existing
-`VITE_GOOGLE_OAUTH_ID` is only for the separate Calendar permission
-prompt when an attendee chooses **Add to calendar** after RSVP.
+must stay in Supabase, not in a `VITE_` variable. Calendar event links
+do not use a Google OAuth client ID.
 
 After Google sign-in, users without `display_name` choose a unique
 Sidequest username, then complete the existing interests step.
@@ -487,19 +486,13 @@ with title/description search and hobby and recommended-skill
 filters, separate suggested activities, and completed projects
 from authors the current user follows.
 
-To add an RSVP to the attendee's Google Calendar, enable the Google
-Calendar API, create a Web application OAuth client in Google Cloud,
-and add the frontend origin to its authorized JavaScript origins.
-Set `VITE_GOOGLE_OAUTH_ID` to that public client ID in the frontend
-`.env` file. **RSVP** saves attendance without requesting Google access.
-Afterward, attendees may choose **Add to calendar**. If authorization or
-calendar creation fails, attendance remains saved and the same button
-can be used to retry. While the calendar action is pending, its button
-shows **Adding…** and RSVP changes are disabled. A successful addition
-shows **Added to calendar**, disabled for the rest of the current view.
-This confirmation is local to the view and is not persisted across reloads.
-Cancelling an RSVP currently does not remove a previously created Google
-Calendar event.
+**RSVP** saves attendance without requesting Google Calendar access.
+Afterward, attendees can choose **Google Calendar** or **Apple Calendar
+(.ics)**. Google Calendar opens a prefilled event in a new tab, where the
+attendee reviews it and clicks **Save**. The Apple option downloads an
+`.ics` file that can be opened or imported into Apple Calendar (and other
+calendar apps). SideQuest cannot tell whether the attendee saved either
+event. Cancelling the RSVP does not remove an event saved in a calendar.
 
 Apply
 [`202610280003_sidequest_events.sql`](../../supabase/migrations/202610280003_sidequest_events.sql)
