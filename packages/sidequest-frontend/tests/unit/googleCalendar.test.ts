@@ -1,152 +1,47 @@
 // @vitest-environment node
 
-import { afterEach, describe, expect, test, vi } from "vitest";
+import { expect, test } from "vitest";
 import {
-  addToGoogleCalendar,
-  requestGoogleCalendarToken
+  appleCalendarFileUrl,
+  googleCalendarEventUrl
 } from "../../src/lib/googleCalendar";
 
-const calendarScope =
-  "https://www.googleapis.com/auth/calendar.events";
+test("Google Calendar link preserves event details and converts offset dates to UTC", () => {
+  const url = new URL(googleCalendarEventUrl({
+    title: "Hike & picnic",
+    description: "Bring water & snacks.",
+    location: "City Park, Los Angeles",
+    starts_at: "2026-12-12T10:00:00-08:00",
+    ends_at: "2026-12-12T12:00:00-08:00"
+  }));
 
-type TokenResponse = {
-  access_token?: string;
-  scope?: string;
-  error?: string;
-};
-
-// Supply only the external OAuth interface; no component or DOM is loaded.
-function stubOAuth(response: TokenResponse) {
-  const requestAccessToken = vi.fn();
-  const initTokenClient = vi.fn(
-    (options: {
-      client_id: string;
-      scope: string;
-      callback: (response: TokenResponse) => void;
-    }) => ({
-      requestAccessToken: () => {
-        requestAccessToken();
-        options.callback(response);
-      }
-    })
-  );
-
-  vi.stubEnv("VITE_GOOGLE_OAUTH_ID", "unit-test-client");
-  vi.stubGlobal("window", {
-    google: { accounts: { oauth2: { initTokenClient } } }
-  });
-  return { initTokenClient, requestAccessToken };
-}
-
-afterEach(() => {
-  vi.unstubAllGlobals();
-  vi.unstubAllEnvs();
+  expect(url.pathname).toBe("/calendar/r/eventedit");
+  expect(url.searchParams.get("dates")).toBe("20261212T180000Z/20261212T200000Z");
+  expect(url.searchParams.get("text")).toBe("Hike & picnic");
+  expect(url.searchParams.get("details")).toBe("Bring water & snacks.");
+  expect(url.searchParams.get("location")).toBe("City Park, Los Angeles");
 });
 
-describe("unit: requestGoogleCalendarToken", () => {
-  test("returns the token when Google grants calendar permission", async () => {
-    const { initTokenClient, requestAccessToken } = stubOAuth({
-      access_token: "granted-token",
-      scope: `openid ${calendarScope} email`
-    });
-
-    await expect(requestGoogleCalendarToken()).resolves.toBe(
-      "granted-token"
-    );
-    expect(initTokenClient).toHaveBeenCalledTimes(1);
-    expect(initTokenClient).toHaveBeenCalledWith(
-      expect.objectContaining({
-        client_id: "unit-test-client",
-        scope: calendarScope
-      })
-    );
-    expect(requestAccessToken).toHaveBeenCalledTimes(1);
+test("Apple Calendar download contains an event with escaped details", () => {
+  const url = appleCalendarFileUrl({
+    id: "event-1",
+    title: "Hike, picnic; repeat",
+    description: "Bring water.\nMeet at the gate.",
+    location: "City Park, Los Angeles",
+    starts_at: "2026-12-12T10:00:00-08:00",
+    ends_at: "2026-12-12T12:00:00-08:00"
   });
+  const content = decodeURIComponent(url.split(",", 2)[1]);
 
-  test("rejects when Google denies authorization", async () => {
-    stubOAuth({ error: "access_denied" });
-
-    await expect(requestGoogleCalendarToken()).rejects.toThrow(
-      "Google Calendar access was not granted."
-    );
-  });
-
-  test("rejects a token without the exact calendar permission", async () => {
-    // A similar scope must not be accepted as calendar write access.
-    stubOAuth({
-      access_token: "insufficient-token",
-      scope: `${calendarScope}.readonly`
-    });
-
-    await expect(requestGoogleCalendarToken()).rejects.toThrow(
-      "Google Calendar access was not granted."
-    );
-  });
-});
-
-describe("unit: addToGoogleCalendar", () => {
-  const event = {
-    title: "Weekend hiking",
-    description: "A group hike.",
-    location: "City Park",
-    starts_at: "2099-12-01T10:00:00Z",
-    ends_at: "2099-12-01T12:00:00Z"
-  };
-
-  test("posts the event details with the supplied token", async () => {
-    const fetch = vi
-      .fn<typeof globalThis.fetch>()
-      .mockResolvedValue(new Response(null, { status: 201 }));
-    vi.stubGlobal("fetch", fetch);
-
-    await expect(
-      addToGoogleCalendar(event, "calendar-token")
-    ).resolves.toBeUndefined();
-
-    expect(fetch).toHaveBeenCalledTimes(1);
-    expect(fetch).toHaveBeenCalledWith(
-      "https://www.googleapis.com/calendar/v3/calendars/primary/events",
-      {
-        method: "POST",
-        headers: {
-          Authorization: "Bearer calendar-token",
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-          summary: event.title,
-          description: event.description,
-          location: event.location,
-          start: { dateTime: event.starts_at },
-          end: { dateTime: event.ends_at }
-        })
-      }
-    );
-  });
-
-  test("rejects an unsuccessful calendar HTTP response", async () => {
-    const fetch = vi
-      .fn<typeof globalThis.fetch>()
-      .mockResolvedValue(new Response(null, { status: 403 }));
-    vi.stubGlobal("fetch", fetch);
-
-    await expect(
-      addToGoogleCalendar(event, "calendar-token")
-    ).rejects.toThrow(
-      "Could not add the event to Google Calendar."
-    );
-    expect(fetch).toHaveBeenCalledTimes(1);
-  });
-
-  test("propagates a network failure to the caller", async () => {
-    const networkError = new TypeError("Failed to fetch");
-    const fetch = vi
-      .fn<typeof globalThis.fetch>()
-      .mockRejectedValue(networkError);
-    vi.stubGlobal("fetch", fetch);
-
-    await expect(
-      addToGoogleCalendar(event, "calendar-token")
-    ).rejects.toBe(networkError);
-    expect(fetch).toHaveBeenCalledTimes(1);
-  });
+  expect(url).toMatch(/^data:text\/calendar;charset=utf-8,/);
+  expect(content).toContain("BEGIN:VCALENDAR\r\nVERSION:2.0\r\n");
+  expect(content).toContain("UID:sidequest-event-1@gosidequesting.org\r\n");
+  expect(content).toContain("DTSTART:20261212T180000Z\r\n");
+  expect(content).toContain("DTEND:20261212T200000Z\r\n");
+  expect(content).toContain("SUMMARY:Hike\\, picnic\\; repeat\r\n");
+  expect(content).toContain("DESCRIPTION:Bring water.\\nMeet at the gate.\r\n");
+  expect(content).toContain("LOCATION:City Park\\, Los Angeles\r\n");
+  expect(content).toMatch(/DTSTAMP:\d{8}T\d{6}Z\r\n/);
+  expect(content).toContain("END:VEVENT\r\nEND:VCALENDAR\r\n");
+  expect(content.split("\r\n").every((line) => new TextEncoder().encode(line).length <= 75)).toBe(true);
 });
