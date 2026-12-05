@@ -55,6 +55,11 @@ test("Browse All shows the available activities and can prefill the share form",
   expect(
     HOBBIES.every(({ id }) => activityHobbies.has(id))
   ).toBe(true);
+  expect(
+    DEFAULT_ACTIVITIES.some(({ id }) =>
+      id.endsWith("-quick-start-guide")
+    )
+  ).toBe(false);
   const bloggingIdea = DEFAULT_ACTIVITIES.find(
     ({ hobby }) => hobby === "blogging"
   );
@@ -173,4 +178,27 @@ test("filters ideas by hobby and experience and can randomly suggest a hobby", (
   expect(activityCards.children).toHaveLength(
     DEFAULT_ACTIVITIES.length
   );
+});
+
+test("uses a specific beginner challenge instead of a generic hobby guide", () => {
+  expect(
+    DEFAULT_ACTIVITIES.find(
+      ({ id }) =>
+        id ===
+        "3d-printing-challenge-print-a-tiny-desk-companion"
+    )
+  ).toMatchObject({
+    title: "Print a tiny desk companion",
+    difficulty: "Beginner"
+  });
+  expect(
+    DEFAULT_ACTIVITIES.some(
+      ({ id }) => id === "3d-printing-quick-start-guide"
+    )
+  ).toBe(false);
+  expect(
+    DEFAULT_ACTIVITIES.find(
+      ({ id }) => id === "photography-lighting"
+    )?.difficulty
+  ).toBe("Advanced");
 });

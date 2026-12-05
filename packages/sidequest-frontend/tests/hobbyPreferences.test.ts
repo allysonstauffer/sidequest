@@ -162,12 +162,12 @@ test("invalid, duplicate and excessive selections are rejected", () => {
   assert.equal(validatePreferences(dynamic), null);
 });
 
-test("recommendations handle new hobbies without assigning unrelated activities", () => {
+test("recommendations include specific hobby ideas without assigning unrelated activities", () => {
   assert.deepEqual(
     recommendActivities(DEFAULT_ACTIVITIES, [
       { hobby: "3d-printing", experience_level: "Beginner" }
-    ]),
-    []
+    ]).map(({ id }) => id),
+    ["3d-printing-challenge-print-a-tiny-desk-companion"]
   );
   const recommendations = recommendActivities(
     DEFAULT_ACTIVITIES,
@@ -176,6 +176,13 @@ test("recommendations handle new hobbies without assigning unrelated activities"
       { hobby: "cooking", experience_level: "Beginner" }
     ]
   );
-  assert.equal(recommendations.length, 1);
-  assert.equal(recommendations[0].id, "cooking-salad");
+  assert.deepEqual(
+    recommendations.map(({ id }) => id),
+    [
+      "cooking-salad",
+      "cooking-seasonal-soup",
+      "cooking-challenge-make-a-pantry-challenge-meal",
+      "3d-printing-challenge-print-a-tiny-desk-companion"
+    ]
+  );
 });

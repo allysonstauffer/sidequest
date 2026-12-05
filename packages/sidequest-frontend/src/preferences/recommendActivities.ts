@@ -1,4 +1,5 @@
 import { HOBBIES, SKILL_LEVELS, toSelection } from "./model.ts";
+import suppliedActivityIdeas from "./curatedActivityIdeas.json" with { type: "json" };
 import type { Hobby } from "./hobbyCatalogue.ts";
 import type { Preference, SkillLevel } from "./model.ts";
 
@@ -413,9 +414,16 @@ const CURATED_ACTIVITIES: readonly Activity[] = [
   }
 ];
 
-const curatedHobbies = new Set(
-  CURATED_ACTIVITIES.map(({ hobby }) => hobby)
-);
+const curatedHobbies = new Set([
+  ...CURATED_ACTIVITIES.map(({ hobby }) => hobby),
+  ...suppliedActivityIdeas.map(({ hobby }) => hobby)
+]);
+
+const SUPPLIED_ACTIVITIES: readonly Activity[] =
+  suppliedActivityIdeas.map((activity): Activity => ({
+    ...activity,
+    difficulty: "Beginner"
+  }));
 
 function createStarterActivity(hobby: Hobby): Activity {
   const hobbyName = hobby.label.toLocaleLowerCase();
@@ -431,6 +439,7 @@ function createStarterActivity(hobby: Hobby): Activity {
 
 export const DEFAULT_ACTIVITIES: readonly Activity[] = [
   ...CURATED_ACTIVITIES,
+  ...SUPPLIED_ACTIVITIES,
   ...HOBBIES.filter(({ id }) => !curatedHobbies.has(id)).map(
     createStarterActivity
   )
