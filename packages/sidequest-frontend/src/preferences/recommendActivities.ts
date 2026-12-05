@@ -164,6 +164,14 @@ const CURATED_ACTIVITIES: readonly Activity[] = [
     difficulty: "Intermediate"
   },
   {
+    id: "blogging-cafe-review-series",
+    title: "Write a three-post neighborhood cafe review series",
+    description:
+      "Choose three local cafes and use the same outline for each post: what to order, what the space is like, and who might enjoy it. Take your own photos, then use the third post to compare the spots and help readers choose one.",
+    hobby: "blogging",
+    difficulty: "Beginner"
+  },
+  {
     id: "crochet-first-coaster",
     title: "Crochet a simple coaster",
     description:
@@ -411,10 +419,11 @@ const curatedHobbies = new Set(
 
 function createStarterActivity(hobby: Hobby): Activity {
   const hobbyName = hobby.label.toLocaleLowerCase();
+  const focus = hobby.keywords[0] ?? hobbyName;
   return {
-    id: `${hobby.id}-starter-project`,
-    title: `Try a beginner-friendly project: ${hobby.label}`,
-    description: `Choose a small idea for ${hobbyName}. Set a clear goal, make or practice a first version, then note what you learned and what you would like to try next.`,
+    id: `${hobby.id}-quick-start-guide`,
+    title: `Create a quick-start guide to ${hobby.label}`,
+    description: `Make a one-page guide for beginners in ${hobbyName}, focused on ${focus}. List the basic tools or materials, show the steps for one small first result, and include a photo or sketch of what they will make.`,
     hobby: hobby.id,
     difficulty: "Beginner"
   };

@@ -55,6 +55,15 @@ test("Browse All shows the available activities and can prefill the share form",
   expect(
     HOBBIES.every(({ id }) => activityHobbies.has(id))
   ).toBe(true);
+  const bloggingIdea = DEFAULT_ACTIVITIES.find(
+    ({ hobby }) => hobby === "blogging"
+  );
+  expect(bloggingIdea?.title).toBe(
+    "Write a three-post neighborhood cafe review series"
+  );
+  expect(bloggingIdea?.description).toContain(
+    "Choose three local cafes"
+  );
 
   render(
     <AuthContext.Provider
