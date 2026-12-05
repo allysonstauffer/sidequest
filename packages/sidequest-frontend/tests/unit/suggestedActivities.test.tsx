@@ -89,7 +89,7 @@ test("Browse All shows the available activities and can prefill the share form",
   expect(
     screen.getByRole("list", { name: "Suggested activities" })
       .children
-  ).toHaveLength(DEFAULT_ACTIVITIES.length);
+  ).toHaveLength(Math.min(DEFAULT_ACTIVITIES.length, 60));
 
   const activity = DEFAULT_ACTIVITIES[0];
   fireEvent.click(
@@ -176,8 +176,86 @@ test("filters ideas by hobby and experience and can randomly suggest a hobby", (
     target: { value: "" }
   });
   expect(activityCards.children).toHaveLength(
-    DEFAULT_ACTIVITIES.length
+    Math.min(DEFAULT_ACTIVITIES.length, 60)
   );
+});
+
+test("paginates suggestions 60 at a time and resets when filters change", () => {
+  render(
+    <MemoryRouter initialEntries={["/browse"]}>
+      <BrowsePage />
+    </MemoryRouter>
+  );
+
+  const activityCards = screen.getByRole("list", {
+    name: "Suggested activities"
+  });
+  const pagination = screen.getByRole("navigation", {
+    name: "Suggested activity pages"
+  });
+  const pageCount = Math.ceil(DEFAULT_ACTIVITIES.length / 60);
+  const pageOne = within(pagination).getByRole("button", {
+    name: "Page 1"
+  });
+
+  expect(activityCards.children).toHaveLength(60);
+  expect(pageOne.getAttribute("aria-current")).toBe("page");
+
+  fireEvent.click(
+    within(pagination).getByRole("button", {
+      name: "Next page"
+    })
+  );
+  expect(activityCards.children).toHaveLength(60);
+  expect(
+    within(activityCards).getByRole("link", {
+      name: `Create a SideQuest from ${DEFAULT_ACTIVITIES[60].title}`
+    })
+  ).toBeTruthy();
+  expect(screen.getByText(/^Showing 61-120 of /)).toBeTruthy();
+
+  fireEvent.click(
+    within(pagination).getByRole("button", {
+      name: `Page ${pageCount}`
+    })
+  );
+  expect(activityCards.children).toHaveLength(
+    DEFAULT_ACTIVITIES.length % 60 || 60
+  );
+
+  fireEvent.change(
+    screen.getByRole("combobox", { name: "Filter by hobby" }),
+    { target: { value: "baking" } }
+  );
+  expect(activityCards.children).toHaveLength(2);
+  expect(
+    screen.queryByRole("navigation", {
+      name: "Suggested activity pages"
+    })
+  ).toBeNull();
+
+  fireEvent.change(
+    screen.getByRole("combobox", {
+      name: "Filter by hobby"
+    }),
+    { target: { value: "" } }
+  );
+  fireEvent.change(
+    screen.getByRole("combobox", {
+      name: "Filter by experience level"
+    }),
+    { target: { value: "Beginner" } }
+  );
+  expect(activityCards.children).toHaveLength(60);
+  expect(
+    within(
+      screen.getByRole("navigation", {
+        name: "Suggested activity pages"
+      })
+    )
+      .getByRole("button", { name: "Page 1" })
+      .getAttribute("aria-current")
+  ).toBe("page");
 });
 
 test("uses a specific beginner challenge instead of a generic hobby guide", () => {
