@@ -6,7 +6,7 @@
   margin-bottom: 24px;
 }
 
-.app-shell .browse-hobby-select {
+.app-shell .browse-filter-select {
   display: grid;
   width: min(100%, 360px);
   gap: 6px;
@@ -15,7 +15,7 @@
   font-weight: 600;
 }
 
-.app-shell .browse-hobby-select select {
+.app-shell .browse-filter-select select {
   width: 100%;
   min-height: 42px;
   padding: 8px 12px;

@@ -2,17 +2,25 @@ import { Dices } from "lucide-react";
 import { useState } from "react";
 import DashboardLayout from "../components/DashboardLayout";
 import SuggestedActivityCards from "../components/SuggestedActivityCards";
-import { HOBBIES } from "../preferences/model";
+import {
+  HOBBIES,
+  SKILL_LEVELS,
+  type SkillLevel
+} from "../preferences/model";
 import { DEFAULT_ACTIVITIES } from "../preferences/recommendActivities";
 import "./BrowsePage.css";
 
 function BrowsePage() {
   const [selectedHobby, setSelectedHobby] = useState("");
-  const visibleActivities = selectedHobby
-    ? DEFAULT_ACTIVITIES.filter(
-        (activity) => activity.hobby === selectedHobby
-      )
-    : DEFAULT_ACTIVITIES;
+  const [selectedExperience, setSelectedExperience] = useState<
+    SkillLevel | ""
+  >("");
+  const visibleActivities = DEFAULT_ACTIVITIES.filter(
+    (activity) =>
+      (!selectedHobby || activity.hobby === selectedHobby) &&
+      (!selectedExperience ||
+        activity.difficulty === selectedExperience)
+  );
   const selectedHobbyLabel = HOBBIES.find(
     ({ id }) => id === selectedHobby
   )?.label;
@@ -34,7 +42,7 @@ function BrowsePage() {
         </div>
 
         <div className="browse-hobby-filter">
-          <label className="browse-hobby-select">
+          <label className="browse-filter-select">
             <span>Filter by hobby</span>
             <select
               aria-label="Filter by hobby"
@@ -50,6 +58,26 @@ function BrowsePage() {
               ))}
             </select>
           </label>
+          <label className="browse-filter-select">
+            <span>Filter by experience level</span>
+            <select
+              aria-label="Filter by experience level"
+              value={selectedExperience}
+              onChange={(event) => {
+                const level = SKILL_LEVELS.find(
+                  (option) =>
+                    option === event.currentTarget.value
+                );
+                setSelectedExperience(level ?? "");
+              }}>
+              <option value="">All experience levels</option>
+              {SKILL_LEVELS.map((level) => (
+                <option key={level} value={level}>
+                  {level}
+                </option>
+              ))}
+            </select>
+          </label>
           <button
             type="button"
             className="browse-random-button"
@@ -58,13 +86,17 @@ function BrowsePage() {
             Surprise me
           </button>
           <p className="browse-activity-count" role="status">
-            {selectedHobbyLabel
-              ? `Showing ${visibleActivities.length} ${
-                  visibleActivities.length === 1
-                    ? "idea"
-                    : "ideas"
-                } for ${selectedHobbyLabel}.`
-              : `Showing all ${visibleActivities.length} ideas across ${HOBBIES.length} hobbies.`}
+            {`Showing ${visibleActivities.length} ${
+              visibleActivities.length === 1 ? "idea" : "ideas"
+            }${
+              selectedHobbyLabel
+                ? ` for ${selectedHobbyLabel}`
+                : ` across ${HOBBIES.length} hobbies`
+            }${
+              selectedExperience
+                ? ` at ${selectedExperience} level`
+                : ""
+            }.`}
           </p>
         </div>
 

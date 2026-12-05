@@ -102,7 +102,7 @@ test("Browse All shows the available activities and can prefill the share form",
   ).toBe(activity.difficulty);
 });
 
-test("filters ideas by hobby and can randomly suggest a hobby", () => {
+test("filters ideas by hobby and experience and can randomly suggest a hobby", () => {
   render(
     <MemoryRouter initialEntries={["/browse"]}>
       <BrowsePage />
@@ -112,6 +112,12 @@ test("filters ideas by hobby and can randomly suggest a hobby", () => {
   const hobbyFilter = screen.getByRole<HTMLSelectElement>(
     "combobox",
     { name: "Filter by hobby" }
+  );
+  const experienceFilter = screen.getByRole<HTMLSelectElement>(
+    "combobox",
+    {
+      name: "Filter by experience level"
+    }
   );
   expect(hobbyFilter.options).toHaveLength(HOBBIES.length + 1);
 
@@ -139,7 +145,20 @@ test("filters ideas by hobby and can randomly suggest a hobby", () => {
     })
   ).toBeTruthy();
 
+  fireEvent.change(experienceFilter, {
+    target: { value: "Intermediate" }
+  });
+  expect(activityCards.children).toHaveLength(1);
+  expect(
+    within(activityCards).getByRole("heading", {
+      name: "Try a recipe variation"
+    })
+  ).toBeTruthy();
+
   fireEvent.change(hobbyFilter, {
+    target: { value: "" }
+  });
+  fireEvent.change(experienceFilter, {
     target: { value: "" }
   });
   expect(activityCards.children).toHaveLength(
