@@ -1,4 +1,5 @@
-import { SKILL_LEVELS, toSelection } from "./model.ts";
+import { HOBBIES, SKILL_LEVELS, toSelection } from "./model.ts";
+import type { Hobby } from "./hobbyCatalogue.ts";
 import type { Preference, SkillLevel } from "./model.ts";
 
 export interface Activity {
@@ -9,7 +10,7 @@ export interface Activity {
   difficulty: SkillLevel;
 }
 
-export const DEFAULT_ACTIVITIES: readonly Activity[] = [
+const CURATED_ACTIVITIES: readonly Activity[] = [
   {
     id: "photography-composition",
     title: "Explore photo composition",
@@ -402,6 +403,28 @@ export const DEFAULT_ACTIVITIES: readonly Activity[] = [
     hobby: "hiking",
     difficulty: "Intermediate"
   }
+];
+
+const curatedHobbies = new Set(
+  CURATED_ACTIVITIES.map(({ hobby }) => hobby)
+);
+
+function createStarterActivity(hobby: Hobby): Activity {
+  const hobbyName = hobby.label.toLocaleLowerCase();
+  return {
+    id: `${hobby.id}-starter-project`,
+    title: `Try a beginner-friendly project: ${hobby.label}`,
+    description: `Choose a small idea for ${hobbyName}. Set a clear goal, make or practice a first version, then note what you learned and what you would like to try next.`,
+    hobby: hobby.id,
+    difficulty: "Beginner"
+  };
+}
+
+export const DEFAULT_ACTIVITIES: readonly Activity[] = [
+  ...CURATED_ACTIVITIES,
+  ...HOBBIES.filter(({ id }) => !curatedHobbies.has(id)).map(
+    createStarterActivity
+  )
 ];
 
 export function recommendActivities(

@@ -40,18 +40,20 @@ vi.mock("../../src/lib/supabase", () => ({
   supabase: { auth: { getSession: vi.fn() } }
 }));
 
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  vi.restoreAllMocks();
+});
 
 test("Browse All shows the available activities and can prefill the share form", () => {
   expect(
     new Set(DEFAULT_ACTIVITIES.map(({ id }) => id)).size
   ).toBe(DEFAULT_ACTIVITIES.length);
+  const activityHobbies = new Set(
+    DEFAULT_ACTIVITIES.map(({ hobby }) => hobby)
+  );
   expect(
-    DEFAULT_ACTIVITIES.every(({ hobby }) =>
-      HOBBIES.some(
-        (catalogueHobby) => catalogueHobby.id === hobby
-      )
-    )
+    HOBBIES.every(({ id }) => activityHobbies.has(id))
   ).toBe(true);
 
   render(
@@ -100,49 +102,36 @@ test("Browse All shows the available activities and can prefill the share form",
   ).toBe(activity.difficulty);
 });
 
-test("paginates 30 hobby filters at a time and filters suggestions", () => {
+test("filters ideas by hobby and can randomly suggest a hobby", () => {
   render(
     <MemoryRouter initialEntries={["/browse"]}>
       <BrowsePage />
     </MemoryRouter>
   );
 
-  const hobbyFilters = () =>
-    screen.getByRole("group", { name: "Hobby filters" });
-  expect(
-    within(hobbyFilters()).getAllByRole("button")
-  ).toHaveLength(30);
-  expect(screen.getByRole("status").textContent).toContain(
-    `Showing 1–30 of ${HOBBIES.length} hobbies`
+  const hobbyFilter = screen.getByRole<HTMLSelectElement>(
+    "combobox",
+    { name: "Filter by hobby" }
   );
+  expect(hobbyFilter.options).toHaveLength(HOBBIES.length + 1);
 
+  vi.spyOn(Math, "random").mockReturnValue(0);
   fireEvent.click(
-    screen.getByRole("button", { name: "Page 2" })
-  );
-  expect(
-    within(hobbyFilters()).getAllByRole("button")
-  ).toHaveLength(30);
-  expect(screen.getByRole("status").textContent).toContain(
-    `Showing 31–60 of ${HOBBIES.length} hobbies`
-  );
-
-  fireEvent.click(
-    screen.getByRole("button", { name: "Page 1" })
-  );
-  fireEvent.click(
-    screen.getByRole("button", { name: "Baking" })
-  );
-  fireEvent.click(
-    screen.getByRole("button", { name: "Board/tabletop games" })
+    screen.getByRole("button", { name: "Surprise me" })
   );
   const activityCards = screen.getByRole("list", {
     name: "Suggested activities"
   });
-  expect(activityCards.children).toHaveLength(4);
-
-  fireEvent.click(
-    screen.getByRole("button", { name: "Board/tabletop games" })
+  expect(hobbyFilter.value).toBe(HOBBIES[0].id);
+  expect(activityCards.children).toHaveLength(
+    DEFAULT_ACTIVITIES.filter(
+      ({ hobby }) => hobby === HOBBIES[0].id
+    ).length
   );
+
+  fireEvent.change(hobbyFilter, {
+    target: { value: "baking" }
+  });
   expect(activityCards.children).toHaveLength(2);
   expect(
     within(activityCards).getByRole("heading", {
@@ -150,9 +139,9 @@ test("paginates 30 hobby filters at a time and filters suggestions", () => {
     })
   ).toBeTruthy();
 
-  fireEvent.click(
-    screen.getByRole("button", { name: "All hobbies" })
-  );
+  fireEvent.change(hobbyFilter, {
+    target: { value: "" }
+  });
   expect(activityCards.children).toHaveLength(
     DEFAULT_ACTIVITIES.length
   );

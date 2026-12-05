@@ -1,101 +1,54 @@
 .app-shell .browse-hobby-filter {
-  display: grid;
-  gap: 18px;
-  margin-bottom: 28px;
-  padding: 20px;
-  border: 1px solid rgba(231, 229, 228, 0.45);
-  border-radius: 18px;
-  background: #17131c;
-}
-
-.app-shell .browse-hobby-filter-heading {
   display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 16px;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 12px;
+  margin-bottom: 24px;
 }
 
-.app-shell .browse-hobby-filter-heading h3 {
-  margin: 0 0 6px;
-  color: #d8d8f6;
-  font-size: 16px;
-}
-
-.app-shell .browse-hobby-filter-heading p,
-.app-shell .browse-hobby-count {
-  margin: 0;
-  color: rgba(216, 216, 246, 0.72);
-  font-size: 12px;
-}
-
-.app-shell .browse-hobby-list {
+.app-shell .browse-hobby-select {
   display: grid;
-  grid-template-columns: repeat(
-    auto-fill,
-    minmax(min(100%, 150px), 1fr)
-  );
-  gap: 8px;
+  width: min(100%, 360px);
+  gap: 6px;
+  color: #d8d8f6;
+  font-size: 13px;
+  font-weight: 600;
 }
 
-.app-shell .browse-hobby-button,
-.app-shell .browse-hobby-clear,
-.app-shell .browse-page-button {
-  display: inline-flex;
-  min-height: 40px;
-  align-items: center;
-  justify-content: center;
+.app-shell .browse-hobby-select select {
+  width: 100%;
+  min-height: 42px;
   padding: 8px 12px;
-  border: 1px solid rgba(201, 178, 223, 0.7);
+  border: 2px solid #c9b2df;
   border-radius: 10px;
   background: #24232b;
+  color: #ffffff;
+  font: inherit;
+}
+
+.app-shell .browse-random-button {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border: 1px solid #c9b2df;
+  border-radius: 10px;
+  background: #494850;
   color: #d8d8f6;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
-  text-align: center;
   cursor: pointer;
 }
 
-.app-shell .browse-hobby-button[aria-pressed="true"],
-.app-shell .browse-hobby-clear[aria-pressed="true"],
-.app-shell .browse-page-button[aria-current="page"] {
-  border-color: #e8dcf5;
-  background: #c9b2df;
-  color: #2c2c34;
+.app-shell .browse-random-button:hover {
+  background: #5b5864;
 }
 
-.app-shell
-  .browse-hobby-button:hover:not([aria-pressed="true"]),
-.app-shell .browse-hobby-clear:hover:not([aria-pressed="true"]),
-.app-shell
-  .browse-page-button:hover:not([aria-current="page"]):not(
-    :disabled
-  ) {
-  background: #494850;
-}
-
-.app-shell .browse-hobby-pagination {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 6px;
-}
-
-.app-shell .browse-page-button {
-  min-width: 40px;
-  padding-inline: 10px;
-}
-
-.app-shell .browse-page-button:disabled {
-  cursor: not-allowed;
-  opacity: 0.45;
-}
-
-.app-shell .browse-hobby-count {
-  text-align: center;
-}
-
-@media (max-width: 600px) {
-  .app-shell .browse-hobby-filter-heading {
-    flex-direction: column;
-  }
+.app-shell .browse-activity-count {
+  flex: 1 1 100%;
+  margin: 0;
+  color: rgba(216, 216, 246, 0.72);
+  font-size: 12px;
 }
