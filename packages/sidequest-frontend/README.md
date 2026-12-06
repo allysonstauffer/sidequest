@@ -528,3 +528,12 @@ automatically. Everyone can read the member list, posts, and chat;
 signed-in members can write posts and chat messages. New community posts
 can include an image and appear on the community page. The chat shows the latest
 100 messages and refreshes in real time, with polling as a fallback.
+
+Apply
+[`202612060001_public_community_memberships.sql`](../../supabase/migrations/202612060001_public_community_memberships.sql)
+after the community migrations above to give public member lists and counts
+the required read access. The original membership migration allows users to
+read only their own membership. This follow-up matches the public read policy
+verified in the live project on December 6, 2026. Users can still join and
+leave only for themselves; guests cannot change memberships. Row Level
+Security stays enabled and existing memberships are preserved.
