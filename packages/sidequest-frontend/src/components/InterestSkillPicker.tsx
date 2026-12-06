@@ -5,6 +5,7 @@ import {
   searchHobbies
 } from "../preferences/hobbyCatalogue";
 import type { HobbyCategory } from "../hobbies/useHobbyCategories";
+import { suggestHobbies } from "../hobbies/hobbySuggestions";
 import type {
   HobbySelection,
   SkillLevel
@@ -33,7 +34,9 @@ export default function InterestSkillPicker({
     Object.hasOwn(value, id)
   );
   const normalizedQuery = query.trim().toLocaleLowerCase();
-  const catalogueMatches = new Set(searchHobbies(query).map(({ id }) => id));
+  const catalogueMatches = new Set(
+    searchHobbies(query).map(({ id }) => id)
+  );
   const matches = normalizedQuery
     ? categories.filter(
         ({ id, name }) =>
@@ -42,6 +45,10 @@ export default function InterestSkillPicker({
       )
     : categories;
   const atLimit = selected.length >= MAX_HOBBIES;
+  const suggestions =
+    matches.length === 0
+      ? suggestHobbies(query, categories)
+      : [];
 
   function removeHobby(hobbyId: string) {
     const next = { ...value };
@@ -129,6 +136,28 @@ export default function InterestSkillPicker({
           ? "No hobbies found. Try another name or keyword."
           : `${matches.length} ${matches.length === 1 ? "hobby" : "hobbies"} found. Showing ${Math.min(visibleCount, matches.length)}.`}
       </p>
+
+      {suggestions.length > 0 && (
+        <div className="hobby-search">
+          <p role="status">
+            {suggestions.length === 1
+              ? `Did you mean ${suggestions[0].name}?`
+              : "Did you mean one of these hobbies?"}
+          </p>
+          {suggestions.map((hobby) => (
+            <button
+              key={hobby.id}
+              className="hobby-picker-button"
+              type="button"
+              onClick={() => {
+                setQuery(hobby.name);
+                setVisibleCount(PAGE_SIZE);
+              }}>
+              Search for {hobby.name}
+            </button>
+          ))}
+        </div>
+      )}
 
       {matches.length > 0 && (
         <ul

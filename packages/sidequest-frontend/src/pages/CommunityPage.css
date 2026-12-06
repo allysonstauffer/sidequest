@@ -29,7 +29,10 @@
 
 .community-filter-fields {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(100%, 220px), 1fr)
+  );
   gap: 16px;
   margin-top: 16px;
 }
@@ -60,7 +63,9 @@
 }
 
 .app-shell .community-category-results button:hover,
-.app-shell .community-category-results button[aria-pressed="true"] {
+.app-shell
+  .community-category-results
+  button[aria-pressed="true"] {
   background: #50375e;
 }
 
@@ -162,6 +167,37 @@
 .app-shell .community-create-form [role="alert"] {
   grid-column: 1 / -1;
   color: #ffffff;
+}
+
+.community-create-form > p,
+.hobby-category-suggestions {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+.hobby-category-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.hobby-category-suggestions p {
+  flex-basis: 100%;
+  margin: 0;
+}
+
+.app-shell .hobby-category-suggestions button {
+  min-height: 42px;
+  padding: 8px 14px;
+  border: 1px solid #c9b2df;
+  border-radius: 8px;
+  background: #38313f;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.app-shell .hobby-category-suggestions button:hover {
+  background: #4b4055;
 }
 
 @media (max-width: 720px) {
