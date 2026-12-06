@@ -1,4 +1,5 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { compareMessageOrder } from "./messageHistory.ts";
 import { uploadMessageImage } from "../lib/imageUploadApi.ts";
 
 export const MESSAGE_FIELDS =
@@ -140,11 +141,7 @@ export function mergeMessages(
         byId.set(message.id, message);
     }
   }
-  return [...byId.values()].sort(
-    (a, b) =>
-      a.created_at.localeCompare(b.created_at) ||
-      a.id.localeCompare(b.id)
-  );
+  return [...byId.values()].sort(compareMessageOrder);
 }
 
 export async function unsendChatMessage(

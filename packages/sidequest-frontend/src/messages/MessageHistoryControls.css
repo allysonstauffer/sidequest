@@ -1,0 +1,34 @@
+.app-shell .message-history-controls {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.app-shell .message-history-controls:empty {
+  display: none;
+}
+
+.app-shell .message-history-controls button {
+  min-height: 40px;
+  padding: 8px 14px;
+  border: 1px solid #b18fcf;
+  border-radius: 10px;
+  background: #393840;
+  color: #d8d8f6;
+  font: inherit;
+  cursor: pointer;
+}
+
+.app-shell .message-history-controls button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+.app-shell .message-history-controls button:focus-visible {
+  outline: 2px solid #d8d8f6;
+  outline-offset: 2px;
+}
+.app-shell .message-history-controls p {
+  margin: 0;
+  color: #ffb5b5;
+}

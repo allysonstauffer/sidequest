@@ -21,6 +21,13 @@ import {
   validateMessageImage,
   type ChatMessage
 } from "../messages/chatMessages";
+import {
+  loadMessagePage,
+  type HistoryMessage
+} from "../messages/messageHistory";
+import { useMessageHistory } from "../messages/useMessageHistory";
+import { useMessageScroll } from "../messages/useMessageScroll";
+import MessageHistoryControls from "../messages/MessageHistoryControls";
 import ChatMessageBubble from "../messages/ChatMessageBubble";
 import EditChatPanel from "../messages/EditChatPanel";
 import {
@@ -62,11 +69,36 @@ export default function DM() {
     string | null
   >(null);
   const activeRoomIdRef = useRef(activeRoomId);
-  const [messageState, setMessageState] = useState<{
-    roomId: string | null;
-    messages: Message[];
-    loaded: boolean;
-  }>({ roomId: null, messages: [], loaded: false });
+  const historyScope =
+    userId && activeRoomId ? `${userId}:${activeRoomId}` : null;
+  const {
+    scrollRef: messagesRef,
+    onScroll: onMessagesScroll,
+    beforePrepend
+  } = useMessageScroll(historyScope);
+  const fetchMessagePage = useCallback(
+    (before?: HistoryMessage) =>
+      loadMessagePage(
+        supabase,
+        {
+          table: "messages",
+          fields: MESSAGE_FIELDS,
+          conversationColumn: "room_id",
+          conversationId: activeRoomId ?? "",
+          parse: parseChatMessage
+        },
+        before
+      ),
+    [activeRoomId]
+  );
+  const messageState = useMessageHistory(
+    historyScope,
+    fetchMessagePage,
+    beforePrepend,
+    mergeMessages
+  );
+  const { refresh: refreshMessages, upsert: upsertMessages } =
+    messageState;
   const [selectedUsers, setSelectedUsers] = useState<string[]>(
     []
   );
@@ -238,48 +270,10 @@ export default function DM() {
   useEffect(() => {
     let active = true;
     if (!activeRoomId) return;
-    let requestInFlight = false;
-    async function loadMessages() {
-      if (
-        requestInFlight ||
-        document.visibilityState === "hidden"
-      )
-        return;
-      requestInFlight = true;
-      try {
-        const { data, error: historyError } = await supabase
-          .from("messages")
-          .select(MESSAGE_FIELDS)
-          .eq("room_id", activeRoomId)
-          .order("created_at", { ascending: false })
-          .limit(100);
-        if (!active) return;
-        if (historyError) {
-          setError(historyError.message);
-        } else {
-          const loadedMessages = (data ?? []).map(
-            parseChatMessage
-          );
-          setMessageState((current) => ({
-            roomId: activeRoomId,
-            messages: mergeMessages(
-              current.roomId === activeRoomId
-                ? current.messages
-                : [],
-              loadedMessages
-            ),
-            loaded: true
-          }));
-        }
-      } catch {
-        if (active)
-          setError(
-            "Unable to load messages. Please try again."
-          );
-      } finally {
-        requestInFlight = false;
-      }
-    }
+    const loadMessages = async () => {
+      if (document.visibilityState !== "hidden")
+        await refreshMessages();
+    };
     void loadMessages();
     const channel = supabase
       .channel(`chat-messages:${activeRoomId}`)
@@ -297,18 +291,7 @@ export default function DM() {
             const message = parseChatMessage(payload.new);
             if (message.room_id !== String(activeRoomId))
               return;
-            setMessageState((current) => ({
-              roomId: activeRoomId,
-              messages: mergeMessages(
-                current.roomId === activeRoomId
-                  ? current.messages
-                  : [],
-                [message]
-              ),
-              loaded:
-                current.roomId === activeRoomId &&
-                current.loaded
-            }));
+            upsertMessages([message]);
           } catch {
             void loadMessages();
           }
@@ -336,15 +319,10 @@ export default function DM() {
       );
       void supabase.removeChannel(channel);
     };
-  }, [activeRoomId, revision]);
+  }, [activeRoomId, revision, refreshMessages, upsertMessages]);
 
   useEffect(() => {
-    if (
-      !activeRoomId ||
-      messageState.roomId !== activeRoomId ||
-      !messageState.loaded
-    )
-      return;
+    if (!activeRoomId || !messageState.loaded) return;
     let active = true;
     const acknowledge = async () => {
       if (
@@ -380,7 +358,12 @@ export default function DM() {
         acknowledge
       );
     };
-  }, [activeRoomId, messageState, markRoomRead]);
+  }, [
+    activeRoomId,
+    messageState.loaded,
+    messageState.messages,
+    markRoomRead
+  ]);
 
   async function createChat() {
     if (creatingRef.current) return;
@@ -436,14 +419,7 @@ export default function DM() {
         image
       });
       if (activeRoomIdRef.current === roomId) {
-        setMessageState((current) => ({
-          roomId,
-          messages: mergeMessages(
-            current.roomId === roomId ? current.messages : [],
-            [data]
-          ),
-          loaded: current.roomId === roomId && current.loaded
-        }));
+        upsertMessages([data]);
       }
       setDraft("");
       if (pendingImage) setAttachment(null);
@@ -466,14 +442,8 @@ export default function DM() {
       message,
       userId
     );
-    setMessageState((current) =>
-      String(current.roomId) === saved.room_id
-        ? {
-            ...current,
-            messages: mergeMessages(current.messages, [saved])
-          }
-        : current
-    );
+    if (activeRoomIdRef.current === saved.room_id)
+      upsertMessages([saved]);
     refreshUnread();
   }
 
@@ -484,14 +454,11 @@ export default function DM() {
     activeRoom && editingRoomId === activeRoom.id
       ? activeRoom
       : null;
-  const messages =
-    messageState.roomId === activeRoomId
-      ? messageState.messages
-      : [];
+  const messages = messageState.messages;
   const historyLoading =
     Boolean(activeRoomId) &&
-    (messageState.roomId !== activeRoomId ||
-      !messageState.loaded);
+    !messageState.loaded &&
+    !messageState.error;
   return (
     <DashboardLayout>
       <section className="dm" aria-labelledby="dm-title">
@@ -694,13 +661,20 @@ export default function DM() {
                 onClose={() => setEditingRoomId(null)}
               />
             )}
+            <MessageHistoryControls {...messageState} />
             <div
+              ref={messagesRef}
+              onScroll={onMessagesScroll}
               className="dm-messages"
               role="log"
               aria-label="Messages"
-              aria-live="polite">
+              aria-live="polite"
+              aria-busy={
+                historyLoading || messageState.loadingOlder
+              }>
               {historyLoading && <p>Loading messages…</p>}
               {!historyLoading &&
+                messageState.loaded &&
                 activeRoom &&
                 messages.length === 0 && (
                   <p>No messages yet. Say hello!</p>

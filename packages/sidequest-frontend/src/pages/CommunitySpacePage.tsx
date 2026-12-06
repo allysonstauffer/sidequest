@@ -14,6 +14,13 @@ import {
   deleteCommunityImagePost,
   publishCommunityImagePost
 } from "../lib/imageUploadApi";
+import {
+  loadMessagePage,
+  type HistoryMessage
+} from "../messages/messageHistory";
+import { useMessageHistory } from "../messages/useMessageHistory";
+import { useMessageScroll } from "../messages/useMessageScroll";
+import MessageHistoryControls from "../messages/MessageHistoryControls";
 import "./CommunitySpacePage.css";
 
 type Community = {
@@ -72,7 +79,7 @@ export default function CommunitySpacePage() {
     {}
   );
   const [posts, setPosts] = useState<Entry[]>([]);
-  const [messages, setMessages] = useState<Entry[]>([]);
+
   const [section, setSection] = useState<Section>("posts");
   const [status, setStatus] = useState<
     "loading" | "ready" | "error"
@@ -83,46 +90,61 @@ export default function CommunitySpacePage() {
   const [postImage, setPostImage] = useState<File | null>(null);
   const [messageDraft, setMessageDraft] = useState("");
   const postImageInputRef = useRef<HTMLInputElement>(null);
-  const chatRef = useRef<HTMLUListElement>(null);
-  const chatAtBottomRef = useRef(true);
+  const historyScope = communityId
+    ? `${userId ?? "guest"}:${communityId}`
+    : null;
+  const {
+    scrollRef: chatRef,
+    onScroll: onChatScroll,
+    beforePrepend
+  } = useMessageScroll<HTMLUListElement>(historyScope);
   const isMember = Boolean(userId && members.includes(userId));
 
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [communityId]);
 
-  useEffect(() => {
-    if (
-      section === "chat" &&
-      chatAtBottomRef.current &&
-      chatRef.current
-    ) {
-      chatRef.current.scrollTop = chatRef.current.scrollHeight;
-    }
-  }, [messages, section]);
+  const fetchMessagePage = useCallback(
+    async (before?: HistoryMessage) => {
+      const page = await loadMessagePage(
+        supabase,
+        {
+          table: "community_messages",
+          fields: "id,author_id,body,created_at",
+          conversationColumn: "community_id",
+          conversationId: communityId ?? "",
+          parse: (row) => row as Entry
+        },
+        before
+      );
+      return page;
+    },
+    [communityId]
+  );
+  const messageHistory = useMessageHistory(
+    historyScope,
+    fetchMessagePage,
+    beforePrepend
+  );
+  const {
+    messages,
+    refresh: loadMessages,
+    upsert: upsertMessages,
+    remove: removeMessage
+  } = messageHistory;
 
-  const loadMessages = useCallback(async () => {
-    if (!communityId) return;
-    const { data, error } = await supabase
-      .from("community_messages")
-      .select("id,author_id,body,created_at")
-      .eq("community_id", communityId)
-      .order("created_at", { ascending: false })
-      .limit(100);
-    if (error) throw new Error(error.message);
-    const nextMessages = ((data ?? []) as Entry[]).reverse();
-    setMessages(nextMessages);
+  useEffect(() => {
     const authors = [
-      ...new Set(
-        nextMessages.map((message) => message.author_id)
-      )
+      ...new Set(messages.map((message) => message.author_id))
     ];
-    if (authors.length) {
+    if (!authors.length) return;
+    let active = true;
+    void (async () => {
       const { data: profiles } = await supabase
         .from("creator_profiles")
         .select("user_id,username")
         .in("user_id", authors);
-      if (profiles) {
+      if (active && profiles)
         setNames((current) => ({
           ...current,
           ...Object.fromEntries(
@@ -132,9 +154,11 @@ export default function CommunitySpacePage() {
             ])
           )
         }));
-      }
-    }
-  }, [communityId]);
+    })();
+    return () => {
+      active = false;
+    };
+  }, [messages]);
 
   const loadSpace = useCallback(async () => {
     if (!communityId) return;
@@ -244,7 +268,6 @@ export default function CommunitySpacePage() {
       )
       .subscribe();
     // Refresh when the chat section opens, then subscribe to new messages.
-    // eslint-disable-next-line react-hooks/set-state-in-effect
     void loadMessages().catch(() =>
       setNotice("Could not refresh chat.")
     );
@@ -365,11 +388,7 @@ export default function CommunitySpacePage() {
         setPosts((current) => [data as Entry, ...current]);
         setPostDraft("");
       } else {
-        setMessages((current) =>
-          current.some((item) => item.id === data.id)
-            ? current
-            : [...current, data as Entry]
-        );
+        upsertMessages([data as Entry]);
         setMessageDraft("");
       }
     } catch (error) {
@@ -429,10 +448,7 @@ export default function CommunitySpacePage() {
         setPosts((current) =>
           current.filter((item) => item.id !== id)
         );
-      else
-        setMessages((current) =>
-          current.filter((item) => item.id !== id)
-        );
+      else removeMessage(id);
     } catch (error) {
       setNotice(
         error instanceof Error
@@ -527,8 +543,6 @@ export default function CommunitySpacePage() {
                     type="button"
                     aria-pressed={section === item}
                     onClick={() => {
-                      if (item === "chat")
-                        chatAtBottomRef.current = true;
                       setSection(item);
                     }}>
                     {item === "posts"
@@ -657,25 +671,22 @@ export default function CommunitySpacePage() {
                   </h2>
                   <p>Catch up with the group in real time.</p>
                 </div>
+                <MessageHistoryControls {...messageHistory} />
                 <ul
                   className="community-space-chat"
                   aria-live="polite"
                   ref={chatRef}
-                  onScroll={(event) => {
-                    const element = event.currentTarget;
-                    chatAtBottomRef.current =
-                      element.scrollHeight -
-                        element.scrollTop -
-                        element.clientHeight <
-                      80;
-                  }}>
+                  onScroll={onChatScroll}
+                  aria-busy={messageHistory.loadingOlder}>
                   {messages.length === 0 && (
                     <li className="community-space-empty">
                       No messages yet.
                     </li>
                   )}
                   {messages.map((message) => (
-                    <li key={message.id}>
+                    <li
+                      key={message.id}
+                      data-message-id={message.id}>
                       <div className="community-space-entry-meta">
                         <strong>
                           {memberName(message.author_id, names)}
