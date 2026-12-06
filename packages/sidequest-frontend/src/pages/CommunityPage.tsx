@@ -403,10 +403,11 @@ function CommunityPage() {
                       )?.name ?? community.hobby}
                     </p>
                   )}
-                  <h3>{community.name}</h3>
+                  <h3><Link to={`/community/${community.id}`}>{community.name}</Link></h3>
                   {community.description && (
                     <p>{community.description}</p>
                   )}
+                  <Link className="community-view-link" to={`/community/${community.id}`}>View community</Link>
                   {community.creator_id && (
                     <Link
                       to={`/profile/${community.creator_id}`}

@@ -395,6 +395,93 @@ def upload_dm_image(
     return {"path": path}
 
 
+@app.post("/api/community/{community_id}/posts/image")
+def create_community_image_post(
+    community_id: UUID,
+    body: str = Form(...),
+    attachment: UploadFile = File(...),
+    authorization: str | None = Header(default=None),
+):
+    body = body.strip()
+    if not body or len(body) > 2000:
+        raise HTTPException(400, "Write a post of up to 2,000 characters.")
+    client, user = authenticated_client(authorization)
+    try:
+        membership = (client.table("community_memberships")
+                      .select("user_id")
+                      .eq("community_id", str(community_id))
+                      .eq("user_id", str(user.id)).limit(1).execute())
+    except Exception as exc:
+        logging.exception("Could not check community membership")
+        raise HTTPException(502, "Could not check community membership.") from exc
+    if not membership.data:
+        raise HTTPException(403, "Join this community before posting.")
+
+    image = decoded_jpeg(attachment, MAX_UPLOAD_BYTES, (1920, 1920))
+    bucket = os.getenv("SUPABASE_STORAGE_BUCKET", "project-media")
+    check_upload_quota(client, bucket)
+    path = f"images/{user.id}/{uuid4().hex}.jpg"
+    storage = trusted_storage_client().storage.from_(bucket)
+    try:
+        storage.upload(path=path, file=image, file_options={"content-type": "image/jpeg"})
+    except Exception as exc:
+        logging.exception("Community image upload failed")
+        raise HTTPException(502, "Could not upload the image.") from exc
+
+    try:
+        result = client.table("community_posts").insert({
+            "community_id": str(community_id),
+            "author_id": str(user.id),
+            "body": body,
+            "image_path": path,
+        }).execute()
+        if not result.data:
+            raise RuntimeError("The database did not confirm the post.")
+    except Exception as exc:
+        try:
+            storage.remove([path])
+        except Exception:
+            logging.exception("Could not clean up failed community image upload")
+        logging.exception("Community image post failed")
+        raise HTTPException(502, "Could not publish the community post.") from exc
+    return result.data[0]
+
+
+@app.delete("/api/community/posts/{post_id}/image")
+def delete_community_image_post(
+    post_id: UUID,
+    authorization: str | None = Header(default=None),
+):
+    client, user = authenticated_client(authorization)
+    try:
+        rows = (client.table("community_posts")
+                .select("id,author_id,image_path")
+                .eq("id", str(post_id)).limit(1).execute().data)
+    except Exception as exc:
+        raise HTTPException(502, "Could not find the community post.") from exc
+    if not rows or rows[0]["author_id"] != str(user.id) or not rows[0]["image_path"]:
+        raise HTTPException(404, "Image post not found.")
+    path = rows[0]["image_path"]
+    if not path.startswith(f"images/{user.id}/"):
+        raise HTTPException(400, "Invalid post image path.")
+    try:
+        deleted = (client.table("community_posts").delete()
+                   .eq("id", str(post_id)).eq("author_id", str(user.id))
+                   .select("id").execute().data)
+    except Exception as exc:
+        raise HTTPException(502, "Could not delete the community post.") from exc
+    if not deleted:
+        raise HTTPException(404, "Image post not found.")
+    try:
+        trusted_storage_client().storage.from_(
+            os.getenv("SUPABASE_STORAGE_BUCKET", "project-media")
+        ).remove([path])
+    except Exception:
+        logging.exception("Community post deleted, but image cleanup failed")
+        return {"deleted": True, "media_cleanup": False}
+    return {"deleted": True, "media_cleanup": True}
+
+
 @app.post("/api/upload")
 def upload(
     attachment: UploadFile = File(...),

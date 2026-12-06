@@ -1,21 +1,18 @@
 import { Link } from "react-router-dom";
 import { useAuth } from "../auth/useAuth";
-import { HOBBIES } from "../preferences/model";
-import { useHobbyCategories } from "../hobbies/useHobbyCategories";
 import type { PreferenceService } from "../preferences/model";
 import {
   DEFAULT_ACTIVITIES,
   recommendActivities
 } from "../preferences/recommendActivities";
-import type { Activity } from "../preferences/recommendActivities";
 import { supabasePreferenceService } from "../preferences/supabasePreferenceService";
 import { usePreferences } from "../preferences/usePreferences";
-import { useCardPalette } from "./useCardPalette";
+import SuggestedActivityCards from "./SuggestedActivityCards";
 import "./Recommendations.css";
 
 interface Props {
   preferenceService?: PreferenceService;
-  activities?: readonly Activity[];
+  activities?: typeof DEFAULT_ACTIVITIES;
 }
 
 export default function Recommendations({
@@ -23,15 +20,13 @@ export default function Recommendations({
   activities = DEFAULT_ACTIVITIES
 }: Props) {
   const { session, loading: authLoading } = useAuth();
-  const { categories } = useHobbyCategories();
   const { loading, data, error, reload } = usePreferences(
     session?.user.id ?? "",
     preferenceService
   );
   const recommendations = data
-    ? recommendActivities(activities, data.preferences)
+    ? recommendActivities(activities, data.preferences).slice(0, 3)
     : [];
-  const paletteRef = useCardPalette(recommendations.map((activity) => activity.id));
 
   if (authLoading) {
     return <p role="status">Loading your account…</p>;
@@ -76,30 +71,5 @@ export default function Recommendations({
     );
   }
 
-  return (
-    <ul
-      className="recommendations-list"
-      ref={paletteRef}
-      aria-label="Activities for your interests">
-      {recommendations.map((activity) => {
-        const hobbyLabel =
-          categories.find(
-            (hobby) => hobby.id === activity.hobby
-          )?.name ??
-          HOBBIES.find((hobby) => hobby.id === activity.hobby)
-            ?.label ??
-          activity.hobby;
-
-        return (
-          <li key={activity.id} className="recommendation-card colorful-card">
-            <p className="recommendation-details">
-              {hobbyLabel} · {activity.difficulty}
-            </p>
-            <h2>{activity.title}</h2>
-            <p>{activity.description}</p>
-          </li>
-        );
-      })}
-    </ul>
-  );
+  return <SuggestedActivityCards activities={recommendations} />;
 }

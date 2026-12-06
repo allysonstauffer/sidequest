@@ -21,6 +21,7 @@
 .sidequest-create-button,
 .sidequest-create-form button,
 .sidequest-event-card button,
+.sidequest-event-card .sidequest-calendar-link,
 .sidequest-events [role="alert"] button {
   min-height: 40px;
   padding: 8px 14px;
@@ -30,6 +31,17 @@
   color: #ffffff;
   font: inherit;
   cursor: pointer;
+}
+
+.sidequest-event-card .sidequest-calendar-link {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.sidequest-event-card .sidequest-calendar-link:focus-visible {
+  outline: 2px solid var(--card-ink);
+  outline-offset: 2px;
 }
 
 .sidequest-create-form,

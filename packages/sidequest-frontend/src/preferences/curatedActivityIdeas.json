@@ -1,0 +1,2654 @@
+[
+  {
+    "id": "3d-printing-challenge-print-a-tiny-desk-companion",
+    "title": "Print a tiny desk companion",
+    "description": "Find a small beginner-friendly model, print it, and customize it with paint or a new color of filament.",
+    "hobby": "3d-printing"
+  },
+  {
+    "id": "acting-challenge-perform-one-scene-two-ways",
+    "title": "Perform one scene two ways",
+    "description": "Pick a short monologue and perform it once confidently and once nervously. Notice how your delivery changes the character.",
+    "hobby": "acting"
+  },
+  {
+    "id": "animation-challenge-make-a-bouncing-ball",
+    "title": "Make a bouncing ball",
+    "description": "Create a short animation of a ball bouncing across the screen. Experiment with timing to make it feel heavy or light.",
+    "hobby": "animation"
+  },
+  {
+    "id": "baton-twirling-challenge-learn-a-three-move-sequence",
+    "title": "Learn a three-move sequence",
+    "description": "Practice a comfortable grip, a basic spin, and a simple transition, then connect them into a short routine.",
+    "hobby": "baton-twirling"
+  },
+  {
+    "id": "book-restoration-challenge-refresh-a-well-loved-paperback",
+    "title": "Refresh a well-loved paperback",
+    "description": "Gently clean the cover and repair a loose page using archival-safe materials. Try this on a low-value book first.",
+    "hobby": "book-restoration"
+  },
+  {
+    "id": "cabaret-challenge-create-a-character-entrance",
+    "title": "Create a character entrance",
+    "description": "Choose a song and invent a stage persona, then practice a short entrance that communicates their personality.",
+    "hobby": "cabaret"
+  },
+  {
+    "id": "calligraphy-challenge-letter-a-favorite-quote",
+    "title": "Letter a favorite quote",
+    "description": "Practice a few basic strokes, then use them to letter a short quote on a card or bookmark.",
+    "hobby": "calligraphy"
+  },
+  {
+    "id": "candle-making-challenge-pour-a-candle-in-a-favorite-scent",
+    "title": "Pour a candle in a favorite scent",
+    "description": "Make a small container candle using a beginner kit, following the wax and wick instructions, and create a label for it.",
+    "hobby": "candle-making"
+  },
+  {
+    "id": "candy-making-challenge-make-a-batch-of-chocolate-bark",
+    "title": "Make a batch of chocolate bark",
+    "description": "Melt chocolate, add two or three toppings, and break the finished bark into pieces to share.",
+    "hobby": "candy-making"
+  },
+  {
+    "id": "clothesmaking-challenge-personalize-a-plain-t-shirt",
+    "title": "Personalize a plain T-shirt",
+    "description": "Add a small fabric appliqué, pocket, or stitched detail to a shirt you already own.",
+    "hobby": "clothesmaking"
+  },
+  {
+    "id": "confectionery-challenge-create-your-own-truffle-flavors",
+    "title": "Create your own truffle flavors",
+    "description": "Make a simple batch of chocolate truffles and roll them in different coatings to find your favorite combination.",
+    "hobby": "confectionery"
+  },
+  {
+    "id": "cosplaying-challenge-build-one-recognizable-accessory",
+    "title": "Build one recognizable accessory",
+    "description": "Choose a character and recreate one accessory using cardboard, fabric, or materials you already have.",
+    "hobby": "cosplaying"
+  },
+  {
+    "id": "craft-challenge-make-a-collage-from-scraps",
+    "title": "Make a collage from scraps",
+    "description": "Collect paper scraps, packaging, and old magazines, then arrange them into a small piece around a color or theme.",
+    "hobby": "craft"
+  },
+  {
+    "id": "creative-writing-challenge-give-an-ordinary-object-a-secret",
+    "title": "Give an ordinary object a secret",
+    "description": "Write a short scene in which someone discovers an unexpected story behind an everyday object.",
+    "hobby": "creative-writing"
+  },
+  {
+    "id": "cross-stitch-challenge-stitch-a-tiny-pixel-design",
+    "title": "Stitch a tiny pixel design",
+    "description": "Choose a simple heart, flower, or other small pattern and turn it into a patch or bookmark.",
+    "hobby": "cross-stitch"
+  },
+  {
+    "id": "digital-arts-challenge-design-a-phone-wallpaper",
+    "title": "Design a phone wallpaper",
+    "description": "Create an original wallpaper using a limited color palette, simple shapes, and one visual focal point.",
+    "hobby": "digital-arts"
+  },
+  {
+    "id": "drama-challenge-turn-a-conversation-into-a-scene",
+    "title": "Turn a conversation into a scene",
+    "description": "Write and perform a two-minute exchange where two characters want different things but never say so directly.",
+    "hobby": "drama"
+  },
+  {
+    "id": "embroidery-challenge-stitch-a-tiny-flower-garden",
+    "title": "Stitch a tiny flower garden",
+    "description": "Practice two simple stitches and use them to add a few flowers to a scrap of fabric or an old tote.",
+    "hobby": "embroidery"
+  },
+  {
+    "id": "fashion-challenge-style-one-piece-three-ways",
+    "title": "Style one piece three ways",
+    "description": "Pick an item you already own and build three outfits around it for different moods or occasions.",
+    "hobby": "fashion"
+  },
+  {
+    "id": "fashion-design-challenge-reimagine-an-everyday-garment",
+    "title": "Reimagine an everyday garment",
+    "description": "Sketch three variations of a basic shirt or jacket, changing the silhouette, details, and intended wearer.",
+    "hobby": "fashion-design"
+  },
+  {
+    "id": "filmmaking-challenge-tell-a-story-in-five-shots",
+    "title": "Tell a story in five shots",
+    "description": "Film a tiny story with a beginning, middle, and end using only five shots and no dialogue.",
+    "hobby": "filmmaking"
+  },
+  {
+    "id": "flower-arranging-challenge-make-a-grocery-store-bouquet-feel-special",
+    "title": "Make a grocery-store bouquet feel special",
+    "description": "Choose a few inexpensive stems and arrange them in a jar, paying attention to height, color, and shape.",
+    "hobby": "flower-arranging"
+  },
+  {
+    "id": "fly-tying-challenge-tie-your-first-practice-fly",
+    "title": "Tie your first practice fly",
+    "description": "At a beginner class or with a basic kit, make one simple pattern and compare your result with the reference.",
+    "hobby": "fly-tying"
+  },
+  {
+    "id": "furniture-building-challenge-assemble-a-small-plant-stand",
+    "title": "Assemble a small plant stand",
+    "description": "Use a beginner-friendly kit or prepared pieces to make a simple stand sized for one of your plants.",
+    "hobby": "furniture-building"
+  },
+  {
+    "id": "gingerbread-house-making-challenge-build-a-tiny-cookie-cottage",
+    "title": "Build a tiny cookie cottage",
+    "description": "Use store-bought cookies and icing to construct a small house, then decorate it with whatever sweets you have.",
+    "hobby": "gingerbread-house-making"
+  },
+  {
+    "id": "glassblowing-challenge-try-a-guided-glass-ornament-session",
+    "title": "Try a guided glass ornament session",
+    "description": "Book an introductory studio class and work with an instructor to create a simple ornament or paperweight.",
+    "hobby": "glassblowing"
+  },
+  {
+    "id": "graphic-design-challenge-redesign-a-favorite-album-cover",
+    "title": "Redesign a favorite album cover",
+    "description": "Create a new cover using typography, color, and shapes that capture the music’s mood.",
+    "hobby": "graphic-design"
+  },
+  {
+    "id": "jewelry-making-challenge-make-a-charm-bracelet",
+    "title": "Make a charm bracelet",
+    "description": "Pick beads or charms that represent a few things you love and arrange them into a wearable piece.",
+    "hobby": "jewelry-making"
+  },
+  {
+    "id": "lace-making-challenge-try-a-small-lace-motif",
+    "title": "Try a small lace motif",
+    "description": "Follow a beginner pattern to create one simple motif, then turn it into a bookmark or decorative patch.",
+    "hobby": "lace-making"
+  },
+  {
+    "id": "leather-crafting-challenge-make-a-simple-key-fob",
+    "title": "Make a simple key fob",
+    "description": "Use a beginner kit or precut leather piece to create a key fob and personalize it with initials or a stamped design.",
+    "hobby": "leather-crafting"
+  },
+  {
+    "id": "lego-building-challenge-build-a-miniature-version-of-your-room",
+    "title": "Build a miniature version of your room",
+    "description": "Recreate a corner of your space using the pieces you have, including one detail that makes it recognizable.",
+    "hobby": "lego-building"
+  },
+  {
+    "id": "macrame-challenge-knot-a-plant-hanger",
+    "title": "Knot a plant hanger",
+    "description": "Practice a few basic knots and use them to make a small hanger for a lightweight pot.",
+    "hobby": "macrame"
+  },
+  {
+    "id": "makeup-challenge-create-a-one-color-look",
+    "title": "Create a one-color look",
+    "description": "Pick one color and use it across your eyes, cheeks, or lips in different intensities.",
+    "hobby": "makeup"
+  },
+  {
+    "id": "model-building-challenge-build-and-weather-a-tiny-model",
+    "title": "Build and weather a tiny model",
+    "description": "Assemble a beginner kit, then add a little paint or weathering to give it a story.",
+    "hobby": "model-building"
+  },
+  {
+    "id": "nail-art-challenge-try-a-mismatched-manicure",
+    "title": "Try a mismatched manicure",
+    "description": "Pick a color palette and give each nail a different simple design, such as dots, stripes, or a tiny flower.",
+    "hobby": "nail-art"
+  },
+  {
+    "id": "needlepoint-challenge-make-a-mini-stitched-patch",
+    "title": "Make a mini stitched patch",
+    "description": "Choose a simple geometric design and fill a small piece of canvas with two or three colors.",
+    "hobby": "needlepoint"
+  },
+  {
+    "id": "origami-challenge-fold-a-gift-topper",
+    "title": "Fold a gift topper",
+    "description": "Make a simple paper flower or star and use it to decorate a gift, card, or note.",
+    "hobby": "origami"
+  },
+  {
+    "id": "pressed-flower-craft-challenge-make-a-botanical-bookmark",
+    "title": "Make a botanical bookmark",
+    "description": "Press a few flowers or leaves, arrange them on cardstock, and protect the finished bookmark with a clear covering.",
+    "hobby": "pressed-flower-craft"
+  },
+  {
+    "id": "quilling-challenge-create-a-paper-flower",
+    "title": "Create a paper flower",
+    "description": "Roll and pinch paper strips into petals, then arrange them into a small flower to add to a card.",
+    "hobby": "quilling"
+  },
+  {
+    "id": "quilting-challenge-sew-a-patchwork-mug-rug",
+    "title": "Sew a patchwork mug rug",
+    "description": "Combine a few fabric scraps into a small quilted coaster and experiment with a simple color pattern.",
+    "hobby": "quilting"
+  },
+  {
+    "id": "scrapbooking-challenge-capture-one-good-day",
+    "title": "Capture one good day",
+    "description": "Make a single page using a photo, a few words, and small keepsakes from a day you want to remember.",
+    "hobby": "scrapbooking"
+  },
+  {
+    "id": "sculpting-challenge-sculpt-a-tiny-character",
+    "title": "Sculpt a tiny character",
+    "description": "Use air-dry clay to make a small creature with a distinct expression, then paint it once dry.",
+    "hobby": "sculpting"
+  },
+  {
+    "id": "shoemaking-challenge-customize-a-pair-of-canvas-shoes",
+    "title": "Customize a pair of canvas shoes",
+    "description": "Sketch a design first, then use appropriate fabric paint to add a personal detail to an old pair.",
+    "hobby": "shoemaking"
+  },
+  {
+    "id": "soapmaking-challenge-make-a-patterned-soap-bar",
+    "title": "Make a patterned soap bar",
+    "description": "Use a beginner melt-and-pour kit to create a small bar with layers or a simple swirl.",
+    "hobby": "soapmaking"
+  },
+  {
+    "id": "weaving-challenge-weave-a-tiny-wall-hanging",
+    "title": "Weave a tiny wall hanging",
+    "description": "Use a small cardboard loom and leftover yarn to experiment with color and texture.",
+    "hobby": "weaving"
+  },
+  {
+    "id": "wood-carving-challenge-carve-a-simple-shape-in-a-class",
+    "title": "Carve a simple shape in a class",
+    "description": "Join a beginner workshop and make a small leaf or spoon handle while learning safe tool handling.",
+    "hobby": "wood-carving"
+  },
+  {
+    "id": "whittling-challenge-make-a-small-wooden-pendant",
+    "title": "Make a small wooden pendant",
+    "description": "At a beginner workshop, practice controlled cuts on a softwood blank and create a simple pendant.",
+    "hobby": "whittling"
+  },
+  {
+    "id": "waxing-challenge-test-a-furniture-wax-finish",
+    "title": "Test a furniture wax finish",
+    "description": "On a small scrap of unfinished wood, apply a suitable furniture wax and compare the color and feel before and after.",
+    "hobby": "waxing"
+  },
+  {
+    "id": "acrobatics-challenge-try-an-introductory-tumbling-class",
+    "title": "Try an introductory tumbling class",
+    "description": "Learn a basic floor sequence with a qualified instructor and notice which movement you’d like to practice again.",
+    "hobby": "acrobatics"
+  },
+  {
+    "id": "dance-challenge-learn-a-chorus-from-a-favorite-song",
+    "title": "Learn a chorus from a favorite song",
+    "description": "Break a short combination into sections, then put it together and record a take to see your progress.",
+    "hobby": "dance"
+  },
+  {
+    "id": "dancing-challenge-have-a-living-room-dance-session",
+    "title": "Have a living-room dance session",
+    "description": "Choose three songs with different tempos and invent a few movements for each.",
+    "hobby": "dancing"
+  },
+  {
+    "id": "djing-challenge-make-a-two-song-transition",
+    "title": "Make a two-song transition",
+    "description": "Choose two songs with compatible tempos and practice moving from one to the other smoothly.",
+    "hobby": "djing"
+  },
+  {
+    "id": "hula-hooping-challenge-keep-the-hoop-going-for-one-song",
+    "title": "Keep the hoop going for one song",
+    "description": "Start with short attempts, experiment with your stance, and see how long you can maintain a comfortable rhythm.",
+    "hobby": "hula-hooping"
+  },
+  {
+    "id": "hooping-challenge-create-a-short-hoop-flow",
+    "title": "Create a short hoop flow",
+    "description": "Learn two beginner movements and connect them into a short sequence set to music.",
+    "hobby": "hooping"
+  },
+  {
+    "id": "juggling-challenge-learn-a-three-ball-cascade",
+    "title": "Learn a three-ball cascade",
+    "description": "Start with one ball, add a second, and work toward a few controlled throws with three.",
+    "hobby": "juggling"
+  },
+  {
+    "id": "karaoke-challenge-build-your-three-song-karaoke-lineup",
+    "title": "Build your three-song karaoke lineup",
+    "description": "Choose a warm-up song, a dramatic song, and a crowd favorite, then practice your strongest chorus.",
+    "hobby": "karaoke"
+  },
+  {
+    "id": "listening-to-music-challenge-make-a-mood-to-mood-playlist",
+    "title": "Make a mood-to-mood playlist",
+    "description": "Pick a starting mood and an ending mood, then arrange five songs that make the transition feel natural.",
+    "hobby": "listening-to-music"
+  },
+  {
+    "id": "listening-to-podcasts-challenge-explore-one-topic-from-three-angles",
+    "title": "Explore one topic from three angles",
+    "description": "Listen to three short episodes about the same subject and compare the stories or perspectives that stick with you.",
+    "hobby": "listening-to-podcasts"
+  },
+  {
+    "id": "marching-band-challenge-learn-an-eight-count-marching-phrase",
+    "title": "Learn an eight-count marching phrase",
+    "description": "Practice an instructor-led sequence that combines steady steps with a simple rhythm.",
+    "hobby": "marching-band"
+  },
+  {
+    "id": "playing-musical-instruments-challenge-learn-a-recognizable-melody",
+    "title": "Learn a recognizable melody",
+    "description": "Pick a short tune you love and practice it slowly until you can play it from beginning to end.",
+    "hobby": "playing-musical-instruments"
+  },
+  {
+    "id": "poi-challenge-learn-a-two-move-flow",
+    "title": "Learn a two-move flow",
+    "description": "Use soft practice poi to learn a basic forward spin and transition, then connect them into a short sequence.",
+    "hobby": "poi"
+  },
+  {
+    "id": "rapping-challenge-write-an-eight-bar-introduction",
+    "title": "Write an eight-bar introduction",
+    "description": "Write a short verse about yourself, play with rhyme and rhythm, and practice it over a simple beat.",
+    "hobby": "rapping"
+  },
+  {
+    "id": "singing-challenge-record-the-same-chorus-twice",
+    "title": "Record the same chorus twice",
+    "description": "Sing a chorus in two different moods or styles and listen for how your expression changes.",
+    "hobby": "singing"
+  },
+  {
+    "id": "stand-up-comedy-challenge-write-a-one-minute-bit",
+    "title": "Write a one-minute bit",
+    "description": "Pick a small everyday annoyance and turn it into a short story with an unexpected ending.",
+    "hobby": "stand-up-comedy"
+  },
+  {
+    "id": "breakdancing-challenge-learn-a-beginner-groove",
+    "title": "Learn a beginner groove",
+    "description": "Try a beginner class and practice a simple standing groove before putting it into an eight-count phrase.",
+    "hobby": "breakdancing"
+  },
+  {
+    "id": "cheerleading-challenge-create-a-short-cheer",
+    "title": "Create a short cheer",
+    "description": "Write a few lines of encouragement and pair them with a simple sequence of beginner arm movements.",
+    "hobby": "cheerleading"
+  },
+  {
+    "id": "color-guard-challenge-practice-a-beginner-flag-phrase",
+    "title": "Practice a beginner flag phrase",
+    "description": "In a supervised class, learn two basic flag movements and connect them to a piece of music.",
+    "hobby": "color-guard"
+  },
+  {
+    "id": "zumba-challenge-build-your-own-mini-dance-workout",
+    "title": "Build your own mini dance workout",
+    "description": "Learn a few beginner steps from a class and arrange them into a comfortable routine for one song.",
+    "hobby": "zumba"
+  },
+  {
+    "id": "blogging-challenge-write-a-hidden-gem-post",
+    "title": "Write a “hidden gem” post",
+    "description": "Choose a place, product, or activity you enjoy and explain what makes it worth someone else’s time.",
+    "hobby": "blogging"
+  },
+  {
+    "id": "book-discussion-clubs-challenge-host-a-one-question-book-chat",
+    "title": "Host a one-question book chat",
+    "description": "Invite a friend to read the same short story and each bring one question you’d like to discuss.",
+    "hobby": "book-discussion-clubs"
+  },
+  {
+    "id": "card-games-challenge-learn-a-two-player-game",
+    "title": "Learn a two-player game",
+    "description": "Pick a game you’ve never played, learn the rules together, and play a few rounds before choosing a rematch.",
+    "hobby": "card-games"
+  },
+  {
+    "id": "chess-challenge-solve-a-tiny-chess-challenge",
+    "title": "Solve a tiny chess challenge",
+    "description": "Set up a beginner puzzle, find a move that wins a piece or delivers checkmate, and explain why it works.",
+    "hobby": "chess"
+  },
+  {
+    "id": "crossword-puzzles-challenge-make-a-mini-crossword",
+    "title": "Make a mini crossword",
+    "description": "Create a small grid around a theme you love and write clues for a friend to solve.",
+    "hobby": "crossword-puzzles"
+  },
+  {
+    "id": "jigsaw-puzzles-challenge-create-a-puzzle-soundtrack",
+    "title": "Create a puzzle soundtrack",
+    "description": "Pick a small puzzle, make a playlist that matches the image, and build it while listening.",
+    "hobby": "jigsaw-puzzles"
+  },
+  {
+    "id": "knowledge-word-games-challenge-host-a-five-question-trivia-round",
+    "title": "Host a five-question trivia round",
+    "description": "Pick a theme you know well, write five questions with varied difficulty, and challenge a friend.",
+    "hobby": "knowledge-word-games"
+  },
+  {
+    "id": "puzzles-challenge-design-a-mini-puzzle-trail",
+    "title": "Design a mini puzzle trail",
+    "description": "Create three short clues that lead a friend from one answer to the next.",
+    "hobby": "puzzles"
+  },
+  {
+    "id": "quizzes-challenge-make-a-how-well-do-you-know-me-quiz",
+    "title": "Make a “how well do you know me?” quiz",
+    "description": "Write five playful questions about your preferences and see which answers surprise your friends.",
+    "hobby": "quizzes"
+  },
+  {
+    "id": "reading-challenge-go-on-a-first-page-date",
+    "title": "Go on a first-page date",
+    "description": "Read the first page of three books you haven’t tried and choose one based on which opening draws you in.",
+    "hobby": "reading"
+  },
+  {
+    "id": "role-playing-games-challenge-create-a-character-with-a-secret",
+    "title": "Create a character with a secret",
+    "description": "Invent a character, a goal, and a secret, then introduce them in a short beginner-friendly game.",
+    "hobby": "role-playing-games"
+  },
+  {
+    "id": "writing-challenge-write-a-story-from-a-found-sentence",
+    "title": "Write a story from a found sentence",
+    "description": "Pick a line from a book or conversation as inspiration and write an original scene that takes it somewhere unexpected.",
+    "hobby": "writing"
+  },
+  {
+    "id": "worldbuilding-challenge-design-a-town-with-one-unusual-rule",
+    "title": "Design a town with one unusual rule",
+    "description": "Invent a small town, decide on one rule everyone follows, and describe how it shapes daily life.",
+    "hobby": "worldbuilding"
+  },
+  {
+    "id": "word-searches-challenge-hide-a-message-in-a-word-search",
+    "title": "Hide a message in a word search",
+    "description": "Make a themed word search for a friend and use the leftover letters to reveal a short message.",
+    "hobby": "word-searches"
+  },
+  {
+    "id": "backgammon-challenge-play-a-beginner-match",
+    "title": "Play a beginner match",
+    "description": "Learn how the pieces move, play one game with a friend, and notice when you have to choose between safety and speed.",
+    "hobby": "backgammon"
+  },
+  {
+    "id": "bridge-challenge-try-a-beginner-bridge-lesson",
+    "title": "Try a beginner bridge lesson",
+    "description": "Learn the basic flow of bidding and playing a hand, then try a practice deal with guidance.",
+    "hobby": "bridge"
+  },
+  {
+    "id": "checkers-draughts-challenge-play-a-game-focused-on-protecting-pieces",
+    "title": "Play a game focused on protecting pieces",
+    "description": "Try a match and look for opportunities to support one piece with another.",
+    "hobby": "checkers-draughts"
+  },
+  {
+    "id": "cribbage-challenge-practice-scoring-a-sample-hand",
+    "title": "Practice scoring a sample hand",
+    "description": "Deal a few practice hands, count the points, and play a short game once the scoring starts to click.",
+    "hobby": "cribbage"
+  },
+  {
+    "id": "dominoes-challenge-build-a-domino-chain",
+    "title": "Build a domino chain",
+    "description": "Play a simple matching game with a friend, then try arranging the tiles into a pattern that falls in sequence.",
+    "hobby": "dominoes"
+  },
+  {
+    "id": "go-challenge-play-your-first-small-board-game",
+    "title": "Play your first small-board game",
+    "description": "Use a 9×9 board, learn how stones capture territory, and play a short introductory match.",
+    "hobby": "go"
+  },
+  {
+    "id": "mahjong-challenge-learn-one-beginner-hand",
+    "title": "Learn one beginner hand",
+    "description": "Practice recognizing the tiles and building a simple hand using one clearly defined set of rules.",
+    "hobby": "mahjong"
+  },
+  {
+    "id": "marbles-challenge-set-up-a-tabletop-marble-game",
+    "title": "Set up a tabletop marble game",
+    "description": "Make a small target area and take turns trying to knock marbles toward it from the same starting line.",
+    "hobby": "marbles"
+  },
+  {
+    "id": "poker-challenge-play-a-no-money-practice-round",
+    "title": "Play a no-money practice round",
+    "description": "Learn the hand rankings and play a few rounds with chips or paper tokens while practicing when to fold.",
+    "hobby": "poker"
+  },
+  {
+    "id": "shogi-challenge-learn-how-the-pieces-move",
+    "title": "Learn how the pieces move",
+    "description": "Set up a beginner board and practice a few captures before trying a short introductory game.",
+    "hobby": "shogi"
+  },
+  {
+    "id": "speedcubing-challenge-time-your-first-solve",
+    "title": "Time your first solve",
+    "description": "Learn a beginner solving method, record your starting time, and practice one step you want to improve.",
+    "hobby": "speedcubing"
+  },
+  {
+    "id": "rubik-s-cube-challenge-solve-one-face",
+    "title": "Solve one face",
+    "description": "Learn how the pieces move and practice building one complete face before moving on to a full beginner solve.",
+    "hobby": "rubik-s-cube"
+  },
+  {
+    "id": "breadmaking-challenge-bake-a-small-focaccia",
+    "title": "Bake a small focaccia",
+    "description": "Make a simple focaccia, add herbs or vegetables in a pattern, and share it fresh.",
+    "hobby": "breadmaking"
+  },
+  {
+    "id": "cheesemaking-challenge-make-a-small-batch-of-ricotta",
+    "title": "Make a small batch of ricotta",
+    "description": "Follow a trusted beginner recipe, then taste your ricotta with something sweet and something savory.",
+    "hobby": "cheesemaking"
+  },
+  {
+    "id": "coffee-roasting-challenge-compare-two-roast-levels",
+    "title": "Compare two roast levels",
+    "description": "In an introductory class or with appropriate equipment, roast a small batch two ways and compare the aromas and flavors.",
+    "hobby": "coffee-roasting"
+  },
+  {
+    "id": "cooking-challenge-make-a-pantry-challenge-meal",
+    "title": "Make a pantry challenge meal",
+    "description": "Choose three ingredients you already have and turn them into one dish with a clear flavor theme.",
+    "hobby": "cooking"
+  },
+  {
+    "id": "drink-mixing-challenge-create-a-signature-mocktail",
+    "title": "Create a signature mocktail",
+    "description": "Combine something fruity, something fizzy, and a garnish, then adjust the balance until it tastes like you.",
+    "hobby": "drink-mixing"
+  },
+  {
+    "id": "drinking-challenge-host-a-blind-beverage-tasting",
+    "title": "Host a blind beverage tasting",
+    "description": "Compare three teas, sparkling waters, or other drinks and describe each one before revealing what it is.",
+    "hobby": "drinking"
+  },
+  {
+    "id": "eating-challenge-try-a-new-cuisine-with-a-friend",
+    "title": "Try a new cuisine with a friend",
+    "description": "Pick a dish neither of you has tried and compare the flavors and textures you notice.",
+    "hobby": "eating"
+  },
+  {
+    "id": "homebrewing-challenge-attend-a-beginner-brewing-session",
+    "title": "Attend a beginner brewing session",
+    "description": "Join a class or experienced brewer for a small batch and follow the process from ingredients to fermentation.",
+    "hobby": "homebrewing"
+  },
+  {
+    "id": "kombucha-brewing-challenge-flavor-a-store-bought-kombucha",
+    "title": "Flavor a store-bought kombucha",
+    "description": "Add fruit or herbs to a glass of plain kombucha and try two combinations to find a favorite.",
+    "hobby": "kombucha-brewing"
+  },
+  {
+    "id": "winemaking-challenge-compare-two-grape-varieties",
+    "title": "Compare two grape varieties",
+    "description": "Taste two wines made from different grapes, if you’re of legal drinking age, or compare two nonalcoholic grape juices and describe what stands out.",
+    "hobby": "winemaking"
+  },
+  {
+    "id": "bonsai-challenge-style-a-beginner-friendly-bonsai",
+    "title": "Style a beginner-friendly bonsai",
+    "description": "With guidance from a local class or nursery, study a suitable tree and make a small, appropriate styling plan.",
+    "hobby": "bonsai"
+  },
+  {
+    "id": "composting-challenge-start-a-compost-observation-jar",
+    "title": "Start a compost observation jar",
+    "description": "Layer small amounts of suitable compost materials in a ventilated container and observe how they change over time.",
+    "hobby": "composting"
+  },
+  {
+    "id": "flower-growing-challenge-grow-flowers-from-seed",
+    "title": "Grow flowers from seed",
+    "description": "Choose a flower suited to your space, sow a small pot, and track its growth with weekly photos.",
+    "hobby": "flower-growing"
+  },
+  {
+    "id": "gardening-challenge-grow-a-windowsill-herb",
+    "title": "Grow a windowsill herb",
+    "description": "Plant an herb suited to your light conditions and use a few leaves in a dish once it’s established.",
+    "hobby": "gardening"
+  },
+  {
+    "id": "houseplant-care-challenge-give-a-plant-a-checkup",
+    "title": "Give a plant a checkup",
+    "description": "Check the soil, leaves, light, and pot drainage, then make one small adjustment based on what the plant needs.",
+    "hobby": "houseplant-care"
+  },
+  {
+    "id": "hydroponics-challenge-grow-herbs-in-a-simple-water-setup",
+    "title": "Grow herbs in a simple water setup",
+    "description": "Use a beginner hydroponic kit to grow a small herb and track its roots and leaves over time.",
+    "hobby": "hydroponics"
+  },
+  {
+    "id": "topiary-challenge-shape-a-practice-shrub",
+    "title": "Shape a practice shrub",
+    "description": "At a garden workshop, learn how to trim a suitable plant into a simple rounded shape.",
+    "hobby": "topiary"
+  },
+  {
+    "id": "vegetable-farming-challenge-grow-a-container-of-greens",
+    "title": "Grow a container of greens",
+    "description": "Choose a suitable leafy green, plant a small container, and track the first harvest.",
+    "hobby": "vegetable-farming"
+  },
+  {
+    "id": "amateur-radio-challenge-listen-for-a-distant-radio-signal",
+    "title": "Listen for a distant radio signal",
+    "description": "With a suitable receiver or online radio stream, listen for a station outside your area and note where it’s broadcasting from.",
+    "hobby": "amateur-radio"
+  },
+  {
+    "id": "astronomy-challenge-find-three-things-in-the-night-sky",
+    "title": "Find three things in the night sky",
+    "description": "Use a sky map to identify the moon, a bright planet or star, and one constellation visible from your location.",
+    "hobby": "astronomy"
+  },
+  {
+    "id": "biology-challenge-observe-a-tiny-ecosystem",
+    "title": "Observe a tiny ecosystem",
+    "description": "Find a patch of garden or park, spend ten minutes observing it, and sketch the different living things you notice.",
+    "hobby": "biology"
+  },
+  {
+    "id": "chemistry-challenge-make-a-red-cabbage-color-test",
+    "title": "Make a red-cabbage color test",
+    "description": "Prepare red-cabbage indicator and compare how common household liquids change its color.",
+    "hobby": "chemistry"
+  },
+  {
+    "id": "computer-programming-challenge-build-a-tiny-decision-maker",
+    "title": "Build a tiny decision-maker",
+    "description": "Write a program that randomly chooses what to eat, watch, or do from a list you create.",
+    "hobby": "computer-programming"
+  },
+  {
+    "id": "cryptography-challenge-send-a-secret-message",
+    "title": "Send a secret message",
+    "description": "Encode a short message with a Caesar cipher and give a friend a clue to decode it.",
+    "hobby": "cryptography"
+  },
+  {
+    "id": "distro-hopping-challenge-try-a-linux-desktop-in-a-virtual-machine",
+    "title": "Try a Linux desktop in a virtual machine",
+    "description": "Explore one distribution in a virtual machine, customize the desktop, and note what feels different from your usual system.",
+    "hobby": "distro-hopping"
+  },
+  {
+    "id": "electrochemistry-challenge-make-a-simple-battery-demonstration",
+    "title": "Make a simple battery demonstration",
+    "description": "Follow a classroom-style lemon battery activity and see whether you can measure a small voltage with a multimeter.",
+    "hobby": "electrochemistry"
+  },
+  {
+    "id": "electronics-challenge-light-up-your-first-led",
+    "title": "Light up your first LED",
+    "description": "Use a beginner electronics kit to build a simple LED circuit, then change one component and observe the result.",
+    "hobby": "electronics"
+  },
+  {
+    "id": "experimenting-challenge-run-a-paper-airplane-trial",
+    "title": "Run a paper airplane trial",
+    "description": "Make two airplane designs, test each several times under similar conditions, and compare how far they fly.",
+    "hobby": "experimenting"
+  },
+  {
+    "id": "geography-challenge-take-a-virtual-trip-along-one-river",
+    "title": "Take a virtual trip along one river",
+    "description": "Follow a river on a map from its source to its mouth and note three places or landscapes it passes.",
+    "hobby": "geography"
+  },
+  {
+    "id": "hacking-challenge-solve-a-beginner-security-puzzle",
+    "title": "Solve a beginner security puzzle",
+    "description": "Try a legal beginner capture-the-flag challenge designed for learning and write down how you solved it.",
+    "hobby": "hacking"
+  },
+  {
+    "id": "history-challenge-follow-the-story-of-one-object",
+    "title": "Follow the story of one object",
+    "description": "Choose an everyday object and research how its design or use changed over time.",
+    "hobby": "history"
+  },
+  {
+    "id": "learning-challenge-try-a-20-minute-curiosity-session",
+    "title": "Try a 20-minute curiosity session",
+    "description": "Choose one question you’ve always wondered about, explore it for 20 minutes, and write down the most surprising thing you learned.",
+    "hobby": "learning"
+  },
+  {
+    "id": "mathematics-challenge-find-a-pattern-in-your-day",
+    "title": "Find a pattern in your day",
+    "description": "Collect a small set of numbers—such as daily steps or temperatures—and look for a pattern you can visualize.",
+    "hobby": "mathematics"
+  },
+  {
+    "id": "meteorology-challenge-track-a-week-of-clouds",
+    "title": "Track a week of clouds",
+    "description": "Photograph or sketch the sky once a day and compare your observations with the weather that follows.",
+    "hobby": "meteorology"
+  },
+  {
+    "id": "microscopy-challenge-look-at-three-everyday-samples",
+    "title": "Look at three everyday samples",
+    "description": "Use a beginner microscope to compare a leaf, a fabric fiber, and another suitable prepared sample.",
+    "hobby": "microscopy"
+  },
+  {
+    "id": "physics-challenge-build-a-paper-bridge",
+    "title": "Build a paper bridge",
+    "description": "Make a bridge from one sheet of paper and test how changing its folds affects the weight it can support.",
+    "hobby": "physics"
+  },
+  {
+    "id": "psychology-challenge-test-your-memory-for-a-list",
+    "title": "Test your memory for a list",
+    "description": "Look at a list of words briefly, recall as many as you can, and compare your results after grouping the words into categories.",
+    "hobby": "psychology"
+  },
+  {
+    "id": "railway-studies-challenge-trace-a-rail-line-s-story",
+    "title": "Trace a rail line’s story",
+    "description": "Choose a railway line and explore how its route connects communities, industries, or landscapes.",
+    "hobby": "railway-studies"
+  },
+  {
+    "id": "research-challenge-follow-one-question-through-three-sources",
+    "title": "Follow one question through three sources",
+    "description": "Choose a question you’re curious about, compare three credible sources, and note where they agree or differ.",
+    "hobby": "research"
+  },
+  {
+    "id": "sports-science-challenge-compare-your-recovery-after-two-activities",
+    "title": "Compare your recovery after two activities",
+    "description": "After two comfortable activities, observe how your breathing and perceived effort change as you rest.",
+    "hobby": "sports-science"
+  },
+  {
+    "id": "spreadsheets-challenge-make-a-personal-tracker",
+    "title": "Make a personal tracker",
+    "description": "Build a simple spreadsheet for something you enjoy, such as books or recipes, and create a chart from your entries.",
+    "hobby": "spreadsheets"
+  },
+  {
+    "id": "video-game-developing-challenge-build-a-one-room-game",
+    "title": "Build a one-room game",
+    "description": "Create a tiny game where a player moves around one room and interacts with a single object.",
+    "hobby": "video-game-developing"
+  },
+  {
+    "id": "virtual-reality-challenge-explore-a-virtual-space",
+    "title": "Explore a virtual space",
+    "description": "Try a beginner-friendly VR experience and note which details make the environment feel convincing.",
+    "hobby": "virtual-reality"
+  },
+  {
+    "id": "wikipedia-editing-challenge-improve-one-source-citation",
+    "title": "Improve one source citation",
+    "description": "Find an article on a topic you know, learn its editing guidelines, and add or improve one reliable citation.",
+    "hobby": "wikipedia-editing"
+  },
+  {
+    "id": "shortwave-listening-challenge-find-an-unfamiliar-broadcast",
+    "title": "Find an unfamiliar broadcast",
+    "description": "Tune into a shortwave receiver or online stream, identify a station if possible, and note what you hear.",
+    "hobby": "shortwave-listening"
+  },
+  {
+    "id": "audiophile-challenge-compare-a-song-on-two-setups",
+    "title": "Compare a song on two setups",
+    "description": "Listen to the same track through two pairs of headphones or speakers and describe the differences you notice.",
+    "hobby": "audiophile"
+  },
+  {
+    "id": "auto-audiophilia-challenge-fine-tune-your-car-s-sound",
+    "title": "Fine-tune your car’s sound",
+    "description": "Play a familiar song and experiment with your car’s existing equalizer settings to find a sound you enjoy.",
+    "hobby": "auto-audiophilia"
+  },
+  {
+    "id": "photography-challenge-take-a-neighborhood-color-walk",
+    "title": "Take a neighborhood color walk",
+    "description": "Choose one color and photograph it in five unexpected places.",
+    "hobby": "photography"
+  },
+  {
+    "id": "videography-challenge-film-a-30-second-day-in-the-life",
+    "title": "Film a 30-second day-in-the-life",
+    "description": "Capture five short clips from your day and arrange them into a tiny story.",
+    "hobby": "videography"
+  },
+  {
+    "id": "video-editing-challenge-make-a-one-minute-highlight-reel",
+    "title": "Make a one-minute highlight reel",
+    "description": "Choose a few clips from an outing or project and edit them together with a clear beginning and ending.",
+    "hobby": "video-editing"
+  },
+  {
+    "id": "social-media-challenge-create-a-three-post-series",
+    "title": "Create a three-post series",
+    "description": "Pick a topic you enjoy and plan three connected posts with a consistent visual style.",
+    "hobby": "social-media"
+  },
+  {
+    "id": "graphic-design-challenge-make-a-poster-for-an-imaginary-event",
+    "title": "Make a poster for an imaginary event",
+    "description": "Pick a theme, invent an event, and design a poster that makes someone want to attend.",
+    "hobby": "graphic-design"
+  },
+  {
+    "id": "action-figure-challenge-create-a-character-display",
+    "title": "Create a character display",
+    "description": "Arrange a few figures into a scene that suggests a story and photograph it from different angles.",
+    "hobby": "action-figure"
+  },
+  {
+    "id": "antiquing-challenge-find-an-object-with-a-story",
+    "title": "Find an object with a story",
+    "description": "Browse an antique shop or market, pick one interesting object, and learn what it was originally used for.",
+    "hobby": "antiquing"
+  },
+  {
+    "id": "antiquities-challenge-explore-an-ancient-object",
+    "title": "Explore an ancient object",
+    "description": "Choose an artifact from a museum’s online collection and sketch or describe the details that tell you about its original use.",
+    "hobby": "antiquities"
+  },
+  {
+    "id": "art-collecting-challenge-curate-a-mini-digital-collection",
+    "title": "Curate a mini digital collection",
+    "description": "Pick five artworks from museum collections that share a theme and explain why they belong together.",
+    "hobby": "art-collecting"
+  },
+  {
+    "id": "book-collecting-challenge-start-a-themed-bookshelf",
+    "title": "Start a themed bookshelf",
+    "description": "Gather a few books connected by a favorite cover color, author, subject, or place.",
+    "hobby": "book-collecting"
+  },
+  {
+    "id": "button-collecting-challenge-make-a-button-color-palette",
+    "title": "Make a button color palette",
+    "description": "Gather spare buttons and arrange them into a small display based on color, size, or texture.",
+    "hobby": "button-collecting"
+  },
+  {
+    "id": "cartophily-challenge-explore-a-set-of-collectible-cards",
+    "title": "Explore a set of collectible cards",
+    "description": "Choose a card set that interests you and compare the artwork or history across a few examples.",
+    "hobby": "cartophily"
+  },
+  {
+    "id": "coin-collecting-challenge-look-for-a-coin-from-a-meaningful-year",
+    "title": "Look for a coin from a meaningful year",
+    "description": "Check the coins you already have for a year that matters to you and learn one detail about its design.",
+    "hobby": "coin-collecting"
+  },
+  {
+    "id": "comic-book-collecting-challenge-find-your-favorite-cover",
+    "title": "Find your favorite cover",
+    "description": "Browse a few issues from a series you enjoy and pick the cover that best captures its story.",
+    "hobby": "comic-book-collecting"
+  },
+  {
+    "id": "deltiology-challenge-create-a-postcard-map",
+    "title": "Create a postcard map",
+    "description": "Collect or choose a few postcards and arrange them on a map according to where each image comes from.",
+    "hobby": "deltiology"
+  },
+  {
+    "id": "die-cast-toy-challenge-build-a-miniature-parking-lot",
+    "title": "Build a miniature parking lot",
+    "description": "Arrange a few model vehicles into a tiny scene and photograph it from a low angle.",
+    "hobby": "die-cast-toy"
+  },
+  {
+    "id": "digital-hoarding-challenge-curate-a-digital-inspiration-folder",
+    "title": "Curate a digital inspiration folder",
+    "description": "Organize a small set of images or links you’ve saved into a collection with a clear theme.",
+    "hobby": "digital-hoarding"
+  },
+  {
+    "id": "dolls-challenge-style-a-doll-for-a-fictional-occasion",
+    "title": "Style a doll for a fictional occasion",
+    "description": "Create an outfit or setting for a doll and give the scene a short backstory.",
+    "hobby": "dolls"
+  },
+  {
+    "id": "element-collecting-challenge-make-an-element-spotting-list",
+    "title": "Make an element spotting list",
+    "description": "Find safe, everyday objects associated with a few elements and note where each appears in your home.",
+    "hobby": "element-collecting"
+  },
+  {
+    "id": "ephemera-collecting-challenge-save-a-day-in-paper",
+    "title": "Save a day in paper",
+    "description": "Gather tickets, packaging, or receipts from one outing and arrange them into a small memory page.",
+    "hobby": "ephemera-collecting"
+  },
+  {
+    "id": "fingerprint-collecting-challenge-make-a-fingerprint-pattern-study",
+    "title": "Make a fingerprint pattern study",
+    "description": "With everyone’s permission, collect a few ink fingerprints and compare their visible patterns.",
+    "hobby": "fingerprint-collecting"
+  },
+  {
+    "id": "fusilately-challenge-explore-a-small-collection",
+    "title": "Explore a small collection",
+    "description": "Look at examples from an existing collection and choose one object whose design or history catches your attention.",
+    "hobby": "fusilately"
+  },
+  {
+    "id": "knife-collecting-challenge-document-a-collection-safely",
+    "title": "Document a collection safely",
+    "description": "Photograph a safely stored collection and record the materials, maker, or story behind each piece.",
+    "hobby": "knife-collecting"
+  },
+  {
+    "id": "lotology-challenge-compare-lottery-ticket-designs",
+    "title": "Compare lottery ticket designs",
+    "description": "Look at a few discarded or historical ticket designs and arrange them by color, theme, or artwork.",
+    "hobby": "lotology"
+  },
+  {
+    "id": "movie-and-movie-memorabilia-collecting-challenge-make-a-mini-movie-display",
+    "title": "Make a mini movie display",
+    "description": "Choose a favorite film and arrange a few related items, photos, or ticket stubs into a small display.",
+    "hobby": "movie-and-movie-memorabilia-collecting"
+  },
+  {
+    "id": "perfume-challenge-create-a-scent-journal",
+    "title": "Create a scent journal",
+    "description": "Try a few fragrance samples and note what each reminds you of immediately and after it has settled.",
+    "hobby": "perfume"
+  },
+  {
+    "id": "philately-challenge-find-a-stamp-with-a-story",
+    "title": "Find a stamp with a story",
+    "description": "Choose a stamp with an interesting image and learn why that person, place, or event was featured.",
+    "hobby": "philately"
+  },
+  {
+    "id": "phillumeny-challenge-explore-vintage-matchbox-art",
+    "title": "Explore vintage matchbox art",
+    "description": "Find images of old matchbox labels and pick three designs that share a color or visual theme.",
+    "hobby": "phillumeny"
+  },
+  {
+    "id": "record-collecting-challenge-build-a-three-record-wish-list",
+    "title": "Build a three-record wish list",
+    "description": "Pick three albums you’d love to own and explain what makes each one meaningful to you.",
+    "hobby": "record-collecting"
+  },
+  {
+    "id": "scutelliphily-challenge-curate-a-themed-collection",
+    "title": "Curate a themed collection",
+    "description": "Choose a few examples of collectible patches or badges and arrange them around a shared theme.",
+    "hobby": "scutelliphily"
+  },
+  {
+    "id": "shoes-challenge-photograph-your-favorite-pair",
+    "title": "Photograph your favorite pair",
+    "description": "Style a pair you already own in two different settings and capture the details you like most.",
+    "hobby": "shoes"
+  },
+  {
+    "id": "sports-memorabilia-challenge-tell-the-story-behind-one-item",
+    "title": "Tell the story behind one item",
+    "description": "Pick a jersey, ticket, card, or other item and write a few lines about the moment it represents.",
+    "hobby": "sports-memorabilia"
+  },
+  {
+    "id": "stamp-collecting-challenge-create-a-tiny-stamp-gallery",
+    "title": "Create a tiny stamp gallery",
+    "description": "Choose stamps with a shared theme, such as animals or space, and arrange them into a display.",
+    "hobby": "stamp-collecting"
+  },
+  {
+    "id": "stuffed-toy-collecting-challenge-give-your-plushies-a-group-portrait",
+    "title": "Give your plushies a group portrait",
+    "description": "Arrange your collection around a theme and take a photo that shows each toy’s personality.",
+    "hobby": "stuffed-toy-collecting"
+  },
+  {
+    "id": "tea-bag-collecting-challenge-make-a-tea-wrapper-collage",
+    "title": "Make a tea-wrapper collage",
+    "description": "Save a few clean tea wrappers and arrange them by color, origin, or design.",
+    "hobby": "tea-bag-collecting"
+  },
+  {
+    "id": "ticket-collecting-challenge-make-a-memory-timeline",
+    "title": "Make a memory timeline",
+    "description": "Arrange a few saved tickets in order and add one sentence about what you remember from each event.",
+    "hobby": "ticket-collecting"
+  },
+  {
+    "id": "toys-challenge-recreate-a-childhood-scene",
+    "title": "Recreate a childhood scene",
+    "description": "Choose a toy you already have and stage a small scene inspired by a favorite childhood memory.",
+    "hobby": "toys"
+  },
+  {
+    "id": "transit-map-collecting-challenge-compare-two-transit-maps",
+    "title": "Compare two transit maps",
+    "description": "Choose maps from two cities and look at how each uses color and shape to make routes understandable.",
+    "hobby": "transit-map-collecting"
+  },
+  {
+    "id": "video-game-collecting-challenge-display-a-favorite-game",
+    "title": "Display a favorite game",
+    "description": "Create a small display around a game you love, including its cover art and one detail about why it matters to you.",
+    "hobby": "video-game-collecting"
+  },
+  {
+    "id": "vintage-cars-challenge-visit-a-local-car-show",
+    "title": "Visit a local car show",
+    "description": "Find one car that catches your eye and learn the story behind its design.",
+    "hobby": "vintage-cars"
+  },
+  {
+    "id": "vintage-clothing-challenge-style-a-secondhand-find",
+    "title": "Style a secondhand find",
+    "description": "Pick one vintage or secondhand piece and build an outfit that makes it feel like yours.",
+    "hobby": "vintage-clothing"
+  },
+  {
+    "id": "vinyl-records-challenge-listen-to-an-album-all-the-way-through",
+    "title": "Listen to an album all the way through",
+    "description": "Choose a record, listen without shuffling, and notice how the track order shapes the experience.",
+    "hobby": "vinyl-records"
+  },
+  {
+    "id": "flower-collecting-and-pressing-challenge-preserve-a-small-bouquet",
+    "title": "Preserve a small bouquet",
+    "description": "Press a few responsibly gathered flowers and arrange them into a card or keepsake.",
+    "hobby": "flower-collecting-and-pressing"
+  },
+  {
+    "id": "fossil-hunting-challenge-visit-a-fossil-exhibit-or-approved-site",
+    "title": "Visit a fossil exhibit or approved site",
+    "description": "Find an exhibit or authorized collecting area and learn how to recognize one common fossil.",
+    "hobby": "fossil-hunting"
+  },
+  {
+    "id": "insect-collecting-challenge-make-a-photo-collection-of-insects",
+    "title": "Make a photo collection of insects",
+    "description": "Photograph insects you encounter without disturbing them and organize the images by color or shape.",
+    "hobby": "insect-collecting"
+  },
+  {
+    "id": "mineral-collecting-challenge-start-a-three-rock-display",
+    "title": "Start a three-rock display",
+    "description": "Choose three legally collected or purchased specimens and label what you know about each.",
+    "hobby": "mineral-collecting"
+  },
+  {
+    "id": "sea-glass-collecting-challenge-make-a-sea-glass-color-study",
+    "title": "Make a sea-glass color study",
+    "description": "Collect where permitted, sort your finds by color, and arrange them into a small mosaic or display.",
+    "hobby": "sea-glass-collecting"
+  },
+  {
+    "id": "seashell-collecting-challenge-make-a-shell-shape-study",
+    "title": "Make a shell shape study",
+    "description": "Where collecting is allowed, gather a few empty shells and compare their shapes and patterns.",
+    "hobby": "seashell-collecting"
+  },
+  {
+    "id": "stone-collecting-challenge-create-a-pocket-size-rock-collection",
+    "title": "Create a pocket-size rock collection",
+    "description": "Gather a few stones where permitted and arrange them from smoothest to roughest.",
+    "hobby": "stone-collecting"
+  },
+  {
+    "id": "animal-fancy-challenge-visit-a-local-animal-show",
+    "title": "Visit a local animal show",
+    "description": "Attend an event or exhibit and learn about one breed or species you hadn’t noticed before.",
+    "hobby": "animal-fancy"
+  },
+  {
+    "id": "ant-keeping-challenge-observe-ants-outdoors",
+    "title": "Observe ants outdoors",
+    "description": "Watch an ant trail for a few minutes and sketch how the ants move between their nest and food.",
+    "hobby": "ant-keeping"
+  },
+  {
+    "id": "aquascaping-challenge-sketch-a-miniature-underwater-landscape",
+    "title": "Sketch a miniature underwater landscape",
+    "description": "Plan a small aquascape using rocks, plants, and open space, then identify what a suitable setup would require.",
+    "hobby": "aquascaping"
+  },
+  {
+    "id": "beekeeping-challenge-visit-a-beginner-beekeeping-workshop",
+    "title": "Visit a beginner beekeeping workshop",
+    "description": "Learn from a local beekeeper and observe a hive inspection from an appropriate distance.",
+    "hobby": "beekeeping"
+  },
+  {
+    "id": "birdwatching-challenge-spot-three-birds-by-their-behavior",
+    "title": "Spot three birds by their behavior",
+    "description": "Watch from one location and note how three birds move, feed, or interact.",
+    "hobby": "birdwatching"
+  },
+  {
+    "id": "butterfly-watching-challenge-look-for-butterflies-and-their-favorite-flowers",
+    "title": "Look for butterflies and their favorite flowers",
+    "description": "Visit a suitable garden or park and record which flowers attract the butterflies you see.",
+    "hobby": "butterfly-watching"
+  },
+  {
+    "id": "fishkeeping-challenge-plan-a-suitable-aquarium",
+    "title": "Plan a suitable aquarium",
+    "description": "Choose one fish species and research the tank size, water conditions, and care it needs before making a setup plan.",
+    "hobby": "fishkeeping"
+  },
+  {
+    "id": "herp-keeping-challenge-design-a-habitat-on-paper",
+    "title": "Design a habitat on paper",
+    "description": "Choose a reptile or amphibian species and sketch a habitat based on its specific care needs.",
+    "hobby": "herp-keeping"
+  },
+  {
+    "id": "herping-challenge-look-for-reptiles-or-amphibians-without-disturbing-them",
+    "title": "Look for reptiles or amphibians without disturbing them",
+    "description": "Visit a suitable public area and record any sightings from a respectful distance.",
+    "hobby": "herping"
+  },
+  {
+    "id": "pet-adoption-fostering-challenge-meet-adoptable-animals",
+    "title": "Meet adoptable animals",
+    "description": "Visit a shelter’s public adoption event and learn what caring for one animal would involve.",
+    "hobby": "pet-adoption-fostering"
+  },
+  {
+    "id": "dog-sport-challenge-teach-a-simple-target-game",
+    "title": "Teach a simple target game",
+    "description": "With a willing dog, use rewards to practice touching a hand or target, keeping the session short and fun.",
+    "hobby": "dog-sport"
+  },
+  {
+    "id": "whale-watching-challenge-learn-to-recognize-a-whale-s-silhouette",
+    "title": "Learn to recognize a whale’s silhouette",
+    "description": "Visit a responsible whale-watching viewpoint or watch a live camera and look for blows, backs, and tails.",
+    "hobby": "whale-watching"
+  },
+  {
+    "id": "amateur-geology-challenge-go-on-a-rock-texture-walk",
+    "title": "Go on a rock texture walk",
+    "description": "Photograph rocks with different textures and compare their colors, layers, and shapes.",
+    "hobby": "amateur-geology"
+  },
+  {
+    "id": "mushroom-hunting-challenge-photograph-fungi-on-a-walk",
+    "title": "Photograph fungi on a walk",
+    "description": "Look for mushrooms in a permitted area and record their shapes and surroundings without eating or disturbing them.",
+    "hobby": "mushroom-hunting"
+  },
+  {
+    "id": "foraging-challenge-identify-one-edible-plant-with-an-expert",
+    "title": "Identify one edible plant with an expert",
+    "description": "Join a guided walk and learn how an expert distinguishes one plant from its lookalikes.",
+    "hobby": "foraging"
+  },
+  {
+    "id": "herbalism-challenge-grow-and-smell-a-culinary-herb",
+    "title": "Grow and smell a culinary herb",
+    "description": "Choose a familiar herb such as mint or basil, learn its growing needs, and use it in a food or drink you already enjoy.",
+    "hobby": "herbalism"
+  },
+  {
+    "id": "amusement-park-visiting-challenge-plan-a-themed-park-day",
+    "title": "Plan a themed park day",
+    "description": "Choose a park and create an itinerary around a theme, such as favorite rides, snacks, or photo spots.",
+    "hobby": "amusement-park-visiting"
+  },
+  {
+    "id": "backpacking-challenge-pack-for-a-pretend-overnight-trip",
+    "title": "Pack for a pretend overnight trip",
+    "description": "Lay out what you’d bring for one night, compare it with a trusted checklist, and see what you can simplify.",
+    "hobby": "backpacking"
+  },
+  {
+    "id": "bus-riding-challenge-take-a-new-bus-route",
+    "title": "Take a new bus route",
+    "description": "Pick a route you haven’t ridden, get off somewhere interesting, and note one place you’d like to revisit.",
+    "hobby": "bus-riding"
+  },
+  {
+    "id": "camping-challenge-set-up-a-backyard-camp",
+    "title": "Set up a backyard camp",
+    "description": "Practice setting up a tent or creating a cozy camp area, then enjoy a snack or stargazing session outside.",
+    "hobby": "camping"
+  },
+  {
+    "id": "car-riding-challenge-take-a-scenic-passenger-seat-photo-trip",
+    "title": "Take a scenic passenger-seat photo trip",
+    "description": "Choose a route with a friend and capture interesting views during safe stops.",
+    "hobby": "car-riding"
+  },
+  {
+    "id": "caving-challenge-visit-a-guided-show-cave",
+    "title": "Visit a guided show cave",
+    "description": "Take an introductory tour and look for formations or features that took a long time to develop.",
+    "hobby": "caving"
+  },
+  {
+    "id": "driving-challenge-explore-a-scenic-route",
+    "title": "Explore a scenic route",
+    "description": "Choose a familiar, comfortable route and stop somewhere new along the way.",
+    "hobby": "driving"
+  },
+  {
+    "id": "geocaching-challenge-find-your-first-beginner-cache",
+    "title": "Find your first beginner cache",
+    "description": "Choose an easy public cache, follow its clues, and sign the log if you find it.",
+    "hobby": "geocaching"
+  },
+  {
+    "id": "ghost-hunting-challenge-take-a-historic-evening-tour",
+    "title": "Take a historic evening tour",
+    "description": "Join a public tour of a historic location and compare the local stories with its documented history.",
+    "hobby": "ghost-hunting"
+  },
+  {
+    "id": "gold-prospecting-challenge-try-a-guided-panning-session",
+    "title": "Try a guided panning session",
+    "description": "Visit an authorized location or class and practice separating material in a pan.",
+    "hobby": "gold-prospecting"
+  },
+  {
+    "id": "hiking-challenge-take-a-five-senses-walk",
+    "title": "Take a five-senses walk",
+    "description": "On a familiar trail, notice something you can see, hear, smell, and feel, then record your favorite observation.",
+    "hobby": "hiking"
+  },
+  {
+    "id": "kite-flying-challenge-fly-a-kite-at-a-local-park",
+    "title": "Fly a kite at a local park",
+    "description": "Pick a suitable open area and see how adjusting the string changes the kite’s movement.",
+    "hobby": "kite-flying"
+  },
+  {
+    "id": "letterboxing-challenge-find-a-local-letterbox",
+    "title": "Find a local letterbox",
+    "description": "Follow a beginner-friendly clue to a public letterbox and record your visit according to its instructions.",
+    "hobby": "letterboxing"
+  },
+  {
+    "id": "metal-detecting-challenge-search-an-approved-area",
+    "title": "Search an approved area",
+    "description": "Learn the local rules, choose an area where detecting is permitted, and see what everyday objects you can find.",
+    "hobby": "metal-detecting"
+  },
+  {
+    "id": "museum-visiting-challenge-pick-one-object-and-look-closely",
+    "title": "Pick one object and look closely",
+    "description": "Find an exhibit that interests you, spend five minutes with one object, and notice details you initially missed.",
+    "hobby": "museum-visiting"
+  },
+  {
+    "id": "orienteering-challenge-navigate-a-small-course",
+    "title": "Navigate a small course",
+    "description": "Try a beginner course in a park and use a map to find a few checkpoints.",
+    "hobby": "orienteering"
+  },
+  {
+    "id": "public-transport-riding-challenge-plan-a-transit-only-outing",
+    "title": "Plan a transit-only outing",
+    "description": "Use public transit to visit a café, park, or museum and note one interesting stop along the way.",
+    "hobby": "public-transport-riding"
+  },
+  {
+    "id": "railway-journeys-challenge-take-a-short-train-trip",
+    "title": "Take a short train trip",
+    "description": "Choose a nearby destination reachable by train and collect a few observations from the journey.",
+    "hobby": "railway-journeys"
+  },
+  {
+    "id": "shopping-challenge-try-a-10-treasure-hunt",
+    "title": "Try a $10 treasure hunt",
+    "description": "Set a small budget, choose a theme, and see what interesting item you can find at a local shop.",
+    "hobby": "shopping"
+  },
+  {
+    "id": "snowshoeing-challenge-try-a-guided-beginner-snowshoe-walk",
+    "title": "Try a guided beginner snowshoe walk",
+    "description": "Join an introductory outing and explore a short trail suited to the conditions.",
+    "hobby": "snowshoeing"
+  },
+  {
+    "id": "stone-skipping-challenge-test-three-stone-shapes",
+    "title": "Test three stone shapes",
+    "description": "At a suitable shoreline, compare how flat, rounded, and irregular stones move across the water.",
+    "hobby": "stone-skipping"
+  },
+  {
+    "id": "tourism-challenge-be-a-tourist-in-your-own-town",
+    "title": "Be a tourist in your own town",
+    "description": "Visit one landmark you usually overlook and learn a story about it.",
+    "hobby": "tourism"
+  },
+  {
+    "id": "travel-challenge-plan-a-one-day-dream-itinerary",
+    "title": "Plan a one-day dream itinerary",
+    "description": "Pick a place you’d love to visit and plan a day around one meal, one activity, and one neighborhood to explore.",
+    "hobby": "travel"
+  },
+  {
+    "id": "urban-exploration-challenge-photograph-a-public-building-s-details",
+    "title": "Photograph a public building’s details",
+    "description": "Explore an accessible public area and document interesting architecture without entering restricted spaces.",
+    "hobby": "urban-exploration"
+  },
+  {
+    "id": "vacation-challenge-design-your-ideal-slow-day",
+    "title": "Design your ideal slow day",
+    "description": "Plan a relaxed day around a favorite meal, a place to wander, and one activity you’ve been meaning to try.",
+    "hobby": "vacation"
+  },
+  {
+    "id": "walking-challenge-take-a-themed-neighborhood-walk",
+    "title": "Take a themed neighborhood walk",
+    "description": "Choose a theme such as interesting doors, flowers, or architecture and photograph five examples.",
+    "hobby": "walking"
+  },
+  {
+    "id": "aircraft-spotting-challenge-identify-three-planes",
+    "title": "Identify three planes",
+    "description": "From a public viewing area or flight-tracking site, observe three aircraft and note their different shapes or routes.",
+    "hobby": "aircraft-spotting"
+  },
+  {
+    "id": "bus-spotting-challenge-compare-buses-on-one-route",
+    "title": "Compare buses on one route",
+    "description": "Observe a few buses from a public location and note differences in their designs or destinations.",
+    "hobby": "bus-spotting"
+  },
+  {
+    "id": "gongoozling-challenge-watch-a-canal-lock-in-action",
+    "title": "Watch a canal lock in action",
+    "description": "Visit a public canal viewpoint and observe how a boat moves through a lock.",
+    "hobby": "gongoozling"
+  },
+  {
+    "id": "satellite-watching-challenge-spot-a-satellite-passing-overhead",
+    "title": "Spot a satellite passing overhead",
+    "description": "Use a satellite-tracking resource to find a visible pass and watch the sky at the predicted time.",
+    "hobby": "satellite-watching"
+  },
+  {
+    "id": "trainspotting-challenge-watch-trains-from-a-public-viewpoint",
+    "title": "Watch trains from a public viewpoint",
+    "description": "Record the types or colors of a few trains you see while staying in designated public areas.",
+    "hobby": "trainspotting"
+  },
+  {
+    "id": "amateur-astronomy-challenge-find-a-constellation",
+    "title": "Find a constellation",
+    "description": "Use a sky map to locate one constellation and sketch the stars you can see.",
+    "hobby": "amateur-astronomy"
+  },
+  {
+    "id": "fossicking-challenge-search-for-stones-at-an-approved-site",
+    "title": "Search for stones at an approved site",
+    "description": "Visit a permitted fossicking area and see if you can find a specimen to identify.",
+    "hobby": "fossicking"
+  },
+  {
+    "id": "magnet-fishing-challenge-try-a-supervised-magnet-fishing-event",
+    "title": "Try a supervised magnet-fishing event",
+    "description": "Find an organized event in an area where it’s allowed and see what objects participants recover.",
+    "hobby": "magnet-fishing"
+  },
+  {
+    "id": "archery-challenge-try-a-beginner-archery-session",
+    "title": "Try a beginner archery session",
+    "description": "Work with an instructor to practice your stance and aim at a nearby target.",
+    "hobby": "archery"
+  },
+  {
+    "id": "badminton-challenge-keep-a-rally-going",
+    "title": "Keep a rally going",
+    "description": "Play with a friend and see how many comfortable hits you can exchange before the shuttle lands.",
+    "hobby": "badminton"
+  },
+  {
+    "id": "baseball-challenge-practice-a-target-throw",
+    "title": "Practice a target throw",
+    "description": "Set up a safe target and practice throwing from a comfortable distance, tracking how many throws land close.",
+    "hobby": "baseball"
+  },
+  {
+    "id": "basketball-challenge-make-five-shots-from-five-spots",
+    "title": "Make five shots from five spots",
+    "description": "Choose five places near the basket and see which angle feels best.",
+    "hobby": "basketball"
+  },
+  {
+    "id": "bmx-challenge-learn-a-basic-bike-handling-skill",
+    "title": "Learn a basic bike-handling skill",
+    "description": "At a suitable beginner facility, practice controlled starts, stops, and turns with a helmet.",
+    "hobby": "bmx"
+  },
+  {
+    "id": "board-sports-challenge-try-a-beginner-balance-session",
+    "title": "Try a beginner balance session",
+    "description": "At a suitable lesson, practice a comfortable stance and controlled movement on a board.",
+    "hobby": "board-sports"
+  },
+  {
+    "id": "bodybuilding-challenge-create-a-beginner-strength-log",
+    "title": "Create a beginner strength log",
+    "description": "Choose a few exercises you already know, record comfortable starting points, and track how they feel over several sessions.",
+    "hobby": "bodybuilding"
+  },
+  {
+    "id": "bowling-challenge-set-a-personal-spare-challenge",
+    "title": "Set a personal spare challenge",
+    "description": "During a casual game, focus on one common spare setup and see how your approach changes your result.",
+    "hobby": "bowling"
+  },
+  {
+    "id": "brazilian-jiu-jitsu-challenge-attend-an-introductory-class",
+    "title": "Attend an introductory class",
+    "description": "Learn a basic position and practice movement with an instructor and a willing partner.",
+    "hobby": "brazilian-jiu-jitsu"
+  },
+  {
+    "id": "canoeing-challenge-take-a-guided-paddle",
+    "title": "Take a guided paddle",
+    "description": "Join a beginner session on calm water and practice moving forward and turning with an instructor.",
+    "hobby": "canoeing"
+  },
+  {
+    "id": "climbing-challenge-try-three-beginner-routes",
+    "title": "Try three beginner routes",
+    "description": "At a climbing gym, try a few routes at your level and notice which holds or movements feel most natural.",
+    "hobby": "climbing"
+  },
+  {
+    "id": "cycling-challenge-ride-to-a-new-coffee-stop",
+    "title": "Ride to a new coffee stop",
+    "description": "Plan a comfortable route to a café or scenic spot, then note one thing you enjoyed along the way.",
+    "hobby": "cycling"
+  },
+  {
+    "id": "disc-golf-challenge-play-a-few-beginner-holes",
+    "title": "Play a few beginner holes",
+    "description": "Visit a course, practice a comfortable throw, and see how your disc travels at different angles.",
+    "hobby": "disc-golf"
+  },
+  {
+    "id": "equestrianism-challenge-take-a-first-riding-lesson",
+    "title": "Take a first riding lesson",
+    "description": "Learn how to approach and work with a horse under the guidance of an instructor.",
+    "hobby": "equestrianism"
+  },
+  {
+    "id": "fencing-challenge-try-a-beginner-fencing-class",
+    "title": "Try a beginner fencing class",
+    "description": "Learn a basic stance and footwork, then practice a simple exchange with an instructor.",
+    "hobby": "fencing"
+  },
+  {
+    "id": "field-hockey-challenge-practice-dribbling-around-markers",
+    "title": "Practice dribbling around markers",
+    "description": "Set out a few cones and guide the ball through them at a comfortable pace.",
+    "hobby": "field-hockey"
+  },
+  {
+    "id": "figure-skating-challenge-learn-a-beginner-glide",
+    "title": "Learn a beginner glide",
+    "description": "In a supervised class, practice gliding and stopping comfortably on the ice.",
+    "hobby": "figure-skating"
+  },
+  {
+    "id": "flag-football-challenge-run-a-simple-passing-route",
+    "title": "Run a simple passing route",
+    "description": "With a friend, practice a short route and see how timing changes the catch.",
+    "hobby": "flag-football"
+  },
+  {
+    "id": "flying-disc-challenge-try-a-target-toss",
+    "title": "Try a target toss",
+    "description": "Choose a safe open area and aim for a series of targets at different distances.",
+    "hobby": "flying-disc"
+  },
+  {
+    "id": "freestyle-football-challenge-learn-one-ball-control-trick",
+    "title": "Learn one ball-control trick",
+    "description": "Pick a beginner move and practice it in short sessions until you can repeat it a few times.",
+    "hobby": "freestyle-football"
+  },
+  {
+    "id": "golfing-challenge-try-a-putting-challenge",
+    "title": "Try a putting challenge",
+    "description": "Set up three different distances on a practice green and see which one feels most comfortable.",
+    "hobby": "golfing"
+  },
+  {
+    "id": "gymnastics-challenge-attend-a-beginner-movement-class",
+    "title": "Attend a beginner movement class",
+    "description": "Work with an instructor on a comfortable floor sequence suited to your experience.",
+    "hobby": "gymnastics"
+  },
+  {
+    "id": "ice-skating-challenge-glide-across-the-rink",
+    "title": "Glide across the rink",
+    "description": "Practice balance, a gentle glide, and a safe stop in a beginner lesson.",
+    "hobby": "ice-skating"
+  },
+  {
+    "id": "inline-skating-challenge-practice-a-controlled-stop",
+    "title": "Practice a controlled stop",
+    "description": "In a beginner lesson or suitable practice area, work on starting, gliding, and stopping with protective gear.",
+    "hobby": "inline-skating"
+  },
+  {
+    "id": "jogging-challenge-try-a-comfortable-walk-jog-loop",
+    "title": "Try a comfortable walk-jog loop",
+    "description": "Alternate short periods of walking and jogging on a familiar route and notice how you feel.",
+    "hobby": "jogging"
+  },
+  {
+    "id": "jumping-rope-challenge-build-a-one-minute-rhythm",
+    "title": "Build a one-minute rhythm",
+    "description": "Practice short intervals of comfortable jumps and see if you can find a steady pace.",
+    "hobby": "jumping-rope"
+  },
+  {
+    "id": "kayaking-challenge-paddle-a-calm-water-loop",
+    "title": "Paddle a calm-water loop",
+    "description": "Take a guided beginner session and practice steering toward a few visible landmarks.",
+    "hobby": "kayaking"
+  },
+  {
+    "id": "longboarding-challenge-practice-balance-and-braking",
+    "title": "Practice balance and braking",
+    "description": "Take a beginner lesson and work on controlled starts, turns, and stops in a suitable area.",
+    "hobby": "longboarding"
+  },
+  {
+    "id": "martial-arts-challenge-try-an-introductory-class",
+    "title": "Try an introductory class",
+    "description": "Learn a basic stance and movement sequence in a class suited to beginners.",
+    "hobby": "martial-arts"
+  },
+  {
+    "id": "mountain-biking-challenge-try-a-beginner-skills-session",
+    "title": "Try a beginner skills session",
+    "description": "Practice controlled turns and braking on an appropriate beginner trail or skills area.",
+    "hobby": "mountain-biking"
+  },
+  {
+    "id": "netball-challenge-practice-passing-on-the-move",
+    "title": "Practice passing on the move",
+    "description": "With a friend, try a few simple passes while moving between markers.",
+    "hobby": "netball"
+  },
+  {
+    "id": "pickleball-challenge-play-a-short-beginner-rally",
+    "title": "Play a short beginner rally",
+    "description": "Practice gentle serves and returns with a friend, aiming to keep the ball in play.",
+    "hobby": "pickleball"
+  },
+  {
+    "id": "powerlifting-challenge-learn-the-setup-for-one-lift",
+    "title": "Learn the setup for one lift",
+    "description": "In a beginner coaching session, practice the movement with an appropriate light load.",
+    "hobby": "powerlifting"
+  },
+  {
+    "id": "road-biking-challenge-plan-a-comfortable-first-route",
+    "title": "Plan a comfortable first route",
+    "description": "Choose a familiar route suited to your experience and stop somewhere scenic along the way.",
+    "hobby": "road-biking"
+  },
+  {
+    "id": "rock-climbing-challenge-try-a-beginner-bouldering-problem",
+    "title": "Try a beginner bouldering problem",
+    "description": "At a climbing gym, choose an introductory route and experiment with different ways to reach the finish.",
+    "hobby": "rock-climbing"
+  },
+  {
+    "id": "roller-skating-challenge-learn-a-comfortable-glide",
+    "title": "Learn a comfortable glide",
+    "description": "With protective gear and beginner instruction, practice moving forward and stopping.",
+    "hobby": "roller-skating"
+  },
+  {
+    "id": "running-challenge-make-a-new-running-playlist",
+    "title": "Make a new running playlist",
+    "description": "Choose a comfortable route and create a playlist that matches the pace you enjoy.",
+    "hobby": "running"
+  },
+  {
+    "id": "sailing-challenge-try-an-introductory-sailing-lesson",
+    "title": "Try an introductory sailing lesson",
+    "description": "Join an instructor on a suitable boat and learn how changing the sail affects its movement.",
+    "hobby": "sailing"
+  },
+  {
+    "id": "skateboarding-challenge-learn-to-roll-and-stop",
+    "title": "Learn to roll and stop",
+    "description": "At a beginner lesson, practice a comfortable stance and controlled stopping with appropriate protective gear.",
+    "hobby": "skateboarding"
+  },
+  {
+    "id": "skiing-challenge-take-a-first-lesson",
+    "title": "Take a first lesson",
+    "description": "Work with an instructor on a beginner slope to learn balance, turning, and stopping.",
+    "hobby": "skiing"
+  },
+  {
+    "id": "slacklining-challenge-practice-balance-with-support",
+    "title": "Practice balance with support",
+    "description": "Set up a low line with an experienced person and practice stepping onto it while holding support.",
+    "hobby": "slacklining"
+  },
+  {
+    "id": "snowboarding-challenge-learn-your-stance",
+    "title": "Learn your stance",
+    "description": "In a beginner lesson, practice balancing, sliding, and stopping on a gentle slope.",
+    "hobby": "snowboarding"
+  },
+  {
+    "id": "soccer-challenge-set-up-a-dribbling-course",
+    "title": "Set up a dribbling course",
+    "description": "Place a few markers in an open area and practice guiding the ball around them with both feet.",
+    "hobby": "soccer"
+  },
+  {
+    "id": "swimming-challenge-try-a-relaxed-pool-interval",
+    "title": "Try a relaxed pool interval",
+    "description": "Swim a comfortable length or part of a length, rest, and repeat at a pace that works for you.",
+    "hobby": "swimming"
+  },
+  {
+    "id": "table-tennis-challenge-aim-for-a-ten-hit-rally",
+    "title": "Aim for a ten-hit rally",
+    "description": "Play with a friend and focus on keeping the ball in play rather than scoring.",
+    "hobby": "table-tennis"
+  },
+  {
+    "id": "tennis-challenge-practice-a-target-rally",
+    "title": "Practice a target rally",
+    "description": "Place a safe marker on the court and take turns trying to land gentle shots near it.",
+    "hobby": "tennis"
+  },
+  {
+    "id": "volleyball-challenge-keep-the-ball-in-the-air",
+    "title": "Keep the ball in the air",
+    "description": "Practice a few controlled passes with a friend and see how many you can connect.",
+    "hobby": "volleyball"
+  },
+  {
+    "id": "weight-training-challenge-try-a-beginner-strength-session",
+    "title": "Try a beginner strength session",
+    "description": "Choose a few movements you know or learn with a coach, and record how they feel with a manageable weight.",
+    "hobby": "weight-training"
+  },
+  {
+    "id": "yoga-challenge-create-a-five-minute-stretch-flow",
+    "title": "Create a five-minute stretch flow",
+    "description": "Connect a few familiar, comfortable poses and notice which transitions feel good.",
+    "hobby": "yoga"
+  },
+  {
+    "id": "airsoft-challenge-try-an-organized-beginner-game",
+    "title": "Try an organized beginner game",
+    "description": "Visit a supervised field, learn its rules, and join a beginner-friendly match.",
+    "hobby": "airsoft"
+  },
+  {
+    "id": "axe-throwing-challenge-hit-your-first-target",
+    "title": "Hit your first target",
+    "description": "Visit a supervised venue and learn the basic technique from an instructor.",
+    "hobby": "axe-throwing"
+  },
+  {
+    "id": "backgammon-challenge-play-a-game-with-a-friend",
+    "title": "Play a game with a friend",
+    "description": "Learn how the dice move your pieces and try a relaxed beginner match.",
+    "hobby": "backgammon"
+  },
+  {
+    "id": "billiards-challenge-practice-a-straight-shot",
+    "title": "Practice a straight shot",
+    "description": "At a table, line up a simple shot and see how changing your aim affects the result.",
+    "hobby": "billiards"
+  },
+  {
+    "id": "boxing-challenge-try-a-beginner-boxing-class",
+    "title": "Try a beginner boxing class",
+    "description": "Learn a comfortable stance and basic punches with an instructor.",
+    "hobby": "boxing"
+  },
+  {
+    "id": "croquet-challenge-set-up-a-backyard-course",
+    "title": "Set up a backyard course",
+    "description": "Arrange a few hoops and take turns seeing how few strokes it takes to get through them.",
+    "hobby": "croquet"
+  },
+  {
+    "id": "curling-challenge-try-a-learn-to-curl-session",
+    "title": "Try a learn-to-curl session",
+    "description": "Learn how to deliver a stone and practice aiming for a target with an instructor.",
+    "hobby": "curling"
+  },
+  {
+    "id": "darts-challenge-play-a-target-practice-round",
+    "title": "Play a target practice round",
+    "description": "Choose a few sections of the board and see how your accuracy changes as you focus on each.",
+    "hobby": "darts"
+  },
+  {
+    "id": "debate-challenge-argue-both-sides-of-a-silly-question",
+    "title": "Argue both sides of a silly question",
+    "description": "Choose a low-stakes topic, prepare one argument for each side, and discuss it with a friend.",
+    "hobby": "debate"
+  },
+  {
+    "id": "esports-challenge-analyze-one-play-from-a-match",
+    "title": "Analyze one play from a match",
+    "description": "Watch a short competitive clip and identify one decision that affected the outcome.",
+    "hobby": "esports"
+  },
+  {
+    "id": "footbag-challenge-keep-a-footbag-moving",
+    "title": "Keep a footbag moving",
+    "description": "Practice a few gentle kicks and see how many touches you can link together.",
+    "hobby": "footbag"
+  },
+  {
+    "id": "frisbee-challenge-make-up-a-throwing-challenge",
+    "title": "Make up a throwing challenge",
+    "description": "With a friend, choose three safe targets and take turns aiming for each.",
+    "hobby": "frisbee"
+  },
+  {
+    "id": "handball-challenge-practice-a-passing-sequence",
+    "title": "Practice a passing sequence",
+    "description": "With a partner, try passes from a few positions and work toward a smooth sequence.",
+    "hobby": "handball"
+  },
+  {
+    "id": "horseshoes-challenge-set-up-a-friendly-target-game",
+    "title": "Set up a friendly target game",
+    "description": "At a suitable venue, practice tossing toward the stake and track your closest attempts.",
+    "hobby": "horseshoes"
+  },
+  {
+    "id": "ice-hockey-challenge-try-a-beginner-skating-and-stick-session",
+    "title": "Try a beginner skating-and-stick session",
+    "description": "In an introductory class, practice moving with the puck and making a gentle pass.",
+    "hobby": "ice-hockey"
+  },
+  {
+    "id": "judo-challenge-attend-a-beginner-class",
+    "title": "Attend a beginner class",
+    "description": "Learn a basic stance and safe movement from a qualified instructor.",
+    "hobby": "judo"
+  },
+  {
+    "id": "jujitsu-challenge-try-a-beginner-lesson",
+    "title": "Try a beginner lesson",
+    "description": "Learn a foundational movement with an instructor and practice at a comfortable pace.",
+    "hobby": "jujitsu"
+  },
+  {
+    "id": "kabaddi-challenge-learn-the-flow-of-a-beginner-game",
+    "title": "Learn the flow of a beginner game",
+    "description": "Join a coached introduction and practice a simple team movement or tagging drill.",
+    "hobby": "kabaddi"
+  },
+  {
+    "id": "karate-challenge-learn-a-short-beginner-sequence",
+    "title": "Learn a short beginner sequence",
+    "description": "In an introductory class, practice a few basic movements and connect them into a sequence.",
+    "hobby": "karate"
+  },
+  {
+    "id": "kendama-challenge-land-your-first-cup-catch",
+    "title": "Land your first cup catch",
+    "description": "Practice catching the ball in the large cup and see how many successful catches you can make.",
+    "hobby": "kendama"
+  },
+  {
+    "id": "lacrosse-challenge-practice-a-partner-pass",
+    "title": "Practice a partner pass",
+    "description": "Learn a basic catch and throw with a friend or instructor, starting at a comfortable distance.",
+    "hobby": "lacrosse"
+  },
+  {
+    "id": "laser-tag-challenge-try-a-team-strategy",
+    "title": "Try a team strategy",
+    "description": "During a game, choose one simple team plan and see how well you communicate while playing.",
+    "hobby": "laser-tag"
+  },
+  {
+    "id": "pool-challenge-play-a-beginner-target-game",
+    "title": "Play a beginner target game",
+    "description": "Practice aiming at an easy shot, then challenge a friend to a relaxed game.",
+    "hobby": "pool"
+  },
+  {
+    "id": "racquetball-challenge-practice-a-controlled-wall-rally",
+    "title": "Practice a controlled wall rally",
+    "description": "At a suitable court, try a few gentle hits and focus on keeping the ball moving.",
+    "hobby": "racquetball"
+  },
+  {
+    "id": "rugby-challenge-learn-a-basic-passing-drill",
+    "title": "Learn a basic passing drill",
+    "description": "In a beginner session, practice passing while moving with a partner.",
+    "hobby": "rugby"
+  },
+  {
+    "id": "shuffleboard-challenge-aim-for-three-scoring-zones",
+    "title": "Aim for three scoring zones",
+    "description": "Practice sliding a puck toward different parts of the court and compare how much force each takes.",
+    "hobby": "shuffleboard"
+  },
+  {
+    "id": "softball-challenge-practice-a-catching-rhythm",
+    "title": "Practice a catching rhythm",
+    "description": "Toss gently with a partner and see how many comfortable catches you can make in a row.",
+    "hobby": "softball"
+  },
+  {
+    "id": "squash-challenge-try-a-beginner-wall-rally",
+    "title": "Try a beginner wall rally",
+    "description": "Practice hitting the ball against the front wall and returning it at a manageable pace.",
+    "hobby": "squash"
+  },
+  {
+    "id": "taekwondo-challenge-learn-a-beginner-movement-sequence",
+    "title": "Learn a beginner movement sequence",
+    "description": "Join an introductory class and practice a few foundational movements with an instructor.",
+    "hobby": "taekwondo"
+  },
+  {
+    "id": "ultimate-frisbee-challenge-play-a-short-passing-game",
+    "title": "Play a short passing game",
+    "description": "With friends, practice moving into open space and completing a few passes.",
+    "hobby": "ultimate-frisbee"
+  },
+  {
+    "id": "water-polo-challenge-try-a-beginner-passing-drill",
+    "title": "Try a beginner passing drill",
+    "description": "In a supervised pool session, practice a comfortable pass and catch while staying afloat.",
+    "hobby": "water-polo"
+  },
+  {
+    "id": "wrestling-challenge-attend-a-beginner-practice",
+    "title": "Attend a beginner practice",
+    "description": "Learn basic positioning and safe movement with a qualified coach.",
+    "hobby": "wrestling"
+  },
+  {
+    "id": "astrology-challenge-make-a-moon-phase-observation-calendar",
+    "title": "Make a moon-phase observation calendar",
+    "description": "Track the moon for one lunar month with a simple calendar, sketch its changing shape, and compare your observations with a reliable phase chart.",
+    "hobby": "astrology"
+  },
+  {
+    "id": "building-challenge-build-a-cardboard-bridge-for-toy-cars",
+    "title": "Build a cardboard bridge for toy cars",
+    "description": "Fold and tape a small bridge from cardboard, then test how many toy cars it can hold before changing one design feature.",
+    "hobby": "building"
+  },
+  {
+    "id": "bullet-journaling-challenge-design-a-one-week-habit-spread",
+    "title": "Design a one-week habit spread",
+    "description": "Create a compact weekly page with three habits you genuinely want to track, then review which layout was easiest to use.",
+    "hobby": "bullet-journaling"
+  },
+  {
+    "id": "car-fixing-building-challenge-create-a-glovebox-maintenance-log",
+    "title": "Create a glovebox maintenance log",
+    "description": "Use your vehicle owner's manual to list routine checks and due dates, then turn them into a clear one-page log without performing repairs.",
+    "hobby": "car-fixing-building"
+  },
+  {
+    "id": "cleaning-challenge-reset-one-cluttered-drawer",
+    "title": "Reset one cluttered drawer",
+    "description": "Empty one drawer, group its contents, wipe it out, and put back only what belongs there; take a before-and-after photo.",
+    "hobby": "cleaning"
+  },
+  {
+    "id": "collecting-challenge-curate-a-five-object-color-collection",
+    "title": "Curate a five-object color collection",
+    "description": "Choose five objects you already collect or own around one color, arrange them as a display, and write a one-line story for each.",
+    "hobby": "collecting"
+  },
+  {
+    "id": "coloring-challenge-color-one-page-with-three-palettes",
+    "title": "Color one page with three palettes",
+    "description": "Choose a coloring page and color three small sections with different palettes, then decide which palette gives the image the mood you wanted.",
+    "hobby": "coloring"
+  },
+  {
+    "id": "couponing-challenge-plan-a-coupon-backed-grocery-basket",
+    "title": "Plan a coupon-backed grocery basket",
+    "description": "Choose a short grocery list, find coupons for up to three items, and compare the final cost with buying the same items without coupons.",
+    "hobby": "couponing"
+  },
+  {
+    "id": "cue-sports-challenge-make-a-three-pocket-aiming-challenge",
+    "title": "Make a three-pocket aiming challenge",
+    "description": "At a pool table, choose three easy target pockets and take turns trying one comfortable shot toward each with a friend.",
+    "hobby": "cue-sports"
+  },
+  {
+    "id": "do-it-yourself-challenge-make-a-cable-organizer-from-scraps",
+    "title": "Make a cable organizer from scraps",
+    "description": "Turn a small piece of cardboard or leftover fabric into a tidy organizer for two charging cables and test it at your desk.",
+    "hobby": "do-it-yourself"
+  },
+  {
+    "id": "electronic-games-challenge-set-a-personal-arcade-score-challenge",
+    "title": "Set a personal arcade score challenge",
+    "description": "Pick one arcade-style game, play three short rounds, and record which strategy helped you improve your score.",
+    "hobby": "electronic-games"
+  },
+  {
+    "id": "fantasy-sports-challenge-build-a-no-money-practice-roster",
+    "title": "Build a no-money practice roster",
+    "description": "Create a mock fantasy roster using publicly available player stats, explain one choice for each position, and compare it with a friend's picks.",
+    "hobby": "fantasy-sports"
+  },
+  {
+    "id": "foreign-language-learning-challenge-practice-ordering-a-favorite-meal",
+    "title": "Practice ordering a favorite meal",
+    "description": "Learn five useful phrases in a language you are studying and role-play ordering a familiar meal with a friend or language partner.",
+    "hobby": "foreign-language-learning"
+  },
+  {
+    "id": "gaming-challenge-finish-one-game-level-with-a-self-chosen-rule",
+    "title": "Finish one game level with a self-chosen rule",
+    "description": "Choose a familiar game level and replay it using one harmless constraint, such as collecting every optional item or avoiding a particular tool.",
+    "hobby": "gaming"
+  },
+  {
+    "id": "genealogy-challenge-trace-one-family-story-to-a-source",
+    "title": "Trace one family story to a source",
+    "description": "Choose a family story that relatives are comfortable sharing, look for one supporting public record, and note what the record confirms or leaves uncertain.",
+    "hobby": "genealogy"
+  },
+  {
+    "id": "gunsmithing-challenge-create-a-safety-first-gunsmithing-glossary",
+    "title": "Create a safety-first gunsmithing glossary",
+    "description": "Use a museum or licensed professional's public educational material to explain common safety and inspection terms; do not handle, disassemble, or modify a firearm.",
+    "hobby": "gunsmithing"
+  },
+  {
+    "id": "home-improvement-challenge-refresh-a-small-picture-frame",
+    "title": "Refresh a small picture frame",
+    "description": "Clean and repaint a frame you already own, test the color on an inconspicuous spot first, and style it with a favorite photo or print.",
+    "hobby": "home-improvement"
+  },
+  {
+    "id": "humor-challenge-write-a-one-minute-everyday-life-bit",
+    "title": "Write a one-minute everyday-life bit",
+    "description": "Pick a tiny everyday frustration, write a short setup and surprising ending, then perform or record a one-minute version for yourself.",
+    "hobby": "humor"
+  },
+  {
+    "id": "knife-making-challenge-design-a-decorative-knife-handle-on-paper",
+    "title": "Design a decorative knife handle on paper",
+    "description": "Sketch a handle concept using a few colors and materials, then ask a qualified maker how comfort and safe handling affect the design; do not make a blade.",
+    "hobby": "knife-making"
+  },
+  {
+    "id": "knot-tying-challenge-make-a-three-knot-reference-card",
+    "title": "Make a three-knot reference card",
+    "description": "Learn three basic knots from a reputable outdoor guide, practice them with spare cord, and draw a small reminder for each one.",
+    "hobby": "knot-tying"
+  },
+  {
+    "id": "lapidary-challenge-plan-a-polished-stone-color-study",
+    "title": "Plan a polished-stone color study",
+    "description": "Choose a legally purchased or collected stone, photograph its colors, and visit a lapidary workshop to learn what a safe beginner polish project could be.",
+    "hobby": "lapidary"
+  },
+  {
+    "id": "lock-picking-challenge-make-a-home-lock-security-checklist",
+    "title": "Make a home lock-security checklist",
+    "description": "Use public locksmith education materials to compare common security features and create a checklist for securing your own doors; do not try to open locks.",
+    "hobby": "lock-picking"
+  },
+  {
+    "id": "machining-challenge-design-a-small-nameplate-in-cad",
+    "title": "Design a small nameplate in CAD",
+    "description": "Draw a simple nameplate with two holes in a beginner CAD tool and ask a supervised makerspace instructor how it could be made safely.",
+    "hobby": "machining"
+  },
+  {
+    "id": "magic-challenge-create-a-short-coin-vanish-performance",
+    "title": "Create a short coin-vanish performance",
+    "description": "Learn one beginner coin illusion from a reputable source, add a clear opening and ending, and perform the short routine for a friend.",
+    "hobby": "magic"
+  },
+  {
+    "id": "mazes-indoor-outdoor-challenge-draw-and-test-a-paper-maze",
+    "title": "Draw and test a paper maze",
+    "description": "Design a maze with one start, one finish, and two dead ends, then give it to a friend and revise any confusing section.",
+    "hobby": "mazes-indoor-outdoor"
+  },
+  {
+    "id": "metalworking-challenge-make-a-stamped-copper-bookmark-in-a-class",
+    "title": "Make a stamped copper bookmark in a class",
+    "description": "Attend a supervised beginner workshop and personalize a small copper blank with a simple pattern or initials.",
+    "hobby": "metalworking"
+  },
+  {
+    "id": "model-engineering-challenge-build-a-cardboard-crank-mechanism",
+    "title": "Build a cardboard crank mechanism",
+    "description": "Use cardboard, a paper fastener, and a strip of card to make a simple turning crank that moves a paper figure up and down.",
+    "hobby": "model-engineering"
+  },
+  {
+    "id": "palmistry-challenge-create-a-playful-palmistry-character-card",
+    "title": "Create a playful palmistry character card",
+    "description": "Invent a fictional character and design an entertainment-only palm-reading card that describes their imaginary traits without presenting it as fact.",
+    "hobby": "palmistry"
+  },
+  {
+    "id": "practical-jokes-challenge-set-up-a-harmless-desk-surprise",
+    "title": "Set up a harmless desk surprise",
+    "description": "Leave a friend a tiny paper scavenger clue that leads to a kind note or snack, making sure the surprise is easy to opt out of and leaves no mess.",
+    "hobby": "practical-jokes"
+  },
+  {
+    "id": "radio-controlled-model-challenge-build-a-tabletop-obstacle-course-for-an-rc-car",
+    "title": "Build a tabletop obstacle course for an RC car",
+    "description": "Arrange cups or cardboard gates on a clear floor and film your remote-control car completing a slow, three-turn course.",
+    "hobby": "radio-controlled-model"
+  },
+  {
+    "id": "rail-transport-modeling-challenge-build-a-miniature-station-platform",
+    "title": "Build a miniature station platform",
+    "description": "Use recycled cardboard to make a small station platform with a sign, bench, and one detail inspired by a real station.",
+    "hobby": "rail-transport-modeling"
+  },
+  {
+    "id": "refinishing-challenge-give-a-small-wooden-tray-a-new-finish",
+    "title": "Give a small wooden tray a new finish",
+    "description": "Clean an inexpensive tray, test a suitable finish on its underside, and give it a refreshed look while following the product safety label.",
+    "hobby": "refinishing"
+  },
+  {
+    "id": "reiki-challenge-create-a-quiet-five-minute-reset-routine",
+    "title": "Create a quiet five-minute reset routine",
+    "description": "Arrange a calm space, try five minutes of gentle breathing or stillness, and write down how the routine felt without treating it as medical care.",
+    "hobby": "reiki"
+  },
+  {
+    "id": "robot-combat-challenge-design-a-paper-robot-combat-arena",
+    "title": "Design a paper robot-combat arena",
+    "description": "Sketch a tabletop arena with boundaries and safe obstacles, then make a cardboard robot silhouette and plan a friendly no-contact match.",
+    "hobby": "robot-combat"
+  },
+  {
+    "id": "sketching-challenge-sketch-a-mug-in-three-lighting-spots",
+    "title": "Sketch a mug in three lighting spots",
+    "description": "Draw the same mug near a window, under room light, and in shade, focusing on how its shadows change.",
+    "hobby": "sketching"
+  },
+  {
+    "id": "skipping-rope-challenge-build-a-comfortable-30-second-rope-rhythm",
+    "title": "Build a comfortable 30-second rope rhythm",
+    "description": "Try short, relaxed intervals with a suitable rope and count steady jumps for 30 seconds; stop if anything feels uncomfortable.",
+    "hobby": "skipping-rope"
+  },
+  {
+    "id": "slot-car-challenge-run-a-five-lap-slot-car-consistency-test",
+    "title": "Run a five-lap slot-car consistency test",
+    "description": "Time five laps on the same lane, note the smoothest lap, and see whether a slower start helps you finish more consistently.",
+    "hobby": "slot-car"
+  },
+  {
+    "id": "tarot-challenge-write-a-three-card-story-prompt",
+    "title": "Write a three-card story prompt",
+    "description": "Choose three cards and use their images as prompts for a fictional beginning, middle, and ending; treat the reading as creative storytelling.",
+    "hobby": "tarot"
+  },
+  {
+    "id": "taxidermy-challenge-sketch-a-natural-history-exhibit-specimen",
+    "title": "Sketch a natural-history exhibit specimen",
+    "description": "Visit a museum display, sketch one specimen's pose and labels, and learn how museums document it without handling or preparing animal remains.",
+    "hobby": "taxidermy"
+  },
+  {
+    "id": "thrifting-challenge-style-one-secondhand-find-three-ways",
+    "title": "Style one secondhand find three ways",
+    "description": "Choose a secondhand item within a small budget and build three outfits or room looks around it using things you already own.",
+    "hobby": "thrifting"
+  },
+  {
+    "id": "video-gaming-challenge-make-a-screenshot-based-game-journal",
+    "title": "Make a screenshot-based game journal",
+    "description": "Capture three memorable moments from a game you own and add a sentence about what made each moment fun or surprising.",
+    "hobby": "video-gaming"
+  },
+  {
+    "id": "watching-movies-challenge-storyboard-a-favorite-movie-scene",
+    "title": "Storyboard a favorite movie scene",
+    "description": "Watch a short scene and sketch five original panels showing how its camera distance or lighting changes the mood.",
+    "hobby": "watching-movies"
+  },
+  {
+    "id": "watching-television-challenge-make-a-pilot-episode-hook-scorecard",
+    "title": "Make a pilot-episode hook scorecard",
+    "description": "Watch the opening of a show's first episode and rate its character, question, and setting hooks, then compare notes with a friend.",
+    "hobby": "watching-television"
+  },
+  {
+    "id": "welding-challenge-make-a-small-weld-art-sample-in-a-supervised-class",
+    "title": "Make a small weld-art sample in a supervised class",
+    "description": "Join a qualified instructor's beginner session and create a small decorative practice sample while following the shop's protective-equipment rules.",
+    "hobby": "welding"
+  },
+  {
+    "id": "yo-yoing-challenge-learn-a-repeatable-forward-pass-catch",
+    "title": "Learn a repeatable forward-pass catch",
+    "description": "Practice a beginner yo-yo throw over a clear, soft surface and see if you can land the same controlled catch five times.",
+    "hobby": "yo-yoing"
+  },
+  {
+    "id": "air-sports-challenge-make-and-test-a-paper-glider-design",
+    "title": "Make and test a paper glider design",
+    "description": "Fold a paper glider, test it in a large clear indoor space, and change one fold to see how its flight changes.",
+    "hobby": "air-sports"
+  },
+  {
+    "id": "base-jumping-challenge-create-a-safety-and-access-case-study",
+    "title": "Create a safety and access case study",
+    "description": "Watch an official BASE jumping event or documentary and map the roles of weather checks, trained teams, legal access, and emergency planning; do not attempt a jump.",
+    "hobby": "base-jumping"
+  },
+  {
+    "id": "blacksmithing-challenge-design-a-simple-hook-for-a-blacksmithing-class",
+    "title": "Design a simple hook for a blacksmithing class",
+    "description": "Sketch a small decorative hook and bring it to an instructor-led beginner workshop to learn whether it is an appropriate first forging project.",
+    "hobby": "blacksmithing"
+  },
+  {
+    "id": "canyoning-challenge-plan-a-guided-canyon-nature-walk",
+    "title": "Plan a guided canyon nature walk",
+    "description": "Find a reputable guided canyon outing and make a checklist of route, weather, equipment, and guide questions before you go.",
+    "hobby": "canyoning"
+  },
+  {
+    "id": "dowsing-challenge-run-a-blind-dowsing-observation",
+    "title": "Run a blind dowsing observation",
+    "description": "With a consenting friend, make several hidden-object guesses without seeing the answers, record every result, and compare them without changing the scoring afterward.",
+    "hobby": "dowsing"
+  },
+  {
+    "id": "farming-challenge-grow-a-tray-of-edible-microgreens",
+    "title": "Grow a tray of edible microgreens",
+    "description": "Use a clean starter tray and seed variety intended for food, track the first week of growth, and harvest according to the seed supplier's instructions.",
+    "hobby": "farming"
+  },
+  {
+    "id": "fishing-challenge-plan-a-beginner-fishing-pier-visit",
+    "title": "Plan a beginner fishing-pier visit",
+    "description": "Choose a public pier, check local licensing and catch rules, identify a beginner setup with a local expert, and make a species-spotting list.",
+    "hobby": "fishing"
+  },
+  {
+    "id": "flying-challenge-take-a-first-flight-in-a-desktop-simulator",
+    "title": "Take a first flight in a desktop simulator",
+    "description": "Use a beginner flight simulator to complete a short guided lesson and write down three controls or instruments you learned to recognize.",
+    "hobby": "flying"
+  },
+  {
+    "id": "graffiti-challenge-design-a-removable-stencil-art-panel",
+    "title": "Design a removable stencil art panel",
+    "description": "Draw a simple original stencil on paper, cut it with safe craft tools, and test it with washable paint on a reusable board.",
+    "hobby": "graffiti"
+  },
+  {
+    "id": "high-power-rocketry-challenge-attend-a-certified-high-power-rocket-launch",
+    "title": "Attend a certified high-power rocket launch",
+    "description": "Find an organized launch hosted by a certified club, observe from its designated spectator area, and learn how organizers manage safety zones.",
+    "hobby": "high-power-rocketry"
+  },
+  {
+    "id": "hobby-horsing-challenge-build-a-low-hobby-horse-obstacle-course",
+    "title": "Build a low hobby-horse obstacle course",
+    "description": "Set up two low, soft obstacles with plenty of space and create a short walking-pace course for a hobby horse.",
+    "hobby": "hobby-horsing"
+  },
+  {
+    "id": "hobby-tunneling-challenge-build-a-layered-cardboard-tunnel-model",
+    "title": "Build a layered cardboard tunnel model",
+    "description": "Cut a cardboard cross-section showing a tunnel, surface, and two soil layers, then label the supports a civil engineer would need to consider.",
+    "hobby": "hobby-tunneling"
+  },
+  {
+    "id": "horseback-riding-challenge-meet-a-horse-at-a-supervised-stable-visit",
+    "title": "Meet a horse at a supervised stable visit",
+    "description": "Book an introductory stable visit and learn how instructors approach, groom, and care for a horse before any riding activity.",
+    "hobby": "horseback-riding"
+  },
+  {
+    "id": "hunting-challenge-create-a-wildlife-tracking-photo-journal",
+    "title": "Create a wildlife tracking photo journal",
+    "description": "On a permitted nature trail, photograph tracks or signs from a respectful distance and use a field guide to identify possible wildlife.",
+    "hobby": "hunting"
+  },
+  {
+    "id": "kitesurfing-challenge-book-a-supervised-land-based-kite-lesson",
+    "title": "Book a supervised land-based kite lesson",
+    "description": "Find a qualified kitesurfing school and attend its beginner land-based orientation to learn the safety vocabulary before going near the water.",
+    "hobby": "kitesurfing"
+  },
+  {
+    "id": "larping-challenge-create-a-character-card-and-signature-prop",
+    "title": "Create a character card and signature prop",
+    "description": "Invent a character with one goal and one secret, then make a lightweight paper prop that helps tell their story at a beginner-friendly event.",
+    "hobby": "larping"
+  },
+  {
+    "id": "motor-sports-challenge-make-a-race-day-observation-notebook",
+    "title": "Make a race-day observation notebook",
+    "description": "Attend a public motorsport event and record how one driver approaches three turns from the spectator area.",
+    "hobby": "motor-sports"
+  },
+  {
+    "id": "mountaineering-challenge-plan-a-guided-beginner-mountain-hike",
+    "title": "Plan a guided beginner mountain hike",
+    "description": "Choose a low-difficulty route with a qualified local guide, check conditions together, and make a simple turnaround-time plan.",
+    "hobby": "mountaineering"
+  },
+  {
+    "id": "nordic-skating-challenge-try-a-coached-nordic-skating-balance-session",
+    "title": "Try a coached Nordic-skating balance session",
+    "description": "Book a beginner lesson at a suitable rink and practice a short glide-and-stop sequence with an instructor.",
+    "hobby": "nordic-skating"
+  },
+  {
+    "id": "paintball-challenge-create-a-team-communication-challenge",
+    "title": "Create a team communication challenge",
+    "description": "At a supervised paintball venue, agree on one simple team signal before a beginner match and reflect on how well it helped.",
+    "hobby": "paintball"
+  },
+  {
+    "id": "parkour-challenge-create-a-ground-level-movement-circuit",
+    "title": "Create a ground-level movement circuit",
+    "description": "With a coach or beginner group, connect three low, stable obstacles into a route focused on controlled steps and safe landings.",
+    "hobby": "parkour"
+  },
+  {
+    "id": "podcast-hosting-challenge-record-a-three-minute-hobby-interview",
+    "title": "Record a three-minute hobby interview",
+    "description": "Ask a friend for permission to record a short interview about something they enjoy, then edit it into a clear three-minute episode.",
+    "hobby": "podcast-hosting"
+  },
+  {
+    "id": "polo-challenge-attend-a-beginner-polo-club-introduction",
+    "title": "Attend a beginner polo-club introduction",
+    "description": "Visit a reputable club or public demonstration and learn how riders, horses, and ground crew work together under professional supervision.",
+    "hobby": "polo"
+  },
+  {
+    "id": "rafting-challenge-join-a-guided-calm-water-rafting-trip",
+    "title": "Join a guided calm-water rafting trip",
+    "description": "Book a beginner trip on calm water with a qualified outfitter and notice how the guide coordinates the group's paddling and safety.",
+    "hobby": "rafting"
+  },
+  {
+    "id": "rappelling-challenge-try-an-indoor-rappelling-orientation",
+    "title": "Try an indoor rappelling orientation",
+    "description": "Book a supervised climbing-gym introduction and learn the equipment checks from a qualified instructor before any descent.",
+    "hobby": "rappelling"
+  },
+  {
+    "id": "sand-art-challenge-make-a-layered-sand-color-jar",
+    "title": "Make a layered sand-color jar",
+    "description": "Layer a few colors of clean craft sand in a clear jar to create a small landscape, then give it a name.",
+    "hobby": "sand-art"
+  },
+  {
+    "id": "scouting-challenge-plan-a-one-hour-backyard-campout",
+    "title": "Plan a one-hour backyard campout",
+    "description": "Make a beginner checklist for shelter, water, weather, and cleanup, then enjoy a short backyard camp with an adult or friend.",
+    "hobby": "scouting"
+  },
+  {
+    "id": "scuba-diving-challenge-book-a-pool-introduction-with-a-certified-dive-instructor",
+    "title": "Book a pool introduction with a certified dive instructor",
+    "description": "Ask a certified dive center about a beginner pool session and learn the basic gear names and hand signals under direct supervision.",
+    "hobby": "scuba-diving"
+  },
+  {
+    "id": "sculling-challenge-try-a-coached-rowing-machine-rhythm-session",
+    "title": "Try a coached rowing-machine rhythm session",
+    "description": "Visit a rowing club's beginner session and practice a short, comfortable rhythm on an erg with a coach's guidance.",
+    "hobby": "sculling"
+  },
+  {
+    "id": "shooting-challenge-attend-a-certified-range-safety-orientation",
+    "title": "Attend a certified range safety orientation",
+    "description": "Contact a reputable range about its beginner safety briefing and follow the instructor's rules throughout any supervised activity.",
+    "hobby": "shooting"
+  },
+  {
+    "id": "skimboarding-challenge-take-a-beginner-skimboarding-lesson-on-a-safe-beach",
+    "title": "Take a beginner skimboarding lesson on a safe beach",
+    "description": "Ask a qualified local instructor to choose suitable conditions and practice only in the designated shallow area.",
+    "hobby": "skimboarding"
+  },
+  {
+    "id": "skydiving-challenge-try-an-indoor-skydiving-introduction",
+    "title": "Try an indoor skydiving introduction",
+    "description": "Book a beginner wind-tunnel session with trained staff and learn the body-position basics in their supervised environment.",
+    "hobby": "skydiving"
+  },
+  {
+    "id": "snowmobiling-challenge-plan-a-guided-snowmobile-trail-outing",
+    "title": "Plan a guided snowmobile trail outing",
+    "description": "Choose a licensed local tour on a marked beginner route and review weather, protective equipment, and group rules with the guide.",
+    "hobby": "snowmobiling"
+  },
+  {
+    "id": "sun-bathing-challenge-create-a-sun-safe-beach-relaxation-plan",
+    "title": "Create a sun-safe beach relaxation plan",
+    "description": "Pack shade, water, protective clothing, and sunscreen, then plan a short shaded beach break with a reminder to leave before you overheat.",
+    "hobby": "sun-bathing"
+  },
+  {
+    "id": "surfing-challenge-book-a-beginner-surf-lesson-in-suitable-conditions",
+    "title": "Book a beginner surf lesson in suitable conditions",
+    "description": "Choose a reputable surf school that checks local conditions and practice with an instructor in an area appropriate to beginners.",
+    "hobby": "surfing"
+  },
+  {
+    "id": "survivalism-challenge-build-a-home-emergency-contact-card",
+    "title": "Build a home emergency contact card",
+    "description": "Use official local emergency guidance to write a household contact and meeting-place card and place a copy where everyone can find it.",
+    "hobby": "survivalism"
+  },
+  {
+    "id": "tai-chi-challenge-learn-a-short-tai-chi-warm-up-sequence",
+    "title": "Learn a short tai chi warm-up sequence",
+    "description": "Join a beginner class or follow a trusted instructor and practice a few slow movements at a comfortable pace.",
+    "hobby": "tai-chi"
+  },
+  {
+    "id": "thru-hiking-challenge-plan-a-short-section-hike-with-a-turnaround-point",
+    "title": "Plan a short section hike with a turnaround point",
+    "description": "Choose a familiar, well-marked local trail, estimate a comfortable distance, and write down water, weather, and return-time plans.",
+    "hobby": "thru-hiking"
+  },
+  {
+    "id": "trade-fair-visiting-challenge-complete-a-three-booth-discovery-challenge",
+    "title": "Complete a three-booth discovery challenge",
+    "description": "At a public trade fair, choose three booths in one theme, ask one polite question at each, and note one new thing you learned.",
+    "hobby": "trade-fair-visiting"
+  },
+  {
+    "id": "vehicle-restoration-challenge-create-a-photo-condition-log-for-a-vehicle",
+    "title": "Create a photo condition log for a vehicle",
+    "description": "Photograph one vehicle's exterior from the same angles and make a list of cosmetic details to research before planning any restoration work.",
+    "hobby": "vehicle-restoration"
+  },
+  {
+    "id": "water-sports-challenge-try-a-supervised-calm-water-paddleboard-introduction",
+    "title": "Try a supervised calm-water paddleboard introduction",
+    "description": "Book a beginner paddleboard session with a qualified instructor in calm, designated water and focus on enjoying the first short outing.",
+    "hobby": "water-sports"
+  },
+  {
+    "id": "rail-transport-modelling-challenge-make-a-miniature-cardboard-station-sign",
+    "title": "Make a miniature cardboard station sign",
+    "description": "Design a station sign inspired by a real railway, add it to a small cardboard platform, and share the finished miniature.",
+    "hobby": "rail-transport-modelling"
+  },
+  {
+    "id": "rock-tumbling-challenge-choose-a-three-stone-tumbling-batch",
+    "title": "Choose a three-stone tumbling batch",
+    "description": "Select three suitable rocks from a reputable kit or source, label them, and photograph their appearance before following the tumbler maker's safety directions.",
+    "hobby": "rock-tumbling"
+  },
+  {
+    "id": "rock-balancing-challenge-create-a-low-stone-balance-sculpture",
+    "title": "Create a low stone balance sculpture",
+    "description": "In a durable, permitted spot away from paths and wildlife, balance a few stones close to the ground and photograph the shape before restoring the area.",
+    "hobby": "rock-balancing"
+  },
+  {
+    "id": "beauty-pageants-challenge-create-a-30-second-personal-introduction",
+    "title": "Create a 30-second personal introduction",
+    "description": "Write and practice a short introduction about a skill or cause you care about, focusing on confidence and your own style.",
+    "hobby": "beauty-pageants"
+  },
+  {
+    "id": "model-united-nations-challenge-write-a-one-minute-opening-statement",
+    "title": "Write a one-minute opening statement",
+    "description": "Choose a classroom-style global issue, research one country's public position, and write a respectful one-minute opening statement for a mock session.",
+    "hobby": "model-united-nations"
+  },
+  {
+    "id": "slot-car-racing-challenge-run-a-three-lane-slot-car-time-trial",
+    "title": "Run a three-lane slot-car time trial",
+    "description": "If your track has multiple lanes, run the same car for a few laps in each and chart which lane gives you the most consistent time.",
+    "hobby": "slot-car-racing"
+  },
+  {
+    "id": "sport-stacking-challenge-learn-one-beginner-cup-stacking-pattern",
+    "title": "Learn one beginner cup-stacking pattern",
+    "description": "Follow a beginner sport-stacking tutorial, practice one short pattern, and record your most comfortable completion time.",
+    "hobby": "sport-stacking"
+  },
+  {
+    "id": "table-football-challenge-host-a-four-match-table-football-mini-league",
+    "title": "Host a four-match table-football mini league",
+    "description": "Invite a friend or family member to play a short round-robin and record each score on a simple bracket.",
+    "hobby": "table-football"
+  },
+  {
+    "id": "weightlifting-challenge-attend-a-coached-beginner-lifting-orientation",
+    "title": "Attend a coached beginner lifting orientation",
+    "description": "Ask a qualified coach to demonstrate a safe warm-up and basic setup for one lift, then write down the cues you want to remember.",
+    "hobby": "weightlifting"
+  },
+  {
+    "id": "association-football-challenge-practice-a-five-cone-dribbling-course",
+    "title": "Practice a five-cone dribbling course",
+    "description": "Set five cones or markers in a clear space and guide a ball around them using both feet at a relaxed pace.",
+    "hobby": "association-football"
+  },
+  {
+    "id": "australian-rules-football-challenge-try-a-target-handball-challenge",
+    "title": "Try a target handball challenge",
+    "description": "With a partner in an open area, practice underhand handballs toward a large safe target and count accurate passes.",
+    "hobby": "australian-rules-football"
+  },
+  {
+    "id": "auto-racing-challenge-watch-a-supervised-karting-session",
+    "title": "Watch a supervised karting session",
+    "description": "Choose a reputable indoor karting venue, complete its beginner safety briefing, and compare lap times only if you participate.",
+    "hobby": "auto-racing"
+  },
+  {
+    "id": "beach-volleyball-challenge-keep-a-beach-volleyball-rally-alive",
+    "title": "Keep a beach-volleyball rally alive",
+    "description": "With a friend on a safe court, use gentle passes and see how many times you can return the ball before it touches the sand.",
+    "hobby": "beach-volleyball"
+  },
+  {
+    "id": "cricket-challenge-set-up-a-soft-ball-batting-target",
+    "title": "Set up a soft-ball batting target",
+    "description": "Place a large target in a clear space, use a soft training ball, and see how many gentle hits land near it.",
+    "hobby": "cricket"
+  },
+  {
+    "id": "exhibition-drill-challenge-choreograph-an-eight-count-precision-walk",
+    "title": "Choreograph an eight-count precision walk",
+    "description": "Create a short eight-count sequence with synchronized steps and turns, then practice it with a friend to a steady beat.",
+    "hobby": "exhibition-drill"
+  },
+  {
+    "id": "iceboat-racing-challenge-build-a-paper-iceboat-for-a-tabletop-test",
+    "title": "Build a paper iceboat for a tabletop test",
+    "description": "Make a small paper sailboat with a wide base and test how a desk fan moves it across a smooth surface.",
+    "hobby": "iceboat-racing"
+  },
+  {
+    "id": "jukskei-challenge-try-a-safe-beanbag-target-toss-game",
+    "title": "Try a safe beanbag target-toss game",
+    "description": "Set a large ground target in an open area and take turns tossing soft beanbags from a comfortable distance.",
+    "hobby": "jukskei"
+  },
+  {
+    "id": "kart-racing-challenge-complete-a-beginner-kart-track-session",
+    "title": "Complete a beginner kart track session",
+    "description": "Book a session at a supervised kart track, follow the safety briefing, and focus on learning the layout at a comfortable pace.",
+    "hobby": "kart-racing"
+  },
+  {
+    "id": "knife-throwing-challenge-attend-a-supervised-knife-throwing-orientation",
+    "title": "Attend a supervised knife-throwing orientation",
+    "description": "Find a reputable venue with a qualified instructor and learn its safety rules as an observer before deciding whether to participate.",
+    "hobby": "knife-throwing"
+  },
+  {
+    "id": "long-distance-running-challenge-plan-a-comfortable-20-minute-walk-jog",
+    "title": "Plan a comfortable 20-minute walk-jog",
+    "description": "Choose a familiar flat route, alternate easy walking and jogging as you like, and stop if you feel unwell.",
+    "hobby": "long-distance-running"
+  },
+  {
+    "id": "model-aircraft-challenge-fold-and-test-a-paper-model-aircraft",
+    "title": "Fold and test a paper model aircraft",
+    "description": "Follow a beginner paper-aircraft pattern, test it in a clear open space, and change one wing fold to compare its flight.",
+    "hobby": "model-aircraft"
+  },
+  {
+    "id": "quidditch-challenge-create-a-five-minute-broom-footwork-drill",
+    "title": "Create a five-minute broom-footwork drill",
+    "description": "With friends, set out safe markers and practice a short sequence of direction changes before trying a relaxed beginner quadball game.",
+    "hobby": "quidditch"
+  },
+  {
+    "id": "race-walking-challenge-try-a-coached-race-walking-form-session",
+    "title": "Try a coached race-walking form session",
+    "description": "Ask a local athletics club about a beginner session and practice a short, comfortable loop with feedback from a coach.",
+    "hobby": "race-walking"
+  },
+  {
+    "id": "radio-controlled-car-racing-challenge-build-a-cone-course-for-an-rc-car-race",
+    "title": "Build a cone course for an RC car race",
+    "description": "Arrange a few cones on a clear, level surface, run three timed laps, and see if you can beat your first smooth lap.",
+    "hobby": "radio-controlled-car-racing"
+  },
+  {
+    "id": "roller-derby-challenge-attend-a-beginner-roller-derby-skills-class",
+    "title": "Attend a beginner roller-derby skills class",
+    "description": "Join a beginner session with protective gear and an instructor, focusing on balance, stopping, and communicating with teammates.",
+    "hobby": "roller-derby"
+  },
+  {
+    "id": "rugby-league-football-challenge-practice-a-short-rugby-league-passing-chain",
+    "title": "Practice a short rugby-league passing chain",
+    "description": "With a partner and a soft ball in an open area, practice a few controlled passes while moving between two markers.",
+    "hobby": "rugby-league-football"
+  },
+  {
+    "id": "shooting-sport-challenge-compare-target-sport-disciplines-at-a-club-open-house",
+    "title": "Compare target-sport disciplines at a club open house",
+    "description": "Attend a public club orientation, learn which target disciplines are offered, and write down the safety rules shared by the instructors.",
+    "hobby": "shooting-sport"
+  },
+  {
+    "id": "sled-dog-racing-challenge-make-a-sled-dog-race-care-observation-journal",
+    "title": "Make a sled-dog race care observation journal",
+    "description": "Attend a public event as a spectator and note how the team prepares dogs for comfort, rest, and care before and after a run.",
+    "hobby": "sled-dog-racing"
+  },
+  {
+    "id": "speed-skating-challenge-try-a-beginner-speed-skating-lesson",
+    "title": "Try a beginner speed-skating lesson",
+    "description": "Book a supervised rink lesson and practice a short glide around the beginner area with protective gear and coach guidance.",
+    "hobby": "speed-skating"
+  },
+  {
+    "id": "tennis-polo-challenge-play-a-foam-ball-tennis-polo-mini-match",
+    "title": "Play a foam-ball tennis-polo mini match",
+    "description": "Set up a small marked court, use a soft foam ball and lightweight racquet, and try a relaxed passing game with a friend.",
+    "hobby": "tennis-polo"
+  },
+  {
+    "id": "tether-car-challenge-design-a-tether-car-paint-scheme",
+    "title": "Design a tether-car paint scheme",
+    "description": "Sketch an original color scheme for a model tether car and label the numbers and shapes that would make it easy to recognize.",
+    "hobby": "tether-car"
+  },
+  {
+    "id": "tour-skating-challenge-plan-a-guided-outdoor-skating-route",
+    "title": "Plan a guided outdoor-skating route",
+    "description": "Choose an organized beginner tour on a maintained route, check conditions with the guide, and note one landmark along the way.",
+    "hobby": "tour-skating"
+  },
+  {
+    "id": "trapshooting-challenge-attend-a-supervised-trapshooting-safety-introduction",
+    "title": "Attend a supervised trapshooting safety introduction",
+    "description": "Contact a certified range about a beginner orientation and follow its safety briefing and instructor directions throughout.",
+    "hobby": "trapshooting"
+  },
+  {
+    "id": "triathlon-challenge-complete-a-comfortable-mini-triathlon-sampler",
+    "title": "Complete a comfortable mini-triathlon sampler",
+    "description": "At suitable facilities, try a short easy swim, bike, and walk with rests between each, adjusting or skipping any part that does not feel right.",
+    "hobby": "triathlon"
+  },
+  {
+    "id": "meditation-challenge-try-a-three-minute-noticing-meditation",
+    "title": "Try a three-minute noticing meditation",
+    "description": "Sit comfortably, notice a few sounds and sensations for three minutes, and write one sentence about what you observed.",
+    "hobby": "meditation"
+  }
+]

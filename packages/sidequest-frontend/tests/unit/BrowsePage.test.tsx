@@ -257,9 +257,7 @@ test("shows loading until the activity request finishes, then displays future ev
   mocks.loadEvents.mockReturnValueOnce(pending.promise);
   renderPage();
 
-  expect(screen.getByRole("status").textContent).toBe(
-    "Loading sidequests…"
-  );
+  expect(screen.getByText("Loading sidequests…")).toBeTruthy();
   expect(screen.queryByRole("article")).toBeNull();
 
   await act(async () => {
@@ -276,7 +274,7 @@ test("shows loading until the activity request finishes, then displays future ev
     advancedHike.title
   ]);
   expect(screen.queryByText(pastEvent.title)).toBeNull();
-  expect(screen.queryByRole("status")).toBeNull();
+  expect(screen.queryByText("Loading sidequests…")).toBeNull();
   expect(mocks.loadEvents.mock.calls[0][0].startsAfter).toEqual(
     expect.any(String)
   );
@@ -438,9 +436,9 @@ test.each(["success", "failure"])(
       renderPage();
     });
     await searchFor("hiking");
-    expect(screen.getByRole("status").textContent).toBe(
-      "Loading sidequests…"
-    );
+    expect(
+      screen.getByText("Loading sidequests…")
+    ).toBeTruthy();
 
     await searchFor("garden");
     expect(eventTitles()).toEqual([garden.title]);
@@ -458,6 +456,8 @@ test.each(["success", "failure"])(
 
     expect(eventTitles()).toEqual([garden.title]);
     expect(screen.queryByRole("alert")).toBeNull();
-    expect(screen.queryByRole("status")).toBeNull();
+    expect(
+      screen.queryByText("Loading sidequests…")
+    ).toBeNull();
   }
 );

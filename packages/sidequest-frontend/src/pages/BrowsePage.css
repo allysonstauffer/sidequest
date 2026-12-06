@@ -1,0 +1,94 @@
+.app-shell .browse-hobby-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.app-shell .browse-filter-select {
+  display: grid;
+  width: min(100%, 360px);
+  gap: 6px;
+  color: #d8d8f6;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.app-shell .browse-filter-select select {
+  width: 100%;
+  min-height: 42px;
+  padding: 8px 12px;
+  border: 2px solid #c9b2df;
+  border-radius: 10px;
+  background: #24232b;
+  color: #ffffff;
+  font: inherit;
+}
+
+.app-shell .browse-random-button {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border: 1px solid #c9b2df;
+  border-radius: 10px;
+  background: #494850;
+  color: #d8d8f6;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.app-shell .browse-random-button:hover {
+  background: #5b5864;
+}
+
+.app-shell .browse-activity-count {
+  flex: 1 1 100%;
+  margin: 0;
+  color: rgba(216, 216, 246, 0.72);
+  font-size: 12px;
+}
+
+.app-shell .browse-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 28px 0;
+}
+
+.app-shell .browse-pagination button {
+  min-width: 42px;
+  min-height: 42px;
+  padding: 8px 12px;
+  border: 1px solid #c9b2df;
+  border-radius: 10px;
+  background: #24232b;
+  color: #d8d8f6;
+  font: inherit;
+  cursor: pointer;
+}
+
+.app-shell .browse-pagination button:hover:not(:disabled) {
+  background: #494850;
+}
+
+.app-shell .browse-pagination button[aria-current="page"] {
+  background: #c9b2df;
+  color: #24232b;
+  font-weight: 700;
+}
+
+.app-shell .browse-pagination button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.app-shell .browse-pagination button:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}

@@ -1,10 +1,7 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
 import { supabase } from "../lib/supabase";
-import {
-  addToGoogleCalendar,
-  requestGoogleCalendarToken
-} from "../lib/googleCalendar";
+import { appleCalendarFileUrl, googleCalendarEventUrl } from "../lib/googleCalendar";
 import Comments from "./Comments";
 import { useAuth } from "../auth/useAuth";
 import ManageEditors from "./ManageEditors";
@@ -143,13 +140,6 @@ export default function SidequestEvents({
   const [rsvpInProgress, setRsvpInProgress] = useState<
     string | null
   >(null);
-
-  const [calendarInProgress, setCalendarInProgress] = useState<
-    string | null
-  >(null);
-  const [calendarAddedIds, setCalendarAddedIds] = useState<
-    Set<string>
-  >(new Set());
 
   useEffect(() => {
     const timeout = window.setTimeout(
@@ -413,7 +403,7 @@ export default function SidequestEvents({
   }
 
   async function toggleRsvp(sidequestId: string) {
-    if (rsvpInProgress || calendarInProgress) return;
+    if (rsvpInProgress) return;
 
     const cancelling = rsvpIds.has(sidequestId);
     setRsvpInProgress(sidequestId);
@@ -460,33 +450,6 @@ export default function SidequestEvents({
       );
     } finally {
       setRsvpInProgress(null);
-    }
-  }
-
-  async function handleAddToCalendar(event: SidequestEvent) {
-    if (
-      calendarInProgress ||
-      rsvpInProgress ||
-      !rsvpIds.has(event.id) ||
-      calendarAddedIds.has(event.id)
-    )
-      return;
-    setCalendarInProgress(event.id);
-    setNotice("");
-    try {
-      // Request the popup from this explicit click, before awaiting any network work.
-      const token = await requestGoogleCalendarToken();
-      await addToGoogleCalendar(event, token);
-      setCalendarAddedIds((current) =>
-        new Set(current).add(event.id)
-      );
-      setNotice("Added to Google Calendar.");
-    } catch (error) {
-      setNotice(
-        `Your RSVP is still saved. ${error instanceof Error ? error.message : "Google Calendar was unavailable."} Please try Add to calendar again.`
-      );
-    } finally {
-      setCalendarInProgress(null);
     }
   }
 
@@ -1173,10 +1136,7 @@ export default function SidequestEvents({
                 <div className="sidequest-rsvp-actions">
                   <button
                     type="button"
-                    disabled={
-                      rsvpInProgress !== null ||
-                      calendarInProgress !== null
-                    }
+                    disabled={rsvpInProgress !== null}
                     onClick={() =>
                       void toggleRsvp(event.id)
                     }>
@@ -1188,22 +1148,23 @@ export default function SidequestEvents({
                   </button>
 
                   {rsvpIds.has(event.id) ? (
-                    <button
-                      type="button"
-                      disabled={
-                        calendarInProgress !== null ||
-                        rsvpInProgress !== null ||
-                        calendarAddedIds.has(event.id)
-                      }
-                      onClick={() =>
-                        void handleAddToCalendar(event)
-                      }>
-                      {calendarInProgress === event.id
-                        ? "Adding…"
-                        : calendarAddedIds.has(event.id)
-                          ? "Added to calendar"
-                          : "Add to calendar"}
-                    </button>
+                    <>
+                      <a
+                        className="sidequest-calendar-link"
+                        href={googleCalendarEventUrl(event)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="Review event in Google Calendar (opens in a new tab)">
+                        Google Calendar
+                      </a>
+                      <a
+                        className="sidequest-calendar-link"
+                        href={appleCalendarFileUrl(event)}
+                        download={`sidequest-${event.id}.ics`}
+                        aria-label="Download event for Apple Calendar">
+                        Apple Calendar (.ics)
+                      </a>
+                    </>
                   ) : null}
                 </div>
               ) : null}

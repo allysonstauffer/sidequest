@@ -586,8 +586,11 @@ function ProjectFeedContent({
                 {(followedById || forYouId) && project.community_id && (
                   <p className="project-community-label">
                     Community:{" "}
-                    {project.community?.name ??
-                      "Community unavailable"}
+                    {project.community ? (
+                      <Link to={`/community/${project.community.id}`}>
+                        {project.community.name}
+                      </Link>
+                    ) : "Community unavailable"}
                   </p>
                 )}
                 {project.hobby && (

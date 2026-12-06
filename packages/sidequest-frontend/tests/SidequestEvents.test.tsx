@@ -93,9 +93,11 @@ function renderEvents(
       };
     }
     if (
-      table === "creator_profiles" ||
-      table === "sidequest_cohosts" ||
-      table === "edit_access_grants"
+      [
+        "creator_profiles",
+        "sidequest_cohosts",
+        "edit_access_grants"
+      ].includes(table)
     )
       return queryResult([]);
     throw new Error(`Unexpected table: ${table}`);
@@ -118,42 +120,9 @@ function renderEvents(
   );
 }
 
-type TokenResponse = {
-  access_token?: string;
-  scope?: string;
-  error?: string;
-};
-type TokenOptions = {
-  callback: (response: TokenResponse) => void;
-  error_callback: (error: { type: string }) => void;
-};
-
-function stubGoogle(
-  response: TokenResponse = {
-    access_token: "fake-token",
-    scope: "https://www.googleapis.com/auth/calendar.events"
-  }
-) {
-  const requestAccessToken = vi.fn();
-  const initTokenClient = vi.fn((options: TokenOptions) => ({
-    requestAccessToken: () => {
-      requestAccessToken();
-      options.callback(response);
-    }
-  }));
-  vi.stubEnv("VITE_GOOGLE_OAUTH_ID", "fake-client-id");
-  vi.stubGlobal("google", {
-    accounts: { oauth2: { initTokenClient } }
-  });
-  const calendarFetch = vi.fn().mockResolvedValue({ ok: true });
-  vi.stubGlobal("fetch", calendarFetch);
-  return { initTokenClient, requestAccessToken, calendarFetch };
-}
-
 afterEach(() => {
   cleanup();
   vi.unstubAllGlobals();
-  vi.unstubAllEnvs();
   vi.resetAllMocks();
 });
 
@@ -169,6 +138,11 @@ test("a cancelled sidequest detail stays visible without RSVP, calendar, or edit
   expect(
     screen.queryByRole("button", {
       name: /RSVP|Add to calendar|Actions for/
+    })
+  ).toBeNull();
+  expect(
+    screen.queryByRole("link", {
+      name: /Google Calendar|Apple Calendar/
     })
   ).toBeNull();
   expect(screen.queryByRole("searchbox")).toBeNull();
@@ -247,235 +221,73 @@ test("failed cancellation keeps the sidequest available and allows retry", async
   ).toBe(false);
 });
 
-test("RSVP saves attendance without starting Google Calendar authorization", async () => {
-  const { initTokenClient, calendarFetch } = stubGoogle();
+test("RSVP offers a calendar review link without requesting Calendar access", async () => {
+  const fetch = vi.fn();
+  vi.stubGlobal("fetch", fetch);
   renderEvents();
-  const rsvp = await screen.findByRole("button", {
-    name: "RSVP"
-  });
   expect(
-    screen.queryByRole("button", { name: "Add to calendar" })
+    screen.queryByRole("link", {
+      name: /Review event in Google Calendar/
+    })
   ).toBeNull();
-  fireEvent.click(rsvp);
-  await waitFor(() => {
-    expect(
-      screen
-        .getByRole("button", { name: "Cancel RSVP" })
-        .hasAttribute("disabled")
-    ).toBe(false);
+
+  fireEvent.click(
+    await screen.findByRole("button", { name: "RSVP" })
+  );
+  const link = await screen.findByRole("link", {
+    name: /Review event in Google Calendar/
   });
-  expect(mocks.insertRsvp).toHaveBeenCalledTimes(1);
+  const url = new URL(link.getAttribute("href")!);
+  expect(url.origin).toBe("https://calendar.google.com");
+  expect(url.searchParams.get("action")).toBe("TEMPLATE");
+  expect(url.searchParams.get("text")).toBe(event.title);
+  expect(url.searchParams.get("dates")).toBe(
+    "20991201T100000Z/20991201T120000Z"
+  );
+  expect(link.getAttribute("target")).toBe("_blank");
+  const appleLink = screen.getByRole("link", {
+    name: "Download event for Apple Calendar"
+  });
+  expect(appleLink.getAttribute("download")).toBe(
+    "sidequest-event-1.ics"
+  );
+  expect(appleLink.getAttribute("href")).toMatch(
+    /^data:text\/calendar;charset=utf-8,/
+  );
   expect(mocks.insertRsvp).toHaveBeenCalledWith({
     sidequest_id: event.id,
     attendee_id: "user-1"
   });
-  expect(initTokenClient).not.toHaveBeenCalled();
-  expect(calendarFetch).not.toHaveBeenCalled();
-  expect(
-    screen.getByRole("button", { name: "Add to calendar" })
-  ).toBeTruthy();
+  expect(fetch).not.toHaveBeenCalled();
 });
 
-test("a user with a saved RSVP can choose Add to calendar", async () => {
+test("a saved RSVP has a calendar link, and cancellation removes it", async () => {
   renderEvents(true);
-  await screen.findByRole("button", { name: "Cancel RSVP" });
-  expect(
-    screen
-      .getByRole("button", { name: "Add to calendar" })
-      .hasAttribute("disabled")
-  ).toBe(false);
-  expect(
-    screen.getByRole("button", { name: "Comments" })
-  ).toBeTruthy();
-});
-
-test("only an explicit calendar click authorizes Google and sends the event details", async () => {
-  const { initTokenClient, requestAccessToken, calendarFetch } =
-    stubGoogle();
-  renderEvents(true);
-  const button = await screen.findByRole("button", {
-    name: "Add to calendar"
+  await screen.findByRole("link", {
+    name: /Review event in Google Calendar/
   });
-  expect(initTokenClient).not.toHaveBeenCalled();
-  expect(calendarFetch).not.toHaveBeenCalled();
-
-  fireEvent.click(button);
-
-  await waitFor(() =>
-    expect(calendarFetch).toHaveBeenCalledTimes(1)
-  );
-  expect(initTokenClient).toHaveBeenCalledTimes(1);
-  expect(requestAccessToken).toHaveBeenCalledTimes(1);
-  expect(calendarFetch).toHaveBeenCalledWith(
-    "https://www.googleapis.com/calendar/v3/calendars/primary/events",
-    {
-      method: "POST",
-      headers: {
-        Authorization: "Bearer fake-token",
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({
-        summary: event.title,
-        description: event.description,
-        location: event.location,
-        start: { dateTime: event.starts_at },
-        end: { dateTime: event.ends_at }
-      })
-    }
-  );
-  expect(await screen.findByRole("alert")).toHaveProperty(
-    "textContent",
-    "Added to Google Calendar."
-  );
-  expect(mocks.insertRsvp).not.toHaveBeenCalled();
-  expect(mocks.deleteRsvp).not.toHaveBeenCalled();
-});
-
-test.each(["HTTP error", "network error"])(
-  "%s leaves attendance saved and allows a successful calendar retry",
-  async (failure) => {
-    const { calendarFetch, requestAccessToken } = stubGoogle();
-    if (failure === "HTTP error") {
-      calendarFetch.mockResolvedValueOnce({ ok: false });
-    } else {
-      calendarFetch.mockRejectedValueOnce(
-        new TypeError("Failed to fetch")
-      );
-    }
-    renderEvents(true);
-    fireEvent.click(
-      await screen.findByRole("button", {
-        name: "Add to calendar"
-      })
-    );
-
-    await waitFor(() =>
-      expect(screen.getByRole("alert").textContent).toMatch(
-        /RSVP is still saved.*try.*again/i
-      )
-    );
-    expect(
-      screen.getByRole("button", { name: "Cancel RSVP" })
-    ).toBeTruthy();
-    const retry = screen.getByRole("button", {
-      name: "Add to calendar"
-    });
-    expect(retry.hasAttribute("disabled")).toBe(false);
-    fireEvent.click(retry);
-
-    await waitFor(() =>
-      expect(screen.getByRole("alert").textContent).toBe(
-        "Added to Google Calendar."
-      )
-    );
-    expect(calendarFetch).toHaveBeenCalledTimes(2);
-    expect(requestAccessToken).toHaveBeenCalledTimes(2);
-    expect(mocks.insertRsvp).not.toHaveBeenCalled();
-    expect(mocks.deleteRsvp).not.toHaveBeenCalled();
-  }
-);
-
-test("declining Google access preserves the RSVP and allows another authorization attempt", async () => {
-  const response: TokenResponse = { error: "access_denied" };
-  const { calendarFetch, requestAccessToken } =
-    stubGoogle(response);
-  renderEvents(true);
+  await screen.findByRole("link", {
+    name: "Download event for Apple Calendar"
+  });
   fireEvent.click(
-    await screen.findByRole("button", {
-      name: "Add to calendar"
-    })
-  );
-
-  await waitFor(() =>
-    expect(screen.getByRole("alert").textContent).toMatch(
-      /RSVP is still saved.*access was not granted/i
-    )
-  );
-  expect(calendarFetch).not.toHaveBeenCalled();
-  expect(
     screen.getByRole("button", { name: "Cancel RSVP" })
-  ).toBeTruthy();
-
-  delete response.error;
-  response.access_token = "fake-token";
-  response.scope =
-    "https://www.googleapis.com/auth/calendar.events";
-  fireEvent.click(
-    screen.getByRole("button", { name: "Add to calendar" })
   );
   await waitFor(() =>
-    expect(screen.getByRole("alert").textContent).toBe(
-      "Added to Google Calendar."
-    )
-  );
-  expect(requestAccessToken).toHaveBeenCalledTimes(2);
-  expect(calendarFetch).toHaveBeenCalledTimes(1);
-  expect(mocks.insertRsvp).not.toHaveBeenCalled();
-  expect(mocks.deleteRsvp).not.toHaveBeenCalled();
-});
-
-test("pending calendar creation blocks duplicate additions and RSVP cancellation", async () => {
-  const { calendarFetch, requestAccessToken } = stubGoogle();
-  let finish!: (response: { ok: boolean }) => void;
-  calendarFetch.mockReturnValueOnce(
-    new Promise<{ ok: boolean }>((resolve) => {
-      finish = resolve;
-    })
-  );
-  renderEvents(true);
-  const button = await screen.findByRole("button", {
-    name: "Add to calendar"
-  });
-  fireEvent.click(button);
-  await waitFor(() =>
-    expect(calendarFetch).toHaveBeenCalledTimes(1)
-  );
-
-  try {
     expect(
-      screen
-        .getByRole("button", { name: "Adding…" })
-        .hasAttribute("disabled")
-    ).toBe(true);
-    const cancel = screen.getByRole("button", {
-      name: "Cancel RSVP"
-    });
-    expect(cancel.hasAttribute("disabled")).toBe(true);
-    fireEvent.click(button);
-    fireEvent.click(cancel);
-    expect(calendarFetch).toHaveBeenCalledTimes(1);
-    expect(requestAccessToken).toHaveBeenCalledTimes(1);
-    expect(mocks.deleteRsvp).not.toHaveBeenCalled();
-  } finally {
-    await act(async () => finish({ ok: true }));
-  }
-});
-
-test("a successful addition cannot be submitted again in the current view", async () => {
-  const { calendarFetch, requestAccessToken } = stubGoogle();
-  renderEvents(true);
-  fireEvent.click(
-    await screen.findByRole("button", {
-      name: "Add to calendar"
+      screen.queryByRole("link", {
+        name: /Review event in Google Calendar/
+      })
+    ).toBeNull()
+  );
+  expect(
+    screen.queryByRole("link", {
+      name: "Download event for Apple Calendar"
     })
-  );
-  await waitFor(() =>
-    expect(screen.getByRole("alert").textContent).toBe(
-      "Added to Google Calendar."
-    )
-  );
-
-  const added = screen.getByRole("button", {
-    name: "Added to calendar"
-  });
-  expect(added.hasAttribute("disabled")).toBe(true);
-  fireEvent.click(added);
-  expect(calendarFetch).toHaveBeenCalledTimes(1);
-  expect(requestAccessToken).toHaveBeenCalledTimes(1);
+  ).toBeNull();
+  expect(mocks.deleteRsvp).toHaveBeenCalledTimes(1);
 });
 
-test("a failed RSVP never offers calendar addition or requests Google access", async () => {
-  const { initTokenClient, calendarFetch } = stubGoogle();
+test("failed RSVP does not offer a calendar link", async () => {
   renderEvents();
   mocks.insertRsvp.mockResolvedValueOnce({
     error: { message: "RSVP could not be saved." }
@@ -483,126 +295,15 @@ test("a failed RSVP never offers calendar addition or requests Google access", a
   fireEvent.click(
     await screen.findByRole("button", { name: "RSVP" })
   );
-  await waitFor(() =>
-    expect(screen.getByRole("alert").textContent).toBe(
-      "RSVP could not be saved."
-    )
-  );
-
+  await screen.findByText("RSVP could not be saved.");
   expect(
-    screen
-      .getByRole("button", { name: "RSVP" })
-      .hasAttribute("disabled")
-  ).toBe(false);
-  expect(
-    screen.queryByRole("button", { name: "Add to calendar" })
+    screen.queryByRole("link", {
+      name: /Review event in Google Calendar/
+    })
   ).toBeNull();
-  expect(initTokenClient).not.toHaveBeenCalled();
-  expect(calendarFetch).not.toHaveBeenCalled();
-});
-
-test("cancelling an RSVP removes the calendar action without contacting Google", async () => {
-  const { initTokenClient, calendarFetch } = stubGoogle();
-  renderEvents(true);
-  fireEvent.click(
-    await screen.findByRole("button", { name: "Cancel RSVP" })
-  );
-  await screen.findByRole("button", { name: "RSVP" });
-
-  expect(mocks.deleteRsvp).toHaveBeenCalledTimes(1);
   expect(
-    screen.queryByRole("button", { name: "Add to calendar" })
+    screen.queryByRole("link", {
+      name: "Download event for Apple Calendar"
+    })
   ).toBeNull();
-  expect(initTokenClient).not.toHaveBeenCalled();
-  expect(calendarFetch).not.toHaveBeenCalled();
-});
-
-test.each([
-  ["unconfigured client", "Google Calendar is not configured."],
-  ["missing script", "Google Calendar sign-in did not load."],
-  ["closed popup", "Google Calendar sign-in was closed."],
-  ["missing scope", "Google Calendar access was not granted."]
-])(
-  "%s preserves attendance and leaves calendar addition available",
-  async (failure, message) => {
-    const { initTokenClient, calendarFetch } = stubGoogle(
-      failure === "missing scope"
-        ? { access_token: "fake-token", scope: "openid" }
-        : undefined
-    );
-    if (failure === "unconfigured client")
-      vi.stubEnv("VITE_GOOGLE_OAUTH_ID", "");
-    if (failure === "missing script")
-      vi.stubGlobal("google", undefined);
-    if (failure === "closed popup") {
-      initTokenClient.mockImplementation(
-        (options: TokenOptions) => ({
-          requestAccessToken: () =>
-            options.error_callback({ type: "popup_closed" })
-        })
-      );
-    }
-    renderEvents(true);
-    fireEvent.click(
-      await screen.findByRole("button", {
-        name: "Add to calendar"
-      })
-    );
-    await waitFor(() =>
-      expect(screen.getByRole("alert").textContent).toContain(
-        message
-      )
-    );
-
-    expect(screen.getByRole("alert").textContent).toMatch(
-      /RSVP is still saved.*try.*again/i
-    );
-    expect(
-      screen.getByRole("button", { name: "Cancel RSVP" })
-    ).toBeTruthy();
-    expect(
-      screen
-        .getByRole("button", { name: "Add to calendar" })
-        .hasAttribute("disabled")
-    ).toBe(false);
-    expect(calendarFetch).not.toHaveBeenCalled();
-    expect(mocks.insertRsvp).not.toHaveBeenCalled();
-    expect(mocks.deleteRsvp).not.toHaveBeenCalled();
-  }
-);
-
-test("waiting for Google authorization blocks repeated clicks before any calendar request", async () => {
-  const { initTokenClient, requestAccessToken, calendarFetch } =
-    stubGoogle();
-  let complete!: TokenOptions["callback"];
-  initTokenClient.mockImplementation(
-    (options: TokenOptions) => {
-      complete = options.callback;
-      return { requestAccessToken };
-    }
-  );
-  renderEvents(true);
-  const button = await screen.findByRole("button", {
-    name: "Add to calendar"
-  });
-  fireEvent.click(button);
-  try {
-    expect(
-      screen
-        .getByRole("button", { name: "Adding…" })
-        .hasAttribute("disabled")
-    ).toBe(true);
-    fireEvent.click(button);
-    expect(initTokenClient).toHaveBeenCalledTimes(1);
-    expect(requestAccessToken).toHaveBeenCalledTimes(1);
-    expect(calendarFetch).not.toHaveBeenCalled();
-  } finally {
-    await act(async () =>
-      complete({
-        access_token: "fake-token",
-        scope: "https://www.googleapis.com/auth/calendar.events"
-      })
-    );
-  }
-  expect(calendarFetch).toHaveBeenCalledTimes(1);
 });

@@ -20,6 +20,7 @@ import SharePage from "./pages/SharePage";
 import BrowsePage from "./pages/BrowsePage";
 import SidequestDetailsPage from "./pages/SidequestDetailsPage";
 import CommunityPage from "./pages/CommunityPage";
+import CommunitySpacePage from "./pages/CommunitySpacePage";
 import "./App.css";
 import RequireAuth from "./components/RequireAuth";
 import ForgotPasswordPage from "./pages/ForgotPasswordPage";
@@ -37,6 +38,7 @@ function App() {
   return (
     <BrowserRouter>
       <Routes>
+        <Route path="/community/:communityId" element={<CommunitySpacePage />} />
         <Route element={<SiteLayout />}>
           <Route index element={<LandingPage />} />
           <Route path="login" element={<LoginPage />} />

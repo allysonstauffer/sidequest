@@ -199,6 +199,24 @@
   font-size: 20px;
 }
 
+.app-shell .community-card .community-view-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 8px 14px;
+  border: 1px solid var(--card-ink);
+  border-radius: 9px;
+  color: var(--card-ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.app-shell .community-card .community-view-link:hover,
+.app-shell .community-card .community-view-link:focus-visible {
+  background: var(--card-ink);
+  color: var(--card-bg);
+}
+
 .community-card .community-creator-link {
   color: var(--card-muted);
   font-size: 13px;
