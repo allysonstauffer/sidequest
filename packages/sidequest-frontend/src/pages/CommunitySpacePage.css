@@ -1,5 +1,7 @@
-.community-space {
-  max-width: 980px;
+.app-shell .page-shell.community-space {
+  width: 100%;
+  max-width: 1100px;
+  margin-inline: auto;
 }
 
 .community-space-back {
@@ -11,7 +13,8 @@
 
 .community-space-hero {
   display: flex;
-  align-items: flex-end;
+  flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
   gap: 24px;
   padding: 32px;
@@ -19,6 +22,12 @@
   border-radius: 18px;
   background: linear-gradient(135deg, #392846, #262331);
   color: #f6f0fb;
+  container-type: inline-size;
+}
+
+.community-space-hero > div {
+  flex: 1 1 360px;
+  min-width: 0;
 }
 
 .community-space-hero .eyebrow {
@@ -29,8 +38,9 @@
 
 .community-space-hero h1 {
   margin: 0 0 10px;
-  font-size: clamp(30px, 4vw, 48px);
+  font-size: clamp(30px, 5cqw, 48px);
   line-height: 1.1;
+  overflow-wrap: anywhere;
 }
 
 .community-space-hero p:not(.eyebrow) {
@@ -47,7 +57,7 @@
 
 .community-space-hero .primary-button,
 .community-space-hero .secondary-button {
-  flex: none;
+  flex: 0 1 auto;
   text-decoration: none;
 }
 
@@ -63,7 +73,10 @@
   border-bottom: 1px solid #62536a;
 }
 
-.app-shell .community-space-tabs button {
+.app-shell .community-space-tabs button:not([class]) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
   padding: 12px 18px;
   border: 0;
   border-bottom: 3px solid transparent;
@@ -74,7 +87,7 @@
   cursor: pointer;
 }
 
-.app-shell .community-space-tabs button[aria-pressed="true"] {
+.app-shell .community-space-tabs button:not([class])[aria-pressed="true"] {
   border-bottom-color: #eac27e;
   color: #fff;
 }
@@ -96,6 +109,7 @@
 
 .community-space-composer {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 10px;
   margin: 0 0 24px;
   padding: 18px;
@@ -110,6 +124,7 @@
 
 .app-shell .community-space-composer textarea {
   width: 100%;
+  min-width: 0;
   padding: 12px;
   border: 1px solid #9b83ae;
   border-radius: 9px;
@@ -120,9 +135,24 @@
 }
 
 .app-shell .community-space-composer input[type="file"] {
+  width: 100%;
+  min-width: 0;
   max-width: 100%;
   color: #e9e2f1;
   font: inherit;
+}
+
+.app-shell .community-space-composer input[type="file"]::file-selector-button {
+  margin-right: 12px;
+  padding: 8px 12px;
+  border: 1px solid #c9b2df;
+  border-radius: 9px;
+  background: #494050;
+  color: #f6f0fb;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
 }
 
 .community-space-file-name {
@@ -139,7 +169,7 @@
   object-fit: contain;
 }
 
-.app-shell .community-space-composer button {
+.app-shell .community-space-composer button:not([class]) {
   justify-self: end;
   min-height: 40px;
   padding: 8px 16px;
@@ -151,7 +181,7 @@
   cursor: pointer;
 }
 
-.app-shell .community-space-composer button:disabled {
+.app-shell .community-space-composer button:not([class]):disabled {
   opacity: 0.55;
   cursor: not-allowed;
 }
@@ -250,21 +280,19 @@
 
 @media (max-width: 640px) {
   .community-space-hero {
-    display: block;
     padding: 22px;
   }
 
   .community-space-hero .primary-button,
   .community-space-hero .secondary-button {
-    display: inline-block;
-    margin-top: 18px;
+    width: 100%;
   }
 
   .community-space-tabs {
     overflow-x: auto;
   }
 
-  .app-shell .community-space-tabs button {
+  .app-shell .community-space-tabs button:not([class]) {
     white-space: nowrap;
   }
 }
