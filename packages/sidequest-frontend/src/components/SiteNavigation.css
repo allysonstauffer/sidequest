@@ -81,10 +81,10 @@
 .shared-navigation .messages-link > .unread-messages-badge {
   position: static;
   box-shadow: none;
-  background: var(--sq-spark);
-  color: var(--sq-spark-ink);
+  line-height: inherit;
 }
 
+.shared-navigation .messages-link > .unread-messages-badge,
 .shared-notification-count {
   display: inline-flex;
   justify-content: center;
