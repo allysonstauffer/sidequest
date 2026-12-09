@@ -457,6 +457,11 @@ The existing foreign keys from `user_hobbies`, `projects`,
 `communities`, and `sidequests` remain unchanged. No separate
 `hobbies` table is created.
 
+Apply [`202612080001_merge_hikinh_hobby.sql`](../../supabase/migrations/202612080001_merge_hikinh_hobby.sql)
+to replace the misspelled `hikinh` category with Hiking in saved
+preferences, projects, sidequests, and communities. An existing
+Hiking preference takes precedence over a duplicate misspelling.
+
 Existing grants and RLS policies are preserved. The schema
 export does not include them: authenticated users must already
 be able to read the catalogue rows and read/write their own
