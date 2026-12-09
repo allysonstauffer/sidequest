@@ -269,6 +269,10 @@
   color: var(--community-ink);
 }
 
+.landing-shell .sample-community-card .sample-community-body h4 a:any-link {
+  color: var(--community-ink);
+}
+
 .landing-shell .sample-community-card .interest-tag,
 .landing-shell .sample-community-card .join-community-button:not(:disabled) {
   border-color: var(--community-ink);

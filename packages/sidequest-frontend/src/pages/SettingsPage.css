@@ -113,3 +113,19 @@
   border-radius: 10px;
   background: #ffffff;
 }
+
+.app-shell .settings-authenticators {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.app-shell .settings-authenticators li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}

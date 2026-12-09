@@ -1,6 +1,7 @@
 import io
 import logging
 import os
+import secrets
 from pathlib import Path
 from urllib.parse import unquote, urlparse
 from uuid import UUID, uuid4
@@ -12,11 +13,28 @@ from fastapi.middleware.cors import CORSMiddleware
 from PIL import Image, ImageOps, UnidentifiedImageError
 from supabase import AuthApiError, ClientOptions, PostgrestAPIError, create_client
 from pydantic import BaseModel, Field
-from notification_emails import notification_email_lifespan
+from notification_emails import notification_email_lifespan, process_notification_jobs
 
 load_dotenv(Path(__file__).with_name(".env"))
 
 app = FastAPI(lifespan=notification_email_lifespan)
+
+
+@app.get("/api/cron/notifications")
+@app.post("/api/cron/notifications")
+def notification_jobs(authorization: str | None = Header(default=None)):
+    expected = os.getenv("CRON_SECRET", "")
+    if not expected:
+        raise HTTPException(503, "Notification scheduling is not configured.")
+    if not authorization or not secrets.compare_digest(authorization, f"Bearer {expected}"):
+        raise HTTPException(401, "Unauthorized scheduler request.")
+    try:
+        return process_notification_jobs()
+    except Exception as exc:
+        logging.error("Notification processing failed (%s).", type(exc).__name__)
+        raise HTTPException(503, "Notification processing is unavailable. Please retry.") from exc
+
+
 frontend_origins = [
     origin.strip()
     for origin in os.getenv("SIDEQUEST_FRONTEND_ORIGINS", "").split(",")

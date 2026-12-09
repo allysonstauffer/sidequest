@@ -15,6 +15,7 @@
     "test:unit": "npm run test:node && vitest run tests/unit",
     "test:node": "node --experimental-strip-types --test tests/*.test.ts src/utils/*.test.mjs",
     "test:unit:calendar": "vitest run tests/unit/googleCalendar.test.ts",
+    "test:unit:critical": "vitest run tests/unit/RequireAuth.test.tsx tests/unit/RequireOnboarding.test.tsx tests/unit/ManageEditors.test.tsx",
     "test:unit:te7": "vitest run tests/unit/communityValidation.test.ts tests/unit/recommendActivities.test.ts"
   },
   "dependencies": {

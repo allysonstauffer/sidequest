@@ -1,7 +1,10 @@
 // @vitest-environment node
 
 import { describe, expect, test } from "vitest";
-import { validateCommunityDraft } from "../../src/utils/communityValidation";
+import {
+  createHobbyCategoryId,
+  validateCommunityDraft
+} from "../../src/utils/communityValidation";
 
 const draft = {
   name: "Weekend Sketchers",
@@ -11,6 +14,24 @@ const draft = {
 const categoryIds = ["drawing", "gardening"];
 
 describe("unit: validateCommunityDraft", () => {
+  test.each(["", " \t\n "])(
+    "rejects a blank community name (%j)",
+    (name) => {
+      expect(
+        validateCommunityDraft({ ...draft, name }, categoryIds)
+      ).toBe("Community name must be 1 to 100 characters.");
+    }
+  );
+
+  test("allows an empty optional description", () => {
+    expect(
+      validateCommunityDraft(
+        { ...draft, description: "" },
+        categoryIds
+      )
+    ).toBeNull();
+  });
+
   test("accepts a 100-character trimmed name but rejects 101 characters", () => {
     expect(
       validateCommunityDraft(
@@ -53,5 +74,33 @@ describe("unit: validateCommunityDraft", () => {
     expect(
       validateCommunityDraft(customDraft, categoryIds)
     ).toBe("Choose an available hobby category.");
+  });
+});
+
+describe("unit: createHobbyCategoryId", () => {
+  test.each([
+    ["Rock Climbing!", "rock-climbing"],
+    ["  Rock   &   Climbing  ", "rock-climbing"],
+    ["Café Créatif", "cafe-creatif"],
+    ["---Photography---", "photography"],
+    ["", ""],
+    [" !@#$ ", ""]
+  ])("normalizes %j to %j", (name, expected) => {
+    expect(createHobbyCategoryId(name)).toBe(expected);
+  });
+
+  test("keeps an ID of exactly 60 characters and truncates longer names", () => {
+    expect(createHobbyCategoryId("a".repeat(60))).toBe(
+      "a".repeat(60)
+    );
+    expect(createHobbyCategoryId("a".repeat(61))).toBe(
+      "a".repeat(60)
+    );
+  });
+
+  test("removes a separator left at the truncation boundary", () => {
+    expect(
+      createHobbyCategoryId(`${"a".repeat(59)} climbing`)
+    ).toBe("a".repeat(59));
   });
 });

@@ -2,6 +2,7 @@
 
 import { afterAll, afterEach, beforeAll, expect, test, vi } from "vitest";
 import {
+  act,
   cleanup,
   fireEvent,
   render,
@@ -52,6 +53,9 @@ function queryResult(data: unknown[]) {
     gt() {
       return this;
     },
+    is() {
+      return this;
+    },
     order() {
       return this;
     },
@@ -68,11 +72,19 @@ function queryResult(data: unknown[]) {
   };
 }
 
-function renderEvents(rsvped = false, viewerId = "user-1") {
+function renderEvents(
+  rsvped = false,
+  options: {
+    row?: typeof event & { cancelled_at?: string | null };
+    sidequestId?: string;
+    viewerId?: string;
+  } = {}
+) {
+  const row = options.row ?? event;
   mocks.insertRsvp.mockResolvedValue({ error: null });
   mocks.deleteRsvp.mockReturnValue(queryResult([]));
   mocks.from.mockImplementation((table: string) => {
-    if (table === "sidequests") return queryResult([event]);
+    if (table === "sidequests") return queryResult([row]);
     if (table === "sidequest_rsvps") {
       return {
         ...queryResult(
@@ -101,8 +113,9 @@ function renderEvents(rsvped = false, viewerId = "user-1") {
       }}>
       <MemoryRouter>
         <SidequestEvents
-          viewerId={viewerId}
+          viewerId={options.viewerId ?? "user-1"}
           title="Upcoming sidequests"
+          sidequestId={options.sidequestId}
         />
       </MemoryRouter>
     </AuthContext.Provider>
@@ -126,6 +139,101 @@ afterEach(() => {
   cleanup();
   vi.unstubAllGlobals();
   vi.resetAllMocks();
+});
+
+test("a cancelled sidequest detail stays visible without RSVP, calendar, or editing actions", async () => {
+  renderEvents(true, {
+    row: { ...event, cancelled_at: "2026-12-02T12:00:00Z" },
+    sidequestId: event.id
+  });
+  await screen.findByText("This sidequest has been cancelled.");
+  expect(
+    screen.getByRole("heading", { name: event.title })
+  ).toBeTruthy();
+  expect(
+    screen.queryByRole("button", {
+      name: /RSVP|Add to calendar|Actions for/
+    })
+  ).toBeNull();
+  expect(
+    screen.queryByRole("link", {
+      name: /Google Calendar|Apple Calendar/
+    })
+  ).toBeNull();
+  expect(screen.queryByRole("searchbox")).toBeNull();
+});
+
+test("the primary host confirms cancellation once and the details reflect the saved state", async () => {
+  const row = {
+    ...event,
+    host_id: "user-1",
+    cancelled_at: null as string | null
+  };
+  renderEvents(false, { row, sidequestId: event.id });
+  let finish!: (value: unknown) => void;
+  mocks.rpc.mockReturnValueOnce(
+    new Promise((resolve) => {
+      finish = resolve;
+    })
+  );
+  fireEvent.click(
+    await screen.findByRole("button", {
+      name: `Actions for ${event.title}`
+    })
+  );
+  fireEvent.click(
+    screen.getByRole("button", { name: "Cancel sidequest" })
+  );
+  expect(mocks.rpc).not.toHaveBeenCalled();
+  expect(screen.getByRole("alertdialog")).toBeTruthy();
+  const confirm = screen.getByRole("button", {
+    name: "Confirm cancellation"
+  });
+  fireEvent.click(confirm);
+  fireEvent.click(confirm);
+  expect(mocks.rpc).toHaveBeenCalledTimes(1);
+  expect(mocks.rpc).toHaveBeenCalledWith("cancel_sidequest", {
+    p_sidequest_id: event.id
+  });
+  await act(async () => {
+    row.cancelled_at = "2026-12-02T12:00:00Z";
+    finish({ data: row, error: null });
+  });
+  await screen.findByText("This sidequest has been cancelled.");
+  expect(screen.queryByRole("alertdialog")).toBeNull();
+});
+
+test("failed cancellation keeps the sidequest available and allows retry", async () => {
+  renderEvents(false, {
+    row: { ...event, host_id: "user-1" },
+    sidequestId: event.id
+  });
+  mocks.rpc.mockResolvedValue({
+    data: null,
+    error: new Error("Denied")
+  });
+  fireEvent.click(
+    await screen.findByRole("button", {
+      name: `Actions for ${event.title}`
+    })
+  );
+  fireEvent.click(
+    screen.getByRole("button", { name: "Cancel sidequest" })
+  );
+  fireEvent.click(
+    screen.getByRole("button", { name: "Confirm cancellation" })
+  );
+  await screen.findByText(
+    "Could not cancel this sidequest. Please try again."
+  );
+  expect(
+    screen.queryByText("This sidequest has been cancelled.")
+  ).toBeNull();
+  expect(
+    screen
+      .getByRole("button", { name: "Confirm cancellation" })
+      .hasAttribute("disabled")
+  ).toBe(false);
 });
 
 test("RSVP offers a calendar review link without requesting Calendar access", async () => {
@@ -155,8 +263,12 @@ test("RSVP offers a calendar review link without requesting Calendar access", as
   const appleLink = screen.getByRole("link", {
     name: "Download event for Apple Calendar"
   });
-  expect(appleLink.getAttribute("download")).toBe("sidequest-event-1.ics");
-  expect(appleLink.getAttribute("href")).toMatch(/^data:text\/calendar;charset=utf-8,/);
+  expect(appleLink.getAttribute("download")).toBe(
+    "sidequest-event-1.ics"
+  );
+  expect(appleLink.getAttribute("href")).toMatch(
+    /^data:text\/calendar;charset=utf-8,/
+  );
   expect(mocks.insertRsvp).toHaveBeenCalledWith({
     sidequest_id: event.id,
     attendee_id: "user-1"
@@ -169,7 +281,9 @@ test("a saved RSVP has a calendar link, and cancellation removes it", async () =
   await screen.findByRole("link", {
     name: /Review event in Google Calendar/
   });
-  await screen.findByRole("link", { name: "Download event for Apple Calendar" });
+  await screen.findByRole("link", {
+    name: "Download event for Apple Calendar"
+  });
   fireEvent.click(
     screen.getByRole("button", { name: "Cancel RSVP" })
   );
@@ -180,7 +294,11 @@ test("a saved RSVP has a calendar link, and cancellation removes it", async () =
       })
     ).toBeNull()
   );
-  expect(screen.queryByRole("link", { name: "Download event for Apple Calendar" })).toBeNull();
+  expect(
+    screen.queryByRole("link", {
+      name: "Download event for Apple Calendar"
+    })
+  ).toBeNull();
   expect(mocks.deleteRsvp).toHaveBeenCalledTimes(1);
 });
 
@@ -198,11 +316,15 @@ test("failed RSVP does not offer a calendar link", async () => {
       name: /Review event in Google Calendar/
     })
   ).toBeNull();
-  expect(screen.queryByRole("link", { name: "Download event for Apple Calendar" })).toBeNull();
+  expect(
+    screen.queryByRole("link", {
+      name: "Download event for Apple Calendar"
+    })
+  ).toBeNull();
 });
 
 test("editing opens a modal with existing details and cancel restores the card", async () => {
-    renderEvents(false, "host-1");
+    renderEvents(false, { viewerId: "host-1" });
     const trigger = await screen.findByRole("button", { name: "Actions for Weekend hiking" });
     fireEvent.click(trigger);
     fireEvent.click(screen.getByRole("button", { name: "Edit sidequest" }));
@@ -224,7 +346,7 @@ test("editing opens a modal with existing details and cancel restores the card",
 });
 
 test("edit errors stay in the modal and saving submits the changed details", async () => {
-    renderEvents(false, "host-1");
+    renderEvents(false, { viewerId: "host-1" });
     mocks.rpc
       .mockResolvedValueOnce({ data: null, error: { message: "Save failed." } })
       .mockResolvedValueOnce({ data: true, error: null });

@@ -49,6 +49,7 @@ function SignedInNotifications({
           .from("notifications")
           .select("id", { count: "exact", head: true })
           .eq("recipient_id", userId)
+          .eq("deliver_in_app", true)
           .is("read_at", null)
           .is("dismissed_at", null);
         if (error) throw error;

@@ -7,6 +7,7 @@ import os
 import smtplib
 import ssl
 import threading
+import time
 from contextlib import asynccontextmanager
 from contextlib import suppress
 from dataclasses import dataclass, field
@@ -117,6 +118,7 @@ def build_notification_email(job, settings):
     actor = " ".join(str(job.get("actor_name") or "A hobbyist").split())[:120]
     title = " ".join(str(job.get("project_title") or "your project").split())[:200]
     sidequest_title = " ".join(str(job.get("sidequest_title") or "a sidequest").split())[:200]
+    sidequest_destination = f"/sidequests/{UUID(job['sidequest_id'])}" if job.get("sidequest_id") else "/notifications"
     if job["type"] == "user_follow":
         subject = "You have a new SideQuest follower"
         summary = f"{actor} started following you."
@@ -132,21 +134,38 @@ def build_notification_email(job, settings):
     elif job["type"] == "sidequest_comment":
         subject = "New comment on your SideQuest event"
         summary = f'{actor} commented on your sidequest "{sidequest_title}".'
-        destination = "/feed"
+        destination = sidequest_destination
     elif job["type"] == "cohost_invite":
         subject = "You were added as a SideQuest co-host"
         summary = f'{actor} added you as a co-host of "{sidequest_title}".'
-        destination = "/feed"
+        destination = sidequest_destination
     elif job["type"] == "collaboration_request":
         subject = "New SideQuest collaboration request"
         summary = f'{actor} requested to collaborate on "{title}".'
         destination = "/collaborations"
+    elif job["type"] in {"collaboration_accepted", "collaboration_declined"}:
+        response = "accepted" if job["type"] == "collaboration_accepted" else "declined"
+        subject = f"Your SideQuest collaboration request was {response}"
+        summary = f'{actor} {response} your collaboration request for "{title}".'
+        destination = "/collaborations"
+    elif job["type"] in {"sidequest_updated", "sidequest_cancelled"}:
+        action = "updated" if job["type"] == "sidequest_updated" else "cancelled"
+        subject = f"Your SideQuest event was {action}"
+        summary = f'{actor} {action} "{sidequest_title}". Open the sidequest for the latest details.'
+        destination = sidequest_destination
+    elif job["type"] == "sidequest_reminder":
+        subject = "Your SideQuest event is coming up"
+        start = datetime.fromisoformat(job["sidequest_starts_at"].replace("Z", "+00:00"))
+        location = " ".join(str(job.get("sidequest_location") or "See the event for its location").split())[:300]
+        summary = f'Reminder: "{sidequest_title}" starts at {start.isoformat()} — {location}.'
+        destination = sidequest_destination
     else:
         subject = "You have a new SideQuest notification"
         summary = "You have a new notification in your SideQuest inbox."
         destination = "/notifications"
     link = settings.site_url + destination
     inbox_link = settings.site_url + "/notifications"
+    preferences_link = settings.site_url + "/settings#notifications"
     message = EmailMessage()
     message["From"] = Address(display_name="SideQuest", addr_spec=sender.addr_spec)
     message["To"] = recipient
@@ -155,12 +174,13 @@ def build_notification_email(job, settings):
     # Stable across retries. SMTP providers may use it for deduplication; SMTP
     # itself cannot guarantee exactly-once delivery after an ambiguous timeout.
     message["Message-ID"] = f"<notification-{notification_id}@{sender.domain}>"
-    message.set_content(f"{summary}\n\nView on SideQuest: {link}\n\nYour notifications: {inbox_link}\n")
+    message.set_content(f"{summary}\n\nView on SideQuest: {link}\n\nYour notifications: {inbox_link}\nManage notification preferences: {preferences_link}\n")
     message.add_alternative(
         f'<p><img src="cid:{EMAIL_LOGO_CID}" alt="SideQuest" width="57" height="56"></p>'
         f'<h1>SideQuest</h1><p>{escape(summary)}</p>'
         f'<p><a href="{escape(link, quote=True)}">View on SideQuest</a></p>'
-        f'<p><a href="{escape(inbox_link, quote=True)}">Your notifications</a></p>',
+        f'<p><a href="{escape(inbox_link, quote=True)}">Your notifications</a></p>'
+        f'<p><a href="{escape(preferences_link, quote=True)}">Manage notification preferences</a></p>',
         subtype="html",
     )
     message.get_body(preferencelist=("html",)).add_related(
@@ -358,6 +378,10 @@ async def notification_email_lifespan(app):
         logger.info("Notification emails are disabled; set NOTIFICATION_EMAIL_ENABLED=true to enable delivery.")
         yield
         return
+    if os.getenv("VERCEL") == "1":
+        logger.info("Vercel notification delivery uses the scheduled notification endpoint.")
+        yield
+        return
     stop = threading.Event()
     wake = threading.Event()
     worker = threading.Thread(target=run_email_worker, args=(settings, stop, wake),
@@ -374,3 +398,28 @@ async def notification_email_lifespan(app):
         with suppress(asyncio.CancelledError):
             await realtime
         await asyncio.to_thread(worker.join, 15)
+
+
+def process_notification_jobs(max_jobs=10, budget_seconds=20):
+    """One bounded scheduler invocation; the database owns leases and retries."""
+    settings = EmailSettings.from_env()
+    url = os.getenv("SUPABASE_URL", "").strip()
+    key = os.getenv("SUPABASE_SERVICE_ROLE_KEY") or os.getenv("SUPABASE_SECRET_KEY")
+    if not url or not key or key.startswith("sb_publishable_"):
+        raise ValueError("Notification processing requires server Supabase credentials.")
+    deadline = time.monotonic() + budget_seconds
+    with httpx.Client(timeout=10) as transport:
+        client = create_client(url, key, options=ClientOptions(
+            persist_session=False, auto_refresh_token=False, httpx_client=transport))
+        reminders = client.rpc("enqueue_due_sidequest_reminders", {}).execute().data
+        if not isinstance(reminders, int) or isinstance(reminders, bool) or reminders < 0:
+            raise RuntimeError("The reminder scheduler did not confirm its work.")
+        processed = 0
+        if settings is not None:
+            worker = NotificationEmailWorker(client, settings)
+            for _ in range(max_jobs):
+                if time.monotonic() >= deadline or not worker.deliver_one():
+                    break
+                processed += 1
+    return {"reminders_created": reminders, "email_jobs_processed": processed,
+            "email_enabled": settings is not None}

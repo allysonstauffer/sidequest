@@ -400,12 +400,12 @@
   }
 
   .landing-shell .feature-card-discover,
-.landing-shell .feature-card-connect {
+  .landing-shell .feature-card-connect {
     min-height: 300px;
   }
 
   .landing-shell .feature-card-copy,
-.landing-shell .feature-card-share .feature-card-copy {
+  .landing-shell .feature-card-share .feature-card-copy {
     width: 58%;
     padding: 28px 24px;
   }
@@ -438,14 +438,14 @@
   }
 
   .landing-shell .feature-card-share,
-.landing-shell .feature-card-discover,
-.landing-shell .feature-card-connect {
+  .landing-shell .feature-card-discover,
+  .landing-shell .feature-card-connect {
     min-height: 390px;
   }
 
   .landing-shell .feature-card-share .feature-card-image,
-.landing-shell .feature-card-discover .feature-card-image,
-.landing-shell .feature-card-connect .feature-card-image {
+  .landing-shell .feature-card-discover .feature-card-image,
+  .landing-shell .feature-card-connect .feature-card-image {
     top: 0;
     right: 0;
     left: 0;
@@ -455,8 +455,8 @@
   }
 
   .landing-shell .feature-card-copy,
-.landing-shell .feature-card-share .feature-card-copy,
-.landing-shell .feature-card-connect .feature-card-copy {
+  .landing-shell .feature-card-share .feature-card-copy,
+  .landing-shell .feature-card-connect .feature-card-copy {
     position: absolute;
     right: 0;
     bottom: 0;

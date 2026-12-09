@@ -21,40 +21,25 @@ import {
   validateMessageImage,
   type ChatMessage
 } from "../messages/chatMessages";
+import {
+  loadMessagePage,
+  type HistoryMessage
+} from "../messages/messageHistory";
+import { useMessageHistory } from "../messages/useMessageHistory";
+import { useMessageScroll } from "../messages/useMessageScroll";
+import MessageHistoryControls from "../messages/MessageHistoryControls";
 import ChatMessageBubble from "../messages/ChatMessageBubble";
+import EditChatPanel from "../messages/EditChatPanel";
+import {
+  chatMemberLabel,
+  chatRoomLabel,
+  MAX_CHAT_NAME_LENGTH,
+  type ChatContact,
+  type ChatRoom
+} from "../messages/chatRooms";
 import "./DM.css";
 
-type Contact = { id: string; username: string };
-type Room = {
-  id: string;
-  name: string | null;
-  created_at: string;
-  participantIds: string[];
-};
 type Message = ChatMessage;
-
-function memberLabel(id: string, contacts: Contact[]) {
-  return (
-    contacts.find((contact) => contact.id === id)?.username ??
-    `Member ${id.slice(0, 8)}`
-  );
-}
-
-function roomLabel(
-  room: Room,
-  userId: string,
-  contacts: Contact[]
-) {
-  if (room.name) return room.name;
-  const otherMembers = room.participantIds.filter(
-    (id) => id !== userId
-  );
-  return otherMembers.length
-    ? otherMembers
-        .map((id) => memberLabel(id, contacts))
-        .join(", ")
-    : "Chat";
-}
 
 export default function DM() {
   const { session } = useAuth();
@@ -66,26 +51,54 @@ export default function DM() {
     markRoomRead
   } = useUnreadMessages();
   const userId = session?.user.id ?? null;
-  const [contacts, setContacts] = useState<Contact[]>([]);
-  const [knownContacts, setKnownContacts] = useState<Contact[]>(
-    []
-  );
+  const [contacts, setContacts] = useState<ChatContact[]>([]);
+  const [knownContacts, setKnownContacts] = useState<
+    ChatContact[]
+  >([]);
   const [usernameQuery, setUsernameQuery] = useState("");
   const [contactsLoading, setContactsLoading] = useState(false);
   const [contactsError, setContactsError] = useState<
     string | null
   >(null);
-  const [rooms, setRooms] = useState<Room[]>([]);
+  const [rooms, setRooms] = useState<ChatRoom[]>([]);
   const [roomsLoading, setRoomsLoading] = useState(true);
   const [activeRoomId, setActiveRoomId] = useState<
     string | null
   >(null);
+  const [editingRoomId, setEditingRoomId] = useState<
+    string | null
+  >(null);
   const activeRoomIdRef = useRef(activeRoomId);
-  const [messageState, setMessageState] = useState<{
-    roomId: string | null;
-    messages: Message[];
-    loaded: boolean;
-  }>({ roomId: null, messages: [], loaded: false });
+  const historyScope =
+    userId && activeRoomId ? `${userId}:${activeRoomId}` : null;
+  const {
+    scrollRef: messagesRef,
+    onScroll: onMessagesScroll,
+    beforePrepend
+  } = useMessageScroll(historyScope);
+  const fetchMessagePage = useCallback(
+    (before?: HistoryMessage) =>
+      loadMessagePage(
+        supabase,
+        {
+          table: "messages",
+          fields: MESSAGE_FIELDS,
+          conversationColumn: "room_id",
+          conversationId: activeRoomId ?? "",
+          parse: parseChatMessage
+        },
+        before
+      ),
+    [activeRoomId]
+  );
+  const messageState = useMessageHistory(
+    historyScope,
+    fetchMessagePage,
+    beforePrepend,
+    mergeMessages
+  );
+  const { refresh: refreshMessages, upsert: upsertMessages } =
+    messageState;
   const [selectedUsers, setSelectedUsers] = useState<string[]>(
     []
   );
@@ -144,6 +157,21 @@ export default function DM() {
     activeRoomIdRef.current = activeRoomId;
   }, [activeRoomId]);
 
+  const mergeKnownContacts = useCallback(
+    (discovered: ChatContact[]) => {
+      if (!discovered.length) return;
+      setKnownContacts((current) => {
+        const byId = new Map(
+          current.map((contact) => [contact.id, contact])
+        );
+        for (const contact of discovered)
+          byId.set(contact.id, contact);
+        return [...byId.values()];
+      });
+    },
+    []
+  );
+
   useEffect(() => {
     const query = usernameQuery.trim();
     if (query.length < 2) return;
@@ -158,23 +186,16 @@ export default function DM() {
       setContactsLoading(false);
       setContactsError(searchError?.message ?? null);
       if (!searchError) {
-        const results = (data ?? []) as Contact[];
+        const results = (data ?? []) as ChatContact[];
         setContacts(results);
-        setKnownContacts((current) => {
-          const byId = new Map(
-            current.map((contact) => [contact.id, contact])
-          );
-          for (const contact of results)
-            byId.set(contact.id, contact);
-          return [...byId.values()];
-        });
+        mergeKnownContacts(results);
       }
     }, 300);
     return () => {
       active = false;
       window.clearTimeout(timer);
     };
-  }, [usernameQuery]);
+  }, [usernameQuery, mergeKnownContacts]);
 
   const refreshRooms = useCallback(async () => {
     if (!userId) return;
@@ -219,16 +240,9 @@ export default function DM() {
       return;
     }
     if (!nameResult.error) {
-      setKnownContacts((current) => {
-        const byId = new Map(
-          current.map((contact) => [contact.id, contact])
-        );
-        for (const contact of (nameResult.data ??
-          []) as Contact[]) {
-          byId.set(contact.id, contact);
-        }
-        return [...byId.values()];
-      });
+      mergeKnownContacts(
+        (nameResult.data ?? []) as ChatContact[]
+      );
     }
     const nextRooms = (roomResult.data ?? []).map((room) => ({
       ...room,
@@ -245,7 +259,7 @@ export default function DM() {
         : (nextRooms[0]?.id ?? null)
     );
     setRoomsLoading(false);
-  }, [userId]);
+  }, [userId, mergeKnownContacts]);
 
   useEffect(() => {
     // The first state update happens after the membership request resolves.
@@ -256,48 +270,10 @@ export default function DM() {
   useEffect(() => {
     let active = true;
     if (!activeRoomId) return;
-    let requestInFlight = false;
-    async function loadMessages() {
-      if (
-        requestInFlight ||
-        document.visibilityState === "hidden"
-      )
-        return;
-      requestInFlight = true;
-      try {
-        const { data, error: historyError } = await supabase
-          .from("messages")
-          .select(MESSAGE_FIELDS)
-          .eq("room_id", activeRoomId)
-          .order("created_at", { ascending: false })
-          .limit(100);
-        if (!active) return;
-        if (historyError) {
-          setError(historyError.message);
-        } else {
-          const loadedMessages = (data ?? []).map(
-            parseChatMessage
-          );
-          setMessageState((current) => ({
-            roomId: activeRoomId,
-            messages: mergeMessages(
-              current.roomId === activeRoomId
-                ? current.messages
-                : [],
-              loadedMessages
-            ),
-            loaded: true
-          }));
-        }
-      } catch {
-        if (active)
-          setError(
-            "Unable to load messages. Please try again."
-          );
-      } finally {
-        requestInFlight = false;
-      }
-    }
+    const loadMessages = async () => {
+      if (document.visibilityState !== "hidden")
+        await refreshMessages();
+    };
     void loadMessages();
     const channel = supabase
       .channel(`chat-messages:${activeRoomId}`)
@@ -315,18 +291,7 @@ export default function DM() {
             const message = parseChatMessage(payload.new);
             if (message.room_id !== String(activeRoomId))
               return;
-            setMessageState((current) => ({
-              roomId: activeRoomId,
-              messages: mergeMessages(
-                current.roomId === activeRoomId
-                  ? current.messages
-                  : [],
-                [message]
-              ),
-              loaded:
-                current.roomId === activeRoomId &&
-                current.loaded
-            }));
+            upsertMessages([message]);
           } catch {
             void loadMessages();
           }
@@ -354,15 +319,10 @@ export default function DM() {
       );
       void supabase.removeChannel(channel);
     };
-  }, [activeRoomId, revision]);
+  }, [activeRoomId, revision, refreshMessages, upsertMessages]);
 
   useEffect(() => {
-    if (
-      !activeRoomId ||
-      messageState.roomId !== activeRoomId ||
-      !messageState.loaded
-    )
-      return;
+    if (!activeRoomId || !messageState.loaded) return;
     let active = true;
     const acknowledge = async () => {
       if (
@@ -398,7 +358,12 @@ export default function DM() {
         acknowledge
       );
     };
-  }, [activeRoomId, messageState, markRoomRead]);
+  }, [
+    activeRoomId,
+    messageState.loaded,
+    messageState.messages,
+    markRoomRead
+  ]);
 
   async function createChat() {
     if (creatingRef.current) return;
@@ -454,14 +419,7 @@ export default function DM() {
         image
       });
       if (activeRoomIdRef.current === roomId) {
-        setMessageState((current) => ({
-          roomId,
-          messages: mergeMessages(
-            current.roomId === roomId ? current.messages : [],
-            [data]
-          ),
-          loaded: current.roomId === roomId && current.loaded
-        }));
+        upsertMessages([data]);
       }
       setDraft("");
       if (pendingImage) setAttachment(null);
@@ -484,28 +442,23 @@ export default function DM() {
       message,
       userId
     );
-    setMessageState((current) =>
-      String(current.roomId) === saved.room_id
-        ? {
-            ...current,
-            messages: mergeMessages(current.messages, [saved])
-          }
-        : current
-    );
+    if (activeRoomIdRef.current === saved.room_id)
+      upsertMessages([saved]);
     refreshUnread();
   }
 
   const activeRoom = rooms.find(
     (room) => room.id === activeRoomId
   );
-  const messages =
-    messageState.roomId === activeRoomId
-      ? messageState.messages
-      : [];
+  const editingRoom =
+    activeRoom && editingRoomId === activeRoom.id
+      ? activeRoom
+      : null;
+  const messages = messageState.messages;
   const historyLoading =
     Boolean(activeRoomId) &&
-    (messageState.roomId !== activeRoomId ||
-      !messageState.loaded);
+    !messageState.loaded &&
+    !messageState.error;
   return (
     <DashboardLayout>
       <section className="dm" aria-labelledby="dm-title">
@@ -602,7 +555,7 @@ export default function DM() {
                         )
                       )
                     }>
-                    {memberLabel(id, knownContacts)} ×
+                    {chatMemberLabel(id, knownContacts)} ×
                   </button>
                 ))}
               </div>
@@ -613,7 +566,7 @@ export default function DM() {
             <input
               id="dm-room-name"
               value={roomName}
-              maxLength={80}
+              maxLength={MAX_CHAT_NAME_LENGTH}
               disabled={creating}
               onChange={(event) =>
                 setRoomName(event.target.value)
@@ -649,10 +602,11 @@ export default function DM() {
                   }
                   onClick={() => {
                     setError(null);
+                    setEditingRoomId(null);
                     setActiveRoomId(room.id);
                   }}>
                   <span>
-                    {roomLabel(
+                    {chatRoomLabel(
                       room,
                       userId ?? "",
                       knownContacts
@@ -666,22 +620,61 @@ export default function DM() {
             </nav>
           </aside>
           <div className="dm-conversation">
-            <h3>
-              {activeRoom
-                ? roomLabel(
-                    activeRoom,
-                    userId ?? "",
-                    knownContacts
-                  )
-                : "Select a chat"}
-            </h3>
+            <div className="dm-conversation-header">
+              <h3>
+                {activeRoom
+                  ? chatRoomLabel(
+                      activeRoom,
+                      userId ?? "",
+                      knownContacts
+                    )
+                  : "Select a chat"}
+              </h3>
+              {activeRoom && (
+                <button
+                  type="button"
+                  className="dm-edit-toggle"
+                  aria-expanded={Boolean(editingRoom)}
+                  onClick={() =>
+                    setEditingRoomId((current) =>
+                      current === activeRoom.id
+                        ? null
+                        : activeRoom.id
+                    )
+                  }>
+                  {editingRoom ? "Done" : "Edit chat"}
+                </button>
+              )}
+            </div>
+            {editingRoom && userId && (
+              <EditChatPanel
+                key={editingRoom.id}
+                room={editingRoom}
+                userId={userId}
+                knownContacts={knownContacts}
+                onContactsDiscovered={mergeKnownContacts}
+                onUpdated={async (options) => {
+                  if (options?.leftRoom) setEditingRoomId(null);
+                  await refreshRooms();
+                  refreshUnread();
+                }}
+                onClose={() => setEditingRoomId(null)}
+              />
+            )}
+            <MessageHistoryControls {...messageState} />
             <div
+              ref={messagesRef}
+              onScroll={onMessagesScroll}
               className="dm-messages"
               role="log"
               aria-label="Messages"
-              aria-live="polite">
+              aria-live="polite"
+              aria-busy={
+                historyLoading || messageState.loadingOlder
+              }>
               {historyLoading && <p>Loading messages…</p>}
               {!historyLoading &&
+                messageState.loaded &&
                 activeRoom &&
                 messages.length === 0 && (
                   <p>No messages yet. Say hello!</p>
@@ -691,7 +684,7 @@ export default function DM() {
                   key={message.id}
                   message={message}
                   userId={userId ?? ""}
-                  senderName={memberLabel(
+                  senderName={chatMemberLabel(
                     message.sender_id,
                     knownContacts
                   )}

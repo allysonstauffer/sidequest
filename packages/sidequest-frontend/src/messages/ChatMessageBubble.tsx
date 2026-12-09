@@ -62,6 +62,7 @@ export default function ChatMessageBubble({
   if (message.unsent_at)
     return (
       <div
+        data-message-id={message.id}
         className={`dm-message-unsent${own ? " dm-message-unsent--own" : ""}`}>
         <span>
           {own
@@ -73,6 +74,7 @@ export default function ChatMessageBubble({
 
   return (
     <div
+      data-message-id={message.id}
       className={`dm-message${own ? " dm-message--own" : ""}`}>
       <strong>{own ? "You" : senderName}</strong>
       {message.image_path && (

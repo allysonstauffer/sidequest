@@ -1,5 +1,7 @@
 import { Dices } from "lucide-react";
 import { useState } from "react";
+import { useAuth } from "../auth/useAuth";
+import SidequestEvents from "../components/SidequestEvents";
 import DashboardLayout from "../components/DashboardLayout";
 import SuggestedActivityCards from "../components/SuggestedActivityCards";
 import {
@@ -13,6 +15,7 @@ import "./BrowsePage.css";
 const ACTIVITIES_PER_PAGE = 60;
 
 function BrowsePage() {
+  const { session } = useAuth();
   const [selectedHobby, setSelectedHobby] = useState("");
   const [selectedExperience, setSelectedExperience] = useState<
     SkillLevel | ""
@@ -54,16 +57,31 @@ function BrowsePage() {
     }
   }
 
+  if (!session) {
+    return <p role="status">Loading activities…</p>;
+  }
+
   return (
     <DashboardLayout>
-      <div className="page-shell">
+      <main className="page-shell">
         <div className="page-header">
           <div>
             <p className="eyebrow">Explore</p>
-            <h2>Discover next ideas</h2>
+            <h1>Browse activities</h1>
+            <p>
+              Find upcoming sidequests and discover ideas for
+              your next one.
+            </p>
           </div>
         </div>
 
+        <SidequestEvents
+          key={session.user.id}
+          viewerId={session.user.id}
+          title="Upcoming sidequests"
+        />
+
+        <h2>Discover next ideas</h2>
         <div className="browse-hobby-filter">
           <label className="browse-filter-select">
             <span>Filter by hobby</span>
@@ -186,7 +204,7 @@ function BrowsePage() {
             There are no activity ideas for this hobby yet.
           </p>
         )}
-      </div>
+      </main>
     </DashboardLayout>
   );
 }

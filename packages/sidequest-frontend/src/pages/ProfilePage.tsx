@@ -1,4 +1,5 @@
-import { Link } from "react-router-dom";
+import { useEffect } from "react";
+import { Link, useLocation } from "react-router-dom";
 import { useAuth } from "../auth/useAuth";
 import type { PreferenceService } from "../preferences/model";
 import { supabasePreferenceService } from "../preferences/supabasePreferenceService";
@@ -21,6 +22,22 @@ function ProfilePage({
     session?.user.id ?? "",
     preferenceService
   );
+
+  const { hash } = useLocation();
+  useEffect(() => {
+    if (
+      !session ||
+      loading ||
+      !["#my-sidequests", "#my-projects"].includes(hash)
+    )
+      return;
+    const frame = requestAnimationFrame(() => {
+      const target = document.getElementById(hash.slice(1));
+      target?.scrollIntoView({ block: "start" });
+      target?.focus({ preventScroll: true });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [hash, session, loading]);
 
   if (authLoading) {
     return <p role="status">Loading your account…</p>;
@@ -85,13 +102,28 @@ function ProfilePage({
         )}
       </section>
 
-      <SidequestEvents
-        viewerId={session.user.id}
-        hostId={session.user.id}
-        title="My Upcoming Sidequests"
-      />
+      <section
+        id="my-sidequests"
+        tabIndex={-1}
+        aria-label="My Sidequests">
+        <p>
+          Open a sidequest’s actions menu (⋯) to manage co-hosts
+          and editors.
+        </p>
+        <SidequestEvents
+          viewerId={session.user.id}
+          hostId={session.user.id}
+          title="My Upcoming Sidequests"
+        />
+      </section>
 
-      <section aria-labelledby="project-feed-title">
+      <section
+        id="my-projects"
+        tabIndex={-1}
+        aria-labelledby="project-feed-title">
+        <p>
+          Open a project’s actions menu (⋯) to manage editors.
+        </p>
         <ProjectFeed
           authorId={session.user.id}
           accessToken={session.access_token}

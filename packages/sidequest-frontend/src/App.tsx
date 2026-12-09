@@ -1,8 +1,13 @@
 //this is all figma to code btw i just removed all the demo pieces
 //we should prob get actual images for stuff like the logo and icons cause these are pretty bad
 
-
-import { BrowserRouter, Link, Navigate, Route, Routes } from "react-router-dom";
+import {
+  BrowserRouter,
+  Link,
+  Navigate,
+  Route,
+  Routes
+} from "react-router-dom";
 import InfoPage from "./pages/InfoPage";
 import LandingPage from "./pages/LandingPage";
 import LoginPage from "./pages/LoginPage";
@@ -13,6 +18,7 @@ import HomePage from "./pages/HomePage";
 import SettingsPage from "./pages/SettingsPage";
 import SharePage from "./pages/SharePage";
 import BrowsePage from "./pages/BrowsePage";
+import SidequestDetailsPage from "./pages/SidequestDetailsPage";
 import CommunityPage from "./pages/CommunityPage";
 import CommunitySpacePage from "./pages/CommunitySpacePage";
 import "./App.css";
@@ -54,8 +60,12 @@ function App() {
             element={
               <section className="site-page">
                 <h1>Page not found</h1>
-                <p>That page doesn’t exist or may have moved.</p>
-                <Link className="site-button" to="/">Back to home</Link>
+                <p>
+                  That page doesn’t exist or may have moved.
+                </p>
+                <Link className="site-button" to="/">
+                  Back to home
+                </Link>
               </section>
             }
           />
@@ -76,6 +86,10 @@ function App() {
         <Route element={<RequireAuth />}>
           <Route element={<RequireOnboarding />}>
             <Route path="/feed" element={<HomePage />} />
+            <Route
+              path="/sidequests/:sidequestId"
+              element={<SidequestDetailsPage />}
+            />
             <Route
               path="/notifications"
               element={
@@ -104,7 +118,10 @@ function App() {
               path="/community"
               element={<CommunityPage />}
             />
-            <Route path="/search" element={<Navigate to="/community" replace />} />
+            <Route
+              path="/search"
+              element={<Navigate to="/community" replace />}
+            />
             <Route path="/messages" element={<DM />} />
             <Route
               path="/settings"

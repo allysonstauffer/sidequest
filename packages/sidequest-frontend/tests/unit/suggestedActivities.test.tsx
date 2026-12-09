@@ -4,11 +4,12 @@ import { afterEach, expect, test, vi } from "vitest";
 import {
   cleanup,
   fireEvent,
-  render,
+  render as renderWithTestingLibrary,
   screen,
   within
 } from "@testing-library/react";
 import type { ReactNode } from "react";
+import type { Session } from "@supabase/supabase-js";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { AuthContext } from "../../src/auth/useAuth";
 import BrowsePage from "../../src/pages/BrowsePage";
@@ -39,6 +40,33 @@ vi.mock("../../src/hobbies/useHobbyCategories", () => ({
 vi.mock("../../src/lib/supabase", () => ({
   supabase: { auth: { getSession: vi.fn() } }
 }));
+
+const session: Session = {
+  access_token: "test-token",
+  refresh_token: "test-refresh-token",
+  expires_in: 3600,
+  token_type: "bearer",
+  user: {
+    id: "user-1",
+    aud: "authenticated",
+    created_at: "2026-01-01T00:00:00Z",
+    app_metadata: {},
+    user_metadata: { display_name: "TestMaker" }
+  }
+};
+
+function render(ui: ReactNode) {
+  return renderWithTestingLibrary(
+    <AuthContext.Provider
+      value={{
+        session,
+        loading: false,
+        mfaStatus: "satisfied"
+      }}>
+      {ui}
+    </AuthContext.Provider>
+  );
+}
 
 afterEach(() => {
   cleanup();
@@ -71,19 +99,12 @@ test("Browse All shows the available activities and can prefill the share form",
   );
 
   render(
-    <AuthContext.Provider
-      value={{
-        session: null,
-        loading: false,
-        mfaStatus: "satisfied"
-      }}>
-      <MemoryRouter initialEntries={["/browse"]}>
-        <Routes>
-          <Route path="/browse" element={<BrowsePage />} />
-          <Route path="/share" element={<SharePage />} />
-        </Routes>
-      </MemoryRouter>
-    </AuthContext.Provider>
+    <MemoryRouter initialEntries={["/browse"]}>
+      <Routes>
+        <Route path="/browse" element={<BrowsePage />} />
+        <Route path="/share" element={<SharePage />} />
+      </Routes>
+    </MemoryRouter>
   );
 
   expect(

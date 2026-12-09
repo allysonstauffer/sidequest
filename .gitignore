@@ -8,4 +8,12 @@ __pycache__/
 *.sql
 *.sql
 *.mjs
+!scripts/seed-live-demo.mjs
 *.test.ts
+!packages/sidequest-frontend/tests/unit/supabasePreferenceService.test.ts
+!packages/sidequest-frontend/tests/unit/hobbySuggestions.test.ts
+!supabase/migrations/202612020001_complete_notifications.sql
+!supabase/migrations/202612060001_public_community_memberships.sql
+!supabase/tests/complete_notifications.test.mjs
+!supabase/tests/community_membership_visibility.test.mjs
+!supabase/tasks/schedule_notifications.sql

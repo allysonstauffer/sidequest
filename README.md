@@ -66,6 +66,9 @@ rather than professional networking.
 
 ## Architecture
 
+For inbox/email alerts, notification preferences, and scheduled
+reminders, see the [notification setup guide](packages/sidequest-backend/NOTIFICATIONS.md).
+
 This repository is an npm-workspace monorepo with a React
 single-page app and a small FastAPI service:
 
