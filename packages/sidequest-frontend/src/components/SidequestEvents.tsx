@@ -4,7 +4,12 @@ import { supabase } from "../lib/supabase";
 import { appleCalendarFileUrl, googleCalendarEventUrl } from "../lib/googleCalendar";
 import Comments from "./Comments";
 import { useAuth } from "../auth/useAuth";
-import ManageEditors from "./ManageEditors";
+import {
+  grantEditAccess,
+  listEditors,
+  revokeEditAccess,
+  type Editor
+} from "../lib/editAccessApi";
 import { useCardPalette } from "./useCardPalette";
 import { SKILL_LEVELS } from "../preferences/model";
 import {
@@ -129,17 +134,36 @@ export default function SidequestEvents({
     "idle" | "loading" | "ready"
   >("idle");
   const [cohostSaving, setCohostSaving] = useState(false);
+  const [cohostEditors, setCohostEditors] = useState<Editor[]>([]);
+  const [cohostEditorStatus, setCohostEditorStatus] = useState<"loading" | "ready" | "error">("loading");
+  const [candidateEditorIds, setCandidateEditorIds] = useState<string[]>([]);
   const [openMenuId, setOpenMenuId] = useState<string | null>(
     null
   );
   const [editableIds, setEditableIds] = useState<string[]>([]);
-  const [managingId, setManagingId] = useState<string | null>(null);
   const [cancellingId, setCancellingId] = useState<string | null>(null);
   const { session } = useAuth();
   const [isUpdating, setIsUpdating] = useState(false);
   const [rsvpInProgress, setRsvpInProgress] = useState<
     string | null
   >(null);
+
+  useEffect(() => {
+    if (!managingCohostsId || !session?.access_token) return;
+    let active = true;
+    listEditors("sidequest", managingCohostsId, session.access_token)
+      .then((editors) => {
+        if (!active) return;
+        setCohostEditors(editors);
+        setCohostEditorStatus("ready");
+      })
+      .catch((error) => {
+        if (!active) return;
+        setCohostEditorStatus("error");
+        setNotice(error instanceof Error ? error.message : "Could not load editor access.");
+      });
+    return () => { active = false; };
+  }, [managingCohostsId, session?.access_token, reloadKey]);
 
   useEffect(() => {
     const timeout = window.setTimeout(
@@ -466,8 +490,11 @@ export default function SidequestEvents({
     setManagingCohostsId(sidequestId);
     setCohostSearch("");
     setCohostCandidates([]);
+    setCohostEditors([]);
+    setCohostEditorStatus(session?.access_token ? "loading" : "error");
+    setCandidateEditorIds([]);
     setCohostSearchStatus("idle");
-    setNotice("");
+    setNotice(session?.access_token ? "" : "Sign in again to manage editor access.");
   }
 
   async function searchCohosts(event: FormEvent<HTMLFormElement>) {
@@ -491,10 +518,13 @@ export default function SidequestEvents({
       (profile): profile is { user_id: string; username: string } =>
         typeof profile.user_id === "string" && typeof profile.username === "string"
     ));
+    setCandidateEditorIds((data ?? [])
+      .filter((profile) => cohostEditors.some((editor) => editor.user_id === profile.user_id))
+      .map((profile) => profile.user_id));
     setCohostSearchStatus("ready");
   }
 
-  async function addCohost(sidequestId: string, userId: string) {
+  async function addCohost(sidequestId: string, userId: string, asEditor: boolean) {
     if (cohostSaving) return;
     setCohostSaving(true);
     setNotice("");
@@ -504,9 +534,25 @@ export default function SidequestEvents({
         user_id: userId
       });
       if (error) throw new Error(error.message);
+      const wasEditor = cohostEditors.some((editor) => editor.user_id === userId);
+      if (asEditor !== wasEditor) {
+        try {
+          if (!session?.access_token) throw new Error("Sign in again to grant edit access.");
+          if (asEditor) await grantEditAccess("sidequest", sidequestId, userId, session.access_token);
+          else await revokeEditAccess("sidequest", sidequestId, userId, session.access_token);
+        } catch (grantError) {
+          const { error: rollbackError } = await supabase.from("sidequest_cohosts").delete()
+            .eq("sidequest_id", sidequestId).eq("user_id", userId);
+          if (rollbackError) throw new Error("Co-host was added, but editor access could not be updated. Refresh and adjust their access.", { cause: grantError });
+          throw grantError;
+        }
+      }
       setNotice("Co-host added.");
+      setCohostSearchStatus("idle");
+      setCohostCandidates([]);
       setReloadKey((value) => value + 1);
     } catch (error) {
+      setReloadKey((value) => value + 1);
       setNotice(error instanceof Error ? error.message : "Could not add co-host.");
     } finally {
       setCohostSaving(false);
@@ -526,10 +572,39 @@ export default function SidequestEvents({
         .select("user_id");
       if (error) throw new Error(error.message);
       if (!data?.length) throw new Error("Only the primary host can remove a co-host.");
+      if (cohostEditors.some((editor) => editor.user_id === userId)) {
+        if (!session?.access_token) throw new Error("Co-host removed, but sign in again to revoke their edit access.");
+        try {
+          await revokeEditAccess("sidequest", sidequestId, userId, session.access_token);
+        } catch {
+          throw new Error("Co-host removed, but edit access remains. Turn off Editor in the list below.");
+        }
+      }
       setNotice("Co-host removed.");
       setReloadKey((value) => value + 1);
     } catch (error) {
+      setReloadKey((value) => value + 1);
       setNotice(error instanceof Error ? error.message : "Could not remove co-host.");
+    } finally {
+      setCohostSaving(false);
+    }
+  }
+
+  async function toggleCohostEditor(sidequestId: string, userId: string, allowed: boolean) {
+    if (cohostSaving || !session?.access_token) return;
+    setCohostSaving(true);
+    setNotice("");
+    try {
+      if (allowed) {
+        await grantEditAccess("sidequest", sidequestId, userId, session.access_token);
+        setCohostEditors((current) => [...current, { user_id: userId, username: hostNames[userId] ?? null }]);
+      } else {
+        await revokeEditAccess("sidequest", sidequestId, userId, session.access_token);
+        setCohostEditors((current) => current.filter((editor) => editor.user_id !== userId));
+      }
+      setNotice(allowed ? "Editor access granted." : "Editor access removed.");
+    } catch (error) {
+      setNotice(error instanceof Error ? error.message : "Could not update editor access.");
     } finally {
       setCohostSaving(false);
     }
@@ -872,11 +947,13 @@ export default function SidequestEvents({
                         onClick={() => startEditing(event.id)}>
                         Edit sidequest
                       </button>
-                      <button
-                        type="button"
-                        onClick={() => startManagingCohosts(event.id)}>
-                        Manage co-hosts
-                      </button>
+                      {event.host_id === viewerId && (
+                        <button
+                          type="button"
+                          onClick={() => startManagingCohosts(event.id)}>
+                          Manage co-hosts
+                        </button>
+                      )}
                       {event.host_id === viewerId && (
                         <button
                           type="button"
@@ -885,16 +962,6 @@ export default function SidequestEvents({
                             setCancellingId(event.id);
                           }}>
                           Cancel sidequest
-                        </button>
-                      )}
-                      {event.host_id === viewerId && (
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setOpenMenuId(null);
-                            setManagingId(event.id);
-                          }}>
-                          Manage editors
                         </button>
                       )}
                     </div>
@@ -926,20 +993,6 @@ export default function SidequestEvents({
                   </button>
                 </section>
               )}
-              {managingId === event.id &&
-                event.host_id === viewerId &&
-                session?.access_token && (
-                  <>
-                    <ManageEditors
-                      target="sidequest"
-                      targetId={event.id}
-                      accessToken={session.access_token}
-                    />
-                    <button type="button" onClick={() => setManagingId(null)}>
-                      Close
-                    </button>
-                  </>
-                )}
               <div>
                 <p className="sidequest-event-meta">
                   {displayHobby(event.hobby, categories)} ·{" "}
@@ -981,25 +1034,58 @@ export default function SidequestEvents({
                 </p>
                 <p>{event.location}</p>
               </div>
-              {managingCohostsId === event.id && (
+              {managingCohostsId === event.id && event.host_id === viewerId && (
                 <section className="sidequest-cohost-manager" aria-label={`Co-hosts for ${event.title}`}>
-                  <h4>Manage co-hosts</h4>
+                  <div className="sidequest-cohost-manager-heading">
+                    <div>
+                      <h4>Manage co-hosts</h4>
+                      <p>Add people to host with you. Check Editor if they should be able to change this sidequest.</p>
+                    </div>
+                    <button type="button" className="sidequest-cohost-close" onClick={() => setManagingCohostsId(null)} aria-label="Close co-host manager">×</button>
+                  </div>
+                  {cohostEditorStatus === "loading" && <p role="status">Loading editor access…</p>}
+                  {cohostEditorStatus === "error" && (
+                    <button type="button" onClick={() => { setCohostEditorStatus("loading"); setReloadKey((value) => value + 1); }}>Retry loading editor access</button>
+                  )}
                   {(cohostsByEvent[event.id] ?? []).length === 0 ? (
                     <p>No co-hosts yet.</p>
                   ) : (
-                    <ul>
+                    <ul className="sidequest-cohost-list" aria-label="Current co-hosts">
                       {(cohostsByEvent[event.id] ?? []).map((cohostId) => (
                         <li key={cohostId}>
                           <Link to={`/profile/${cohostId}`}>
                             {hostNames[cohostId] ? `@${hostNames[cohostId]}` : "Co-host"}
                           </Link>
-                          <button type="button" disabled={cohostSaving}
+                          <label className="sidequest-editor-toggle">
+                            <input type="checkbox" checked={cohostEditors.some((editor) => editor.user_id === cohostId)}
+                              onChange={(changeEvent) => void toggleCohostEditor(event.id, cohostId, changeEvent.target.checked)}
+                              disabled={cohostSaving || cohostEditorStatus !== "ready"} />
+                            <span>Editor</span>
+                          </label>
+                          <button type="button" className="sidequest-cohost-remove" disabled={cohostSaving || cohostEditorStatus !== "ready"}
                             onClick={() => void removeCohost(event.id, cohostId)}>
                             Remove
                           </button>
                         </li>
                       ))}
                     </ul>
+                  )}
+                  {cohostEditors.some((editor) => !(cohostsByEvent[event.id] ?? []).includes(editor.user_id)) && (
+                    <div className="sidequest-cohost-legacy">
+                      <p>Editors who are not co-hosts</p>
+                      <ul>
+                        {cohostEditors.filter((editor) => !(cohostsByEvent[event.id] ?? []).includes(editor.user_id)).map((editor) => (
+                          <li key={editor.user_id}>
+                            <span>{editor.username ? `@${editor.username}` : "Editor"}</span>
+                            <label className="sidequest-editor-toggle">
+                              <input type="checkbox" checked
+                                onChange={() => void toggleCohostEditor(event.id, editor.user_id, false)} disabled={cohostSaving} />
+                              <span>Editor</span>
+                            </label>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
                   )}
                   <form onSubmit={(formEvent) => void searchCohosts(formEvent)}>
                     <label>
@@ -1008,7 +1094,7 @@ export default function SidequestEvents({
                         onChange={(changeEvent) => setCohostSearch(changeEvent.target.value)}
                         maxLength={80} required />
                     </label>
-                    <button type="submit" disabled={cohostSearchStatus === "loading"}>
+                    <button type="submit" className="sidequest-cohost-search-button" disabled={cohostSearchStatus === "loading" || cohostSaving}>
                       {cohostSearchStatus === "loading" ? "Searching…" : "Search"}
                     </button>
                   </form>
@@ -1016,23 +1102,31 @@ export default function SidequestEvents({
                     cohostCandidates.filter((candidate) => candidate.user_id !== event.host_id &&
                       !(cohostsByEvent[event.id] ?? []).includes(candidate.user_id)).length === 0
                       ? <p>No available users found.</p> : (
-                      <ul aria-label="User search results">
+                      <ul className="sidequest-cohost-list" aria-label="User search results">
                         {cohostCandidates
                           .filter((candidate) => candidate.user_id !== event.host_id &&
                             !(cohostsByEvent[event.id] ?? []).includes(candidate.user_id))
                           .map((candidate) => (
                             <li key={candidate.user_id}>
                               <span>@{candidate.username}</span>
-                              <button type="button" disabled={cohostSaving}
-                                onClick={() => void addCohost(event.id, candidate.user_id)}>
-                                Add
+                              <label className="sidequest-editor-toggle">
+                                <input type="checkbox" checked={candidateEditorIds.includes(candidate.user_id)}
+                                  onChange={(changeEvent) => setCandidateEditorIds((current) => changeEvent.target.checked
+                                    ? [...current, candidate.user_id]
+                                    : current.filter((id) => id !== candidate.user_id))}
+                                  disabled={cohostSaving || cohostEditorStatus !== "ready"} />
+                                <span>Editor</span>
+                              </label>
+                              <button type="button" className="sidequest-cohost-add" disabled={cohostSaving || cohostEditorStatus !== "ready"}
+                                onClick={() => void addCohost(event.id, candidate.user_id, candidateEditorIds.includes(candidate.user_id))}>
+                                Add co-host
                               </button>
                             </li>
                           ))}
                       </ul>
                     )
                   )}
-                  <button type="button" onClick={() => setManagingCohostsId(null)}>
+                  <button type="button" className="sidequest-cohost-done" onClick={() => setManagingCohostsId(null)}>
                     Done
                   </button>
                 </section>

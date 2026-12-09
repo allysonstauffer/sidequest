@@ -224,30 +224,109 @@
 
 .sidequest-cohost-manager {
   width: 100%;
-  padding: 14px;
-  border: 1px solid #c9b2df;
-  border-radius: 8px;
-  background: #38313f;
+  padding: clamp(18px, 3vw, 28px);
+  border: 1px solid #806b91;
+  border-radius: 16px;
+  background: #30283a;
   color: #f2eaf8;
 }
 
 .sidequest-cohost-manager h4 {
-  margin: 0 0 12px;
+  margin: 0 0 4px;
+  color: #f2eaf8;
+  font-size: 20px;
 }
 
 .sidequest-cohost-manager ul {
+  margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.sidequest-cohost-manager li,
+.sidequest-cohost-manager-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.sidequest-event-card .sidequest-cohost-manager-heading p {
+  margin: 0;
+  color: #cfc1db;
+  font-size: 14px;
+}
+
+.sidequest-cohost-manager .sidequest-cohost-list li,
+.sidequest-cohost-manager .sidequest-cohost-legacy li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 14px;
+  min-height: 62px;
+  padding: 10px 14px;
+  border: 1px solid #665573;
+  border-radius: 10px;
+  background: #3c3247;
+}
+
+.sidequest-cohost-manager li + li {
+  margin-top: 8px;
+}
+
+.sidequest-cohost-manager li > a,
+.sidequest-cohost-manager li > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-weight: 700;
+}
+
+.sidequest-cohost-manager .sidequest-editor-toggle {
+  display: inline-flex;
+  flex: none;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  color: #f2eaf8;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.app-shell .sidequest-cohost-manager .sidequest-editor-toggle input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  accent-color: #d7b7e9;
+  cursor: pointer;
+}
+
+.sidequest-cohost-manager .sidequest-editor-toggle input:disabled {
+  cursor: not-allowed;
+}
+
+.sidequest-cohost-legacy {
+  margin-top: 18px;
+}
+
+.sidequest-cohost-manager .sidequest-cohost-legacy li {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.sidequest-cohost-legacy > p {
+  margin-bottom: 8px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
 .sidequest-cohost-manager form {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  margin: 10px 0;
+  gap: 12px;
+  margin: 22px 0 14px;
 }
 
 .sidequest-cohost-manager label {
@@ -257,7 +336,7 @@
   gap: 6px;
 }
 
-.sidequest-cohost-manager input {
+.sidequest-cohost-manager input:not([type="checkbox"]) {
   width: 100%;
   min-height: 42px;
   padding: 8px 10px;
@@ -266,6 +345,59 @@
   background: #24232b;
   color: #ffffff;
   font: inherit;
+}
+
+.sidequest-cohost-manager .sidequest-cohost-add,
+.sidequest-cohost-manager .sidequest-cohost-remove,
+.sidequest-cohost-manager .sidequest-cohost-search-button,
+.sidequest-cohost-manager .sidequest-cohost-done,
+.sidequest-cohost-manager .sidequest-cohost-close {
+  min-height: 40px;
+  padding: 8px 14px;
+  border: 1px solid #ad95bf;
+  border-radius: 9px;
+  background: #4a4054;
+  color: #f2eaf8;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.sidequest-cohost-manager .sidequest-cohost-add {
+  border-color: #d7b7e9;
+  background: #d7b7e9;
+  color: #211b29;
+}
+
+.sidequest-cohost-manager .sidequest-cohost-close {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  min-height: 0;
+  padding: 0;
+  font-size: 24px;
+  line-height: 1;
+}
+
+.sidequest-cohost-manager .sidequest-cohost-done {
+  margin-top: 18px;
+}
+
+.sidequest-cohost-manager button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+  .sidequest-cohost-manager .sidequest-cohost-list li {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .sidequest-cohost-manager .sidequest-cohost-list li > a,
+  .sidequest-cohost-manager .sidequest-cohost-list li > span {
+    grid-column: 1 / -1;
+  }
 }
 
 .sidequest-event-card p {
