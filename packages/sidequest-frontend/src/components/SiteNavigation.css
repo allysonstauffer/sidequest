@@ -81,6 +81,8 @@
 .shared-navigation .messages-link > .unread-messages-badge {
   position: static;
   box-shadow: none;
+  background: var(--sq-spark);
+  color: var(--sq-spark-ink);
 }
 
 .shared-notification-count {
