@@ -33,10 +33,12 @@ import NotificationsPage from "./pages/NotificationsPage";
 import ProjectDetailsPage from "./pages/ProjectDetailsPage";
 import DashboardLayout from "./components/DashboardLayout";
 import DM from "./pages/DM";
+import ScrollToTop from "./components/ScrollToTop";
 
 function App() {
   return (
     <BrowserRouter>
+      <ScrollToTop />
       <Routes>
         <Route path="/community/:communityId" element={<CommunitySpacePage />} />
         <Route element={<SiteLayout />}>

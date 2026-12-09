@@ -100,10 +100,6 @@ export default function CommunitySpacePage() {
   } = useMessageScroll<HTMLUListElement>(historyScope);
   const isMember = Boolean(userId && members.includes(userId));
 
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [communityId]);
-
   const fetchMessagePage = useCallback(
     async (before?: HistoryMessage) => {
       const page = await loadMessagePage(

@@ -58,7 +58,8 @@ def decoded_jpeg(attachment: UploadFile, max_bytes: int, dimensions: tuple[int, 
         raise HTTPException(status_code=413, detail="Image file is too large.")
     try:
         with Image.open(io.BytesIO(original)) as source:
-            if source.format not in {"JPEG", "PNG", "WEBP"}:
+            # iPhone JPEGs with MPF metadata may be reported by Pillow as MPO.
+            if source.format not in {"JPEG", "MPO", "PNG", "WEBP"}:
                 raise HTTPException(status_code=400, detail="Choose a JPG, PNG, or WebP image.")
             if source.width * source.height > Image.MAX_IMAGE_PIXELS:
                 raise HTTPException(status_code=413, detail="Image dimensions are too large.")
