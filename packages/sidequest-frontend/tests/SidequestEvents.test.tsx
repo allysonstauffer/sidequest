@@ -1,12 +1,13 @@
 // @vitest-environment jsdom
 
-import { afterEach, expect, test, vi } from "vitest";
+import { afterAll, afterEach, beforeAll, expect, test, vi } from "vitest";
 import {
   cleanup,
   fireEvent,
   render,
   screen,
-  waitFor
+  waitFor,
+  within
 } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { AuthContext } from "../src/auth/useAuth";
@@ -14,17 +15,18 @@ import SidequestEvents from "../src/components/SidequestEvents";
 
 const mocks = vi.hoisted(() => ({
   from: vi.fn(),
+  rpc: vi.fn(),
   insertRsvp: vi.fn(),
   deleteRsvp: vi.fn()
 }));
 
 vi.mock("../src/lib/supabase", () => ({
-  supabase: { from: mocks.from }
+  supabase: { from: mocks.from, rpc: mocks.rpc }
 }));
 
 vi.mock("../src/hobbies/useHobbyCategories", () => ({
   useHobbyCategories: () => ({
-    categories: [],
+    categories: [{ id: "hiking", name: "Hiking" }],
     status: "ready"
   })
 }));
@@ -66,7 +68,7 @@ function queryResult(data: unknown[]) {
   };
 }
 
-function renderEvents(rsvped = false) {
+function renderEvents(rsvped = false, viewerId = "user-1") {
   mocks.insertRsvp.mockResolvedValue({ error: null });
   mocks.deleteRsvp.mockReturnValue(queryResult([]));
   mocks.from.mockImplementation((table: string) => {
@@ -99,13 +101,26 @@ function renderEvents(rsvped = false) {
       }}>
       <MemoryRouter>
         <SidequestEvents
-          viewerId="user-1"
+          viewerId={viewerId}
           title="Upcoming sidequests"
         />
       </MemoryRouter>
     </AuthContext.Provider>
   );
 }
+
+beforeAll(() => {
+  Object.defineProperty(HTMLDialogElement.prototype, "showModal", {
+    configurable: true,
+    value() {
+      this.setAttribute("open", "");
+    }
+  });
+});
+
+afterAll(() => {
+  Reflect.deleteProperty(HTMLDialogElement.prototype, "showModal");
+});
 
 afterEach(() => {
   cleanup();
@@ -184,4 +199,46 @@ test("failed RSVP does not offer a calendar link", async () => {
     })
   ).toBeNull();
   expect(screen.queryByRole("link", { name: "Download event for Apple Calendar" })).toBeNull();
+});
+
+test("editing opens a modal with existing details and cancel restores the card", async () => {
+    renderEvents(false, "host-1");
+    const trigger = await screen.findByRole("button", { name: "Actions for Weekend hiking" });
+    fireEvent.click(trigger);
+    fireEvent.click(screen.getByRole("button", { name: "Edit sidequest" }));
+
+    const dialog = screen.getByRole("dialog", { name: "Edit sidequest" });
+    expect(dialog.hasAttribute("open")).toBe(true);
+    expect((within(dialog).getByLabelText("Title") as HTMLInputElement).value).toBe(event.title);
+    expect((within(dialog).getByLabelText("Location or meeting link") as HTMLInputElement).value).toBe(event.location);
+    fireEvent.change(within(dialog).getByLabelText("Title"), { target: { value: "Changed title" } });
+    fireEvent.click(within(dialog).getByRole("button", { name: "Cancel" }));
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(screen.getByRole("heading", { name: event.title })).toBeTruthy();
+    expect(document.activeElement).toBe(trigger);
+
+    fireEvent.click(trigger);
+    fireEvent.click(screen.getByRole("button", { name: "Edit sidequest" }));
+    fireEvent(screen.getByRole("dialog", { name: "Edit sidequest" }), new Event("cancel", { cancelable: true }));
+    expect(screen.queryByRole("dialog")).toBeNull();
+});
+
+test("edit errors stay in the modal and saving submits the changed details", async () => {
+    renderEvents(false, "host-1");
+    mocks.rpc
+      .mockResolvedValueOnce({ data: null, error: { message: "Save failed." } })
+      .mockResolvedValueOnce({ data: true, error: null });
+    fireEvent.click(await screen.findByRole("button", { name: "Actions for Weekend hiking" }));
+    fireEvent.click(screen.getByRole("button", { name: "Edit sidequest" }));
+    const dialog = screen.getByRole("dialog", { name: "Edit sidequest" });
+    fireEvent.change(within(dialog).getByLabelText("Title"), { target: { value: "Updated hike" } });
+    fireEvent.click(within(dialog).getByRole("button", { name: "Save changes" }));
+    expect((await within(dialog).findByRole("alert")).textContent).toBe("Save failed.");
+    expect((within(dialog).getByLabelText("Title") as HTMLInputElement).value).toBe("Updated hike");
+    fireEvent.click(within(dialog).getByRole("button", { name: "Save changes" }));
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+    expect(mocks.rpc).toHaveBeenLastCalledWith("update_sidequest_details", {
+      p_sidequest_id: event.id,
+      p_changes: expect.objectContaining({ title: "Updated hike", hobby: "hiking" })
+    });
 });

@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
 import { supabase } from "../lib/supabase";
 import { appleCalendarFileUrl, googleCalendarEventUrl } from "../lib/googleCalendar";
@@ -115,6 +115,8 @@ export default function SidequestEvents({
   const [editingId, setEditingId] = useState<string | null>(
     null
   );
+  const editDialogRef = useRef<HTMLDialogElement>(null);
+  const editTriggerRef = useRef<HTMLButtonElement | null>(null);
   const [managingCohostsId, setManagingCohostsId] = useState<string | null>(null);
   const [cohostSearch, setCohostSearch] = useState("");
   const [cohostCandidates, setCohostCandidates] = useState<
@@ -134,6 +136,16 @@ export default function SidequestEvents({
   const [rsvpInProgress, setRsvpInProgress] = useState<
     string | null
   >(null);
+
+  useEffect(() => {
+    if (editingId) {
+      const dialog = editDialogRef.current;
+      if (dialog && !dialog.open) dialog.showModal();
+    } else if (!isUpdating && editTriggerRef.current) {
+      editTriggerRef.current.focus();
+      editTriggerRef.current = null;
+    }
+  }, [editingId, isUpdating]);
 
   useEffect(() => {
     const timeout = window.setTimeout(
@@ -712,7 +724,7 @@ export default function SidequestEvents({
         </form>
       ) : null}
 
-      {notice ? <p role="alert">{notice}</p> : null}
+      {notice && !editingId ? <p role="alert">{notice}</p> : null}
 
       {!creationOnly && !allowCreate ? (
         <h2 id="sidequest-events-title">{title}</h2>
@@ -828,7 +840,12 @@ export default function SidequestEvents({
                       id={`sidequest-menu-${event.id}`}>
                       <button
                         type="button"
-                        onClick={() => startEditing(event.id)}>
+                        onClick={(clickEvent) => {
+                          editTriggerRef.current = clickEvent.currentTarget
+                            .closest(".sidequest-event-actions")
+                            ?.querySelector<HTMLButtonElement>(".sidequest-event-menu-trigger") ?? null;
+                          startEditing(event.id);
+                        }}>
                         Edit sidequest
                       </button>
                       <button
@@ -962,6 +979,16 @@ export default function SidequestEvents({
                 </section>
               )}
               {editingId === event.id && (
+                <dialog
+                  ref={editDialogRef}
+                  className="sidequest-edit-dialog"
+                  aria-labelledby="sidequest-edit-title"
+                  onCancel={(dialogEvent) => {
+                    dialogEvent.preventDefault();
+                    if (!isUpdating) cancelEditing();
+                  }}>
+                  <h2 id="sidequest-edit-title">Edit sidequest</h2>
+                  {notice ? <p role="alert">{notice}</p> : null}
                 <form
                   className="sidequest-create-form sidequest-edit-form"
                   onSubmit={(formEvent) =>
@@ -973,6 +1000,7 @@ export default function SidequestEvents({
                       name="title"
                       maxLength={200}
                       defaultValue={event.title}
+                      autoFocus
                       required
                     />
                   </label>
@@ -1053,6 +1081,7 @@ export default function SidequestEvents({
                     </button>
                   </div>
                 </form>
+                </dialog>
               )}
               {hostId !== viewerId ? (
                 <div className="sidequest-rsvp-actions">
