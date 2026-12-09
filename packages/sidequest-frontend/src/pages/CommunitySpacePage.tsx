@@ -556,7 +556,7 @@ export default function CommunitySpacePage() {
             </nav>
             {section === "posts" && (
               <section
-                className="community-space-panel"
+                className="community-space-panel community-space-panel--posts"
                 aria-labelledby="community-posts-heading">
                 <div className="community-space-heading">
                   <h2 id="community-posts-heading">
