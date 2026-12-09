@@ -8,6 +8,7 @@ __pycache__/
 *.sql
 *.sql
 *.mjs
+!scripts/seed-live-demo.mjs
 *.test.ts
 !packages/sidequest-frontend/tests/unit/supabasePreferenceService.test.ts
 !packages/sidequest-frontend/tests/unit/hobbySuggestions.test.ts

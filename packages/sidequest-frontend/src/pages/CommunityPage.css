@@ -235,6 +235,10 @@
   font-size: 20px;
 }
 
+.app-shell .community-card h3 a:any-link {
+  color: var(--card-ink);
+}
+
 .app-shell .community-card .community-view-link {
   display: inline-flex;
   align-items: center;
