@@ -1,11 +1,5 @@
 # React + TypeScript + Vite
 
-For workstation prerequisites, cloning, environment files, and
-starting both servers, use the
-[main development setup guide](../../README.md#get-started-locally).
-It also records the Figma prototype and remaining database setup
-gaps.
-
 ## Finding your community
 
 Signed-in members can search for creators, communities, and hobby
@@ -205,14 +199,14 @@ Sources:
 [redirect URLs](https://supabase.com/docs/guides/auth/redirect-urls),
 [SMTP](https://supabase.com/docs/guides/auth/auth-smtp).
 
-Projects use the Python API and Supabase. Community posts/chat,
-direct messages, profiles, and hobby preferences also persist in
-Supabase when the matching schema is configured. The frontend
-route guards control navigation; database permissions and Row
-Level Security enforce record access. The feature notes below
-include historical migration references; consult the main setup
-guide before provisioning an empty database because some
-referenced files are not in this checkout.
+Shared projects use the Python upload API and Supabase.
+Community and message persistence remain placeholders. Profiles
+and hobby preferences use the database setup described below.
+The frontend route guards control navigation; database
+Message persistence remains a placeholder. Public communities,
+profiles, and hobby preferences use the database setup described
+below. The frontend route guards control navigation; database
+permissions and Row Level Security enforce record access.
 
 ### Posting side quests
 
