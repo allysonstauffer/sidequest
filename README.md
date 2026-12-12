@@ -236,8 +236,8 @@ npm run format                               # Format supported repository files
 
 ## Automated testing
 
-The TE 7 testing tools and TDD record are documented in
-[packages/sidequest-frontend/tests/TESTING.md](./packages/sidequest-frontend/tests/TESTING.md).
+The TE7 testing tools and TDD record are documented in
+[docs/TESTING.md](./docs/TESTING.md).
 The suite uses Vitest and React Testing Library for frontend/unit/UI
 tests, FastAPI `TestClient` and `unittest` for backend system tests,
 and Node's test runner with PGlite for database tests.
